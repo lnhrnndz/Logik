@@ -65,7 +65,7 @@ const start = () => createAttempt(exam, 'attempt-one', '2026-01-01T00:00:00Z');
 
 test('export schema, stable metadata, ungraded partial draft and explicit blanks', () => {
   const result = start().export({ k: { answer: [true, null, null, false] } }, 'later');
-  assert.equal(result.export_schema_version, 1);
+  assert.equal(result.export_schema_version, 2);
   assert.deepEqual(result.exam, { id: exam.id, title: exam.title, content_version: exam.content_version });
   assert.equal(result.attempt.id, 'attempt-one');
   assert.equal(result.attempt.first_graded_submission, null);
@@ -153,6 +153,136 @@ test('new attempt after reset has no notes, answers, history or version leakage'
   assert.deepEqual(out.attempt.subsequent_submissions, []);
   assert.ok(out.attempt.current_draft.questions.every(q => q.blank && q.notes_before_grading === '' && q.notes_after_grading === ''));
   assert.equal(previous.export({}, 'now').attempt.first_graded_submission.questions[3].answer, 'Alt');
+});
+
+test('individual grading isolates scores, notes and first-feedback history', () => {
+  const attempt = start();
+  const draft = { k: { answer: [true, false, true, null], before: 'First' },
+    s: { answer: [0], before: 'Still editable' } };
+  const first = attempt.grade(draft, 'same-time', 'k');
+  assert.equal(first.scope, 'question');
+  assert.equal(first.questions.length, 1);
+  assert.equal(first.automatic_points_awarded, 2);
+  assert.equal(first.automatic_points_available, 4);
+  first.questions[0].answer[0] = false;
+  draft.k.answer[3] = false;
+  draft.k.before = 'Cannot replace';
+  draft.s.before = 'Updated before feedback';
+  const out = attempt.export(draft, 'now').attempt;
+  assert.equal(out.first_graded_submission, null);
+  assert.equal(out.notes_before_grading_locked, false);
+  assert.deepEqual(out.locked_question_ids, ['k']);
+  assert.deepEqual(out.question_submissions[0].questions[0].answer, [true, false, true, null]);
+  assert.equal(out.current_draft.questions[0].notes_before_grading, 'First');
+  assert.equal(out.current_draft.questions[1].notes_before_grading, 'Updated before feedback');
+  assert.equal(out.current_draft.questions[1].first_graded_at, null);
+  assert.equal(out.current_draft.questions[1].points_awarded, null);
+  // Even identical timestamps must not confuse first grading with corrections.
+  const correction = attempt.grade(draft, 'same-time', 'k');
+  assert.equal(correction.phase, 'correction_after_feedback');
+  assert.equal(correction.questions[0].phase, 'correction_after_feedback');
+  assert.equal(correction.automatic_points_awarded, 4);
+  const whole = attempt.grade(draft, 'whole');
+  assert.equal(whole.scope, 'exam');
+  assert.equal(whole.questions[0].phase, 'correction_after_feedback');
+  assert.equal(whole.questions[1].phase, 'first_graded_submission');
+  assert.equal(whole.questions[0].first_graded_at, 'same-time');
+  assert.equal(whole.questions[1].first_graded_at, 'whole');
+  assert.equal(attempt.export(draft, 'now').attempt.notes_before_grading_locked, true);
+});
+
+test('individual grading after whole grading is a correction; written work stays unassessed', () => {
+  const attempt = start();
+  attempt.grade({}, 'whole');
+  const written = attempt.grade({ w: { answer: 'Proof' } }, 'later', 'w');
+  assert.equal(written.phase, 'correction_after_feedback');
+  assert.equal(written.questions[0].assessment_status, 'unassessed');
+  assert.equal(written.questions[0].points_awarded, null);
+  assert.equal(written.automatic_points_available, 0);
+  assert.equal(written.manual_review_count, 1);
+  assert.throws(() => attempt.grade({}, 'bad', 'missing'), /Unknown question/);
+  const out = attempt.export({}, 'now').attempt;
+  assert.equal(out.question_submissions.length, 1);
+  out.question_submissions[0].questions[0].answer = 'Mutated';
+  assert.equal(attempt.export({}, 'now').attempt.question_submissions[0].questions[0].answer, 'Proof');
+  assert.deepEqual(start().export({}, 'reset').attempt.question_submissions, []);
+});
+
+// Minimal DOM double exercises event wiring without runtime dependencies.
+test('UI grades independently, preserves other feedback, supports whole grading and reset', () => {
+  const nodes = [];
+  function node(tag) {
+    const classes = new Set();
+    const n = { tag, children: [], value: '', checked: false, readOnly: false,
+      hidden: false, disabled: false, listeners: {},
+      append(...children) { this.children.push(...children); },
+      setAttribute() {}, focus() {},
+      addEventListener(type, fn) { this.listeners[type] = fn; },
+      fire(type, target = this) { this.listeners[type]?.({ target, preventDefault() {} }); },
+      classList: {
+        remove(...names) { names.forEach(name => classes.delete(name)); },
+        toggle(name, on) { if (on) classes.add(name); else classes.delete(name); }
+      }
+    };
+    nodes.push(n);
+    return n;
+  }
+  const ids = Object.fromEntries(['exam-data', 'exam', 'result', 'questions', 'title',
+    'description', 'progress', 'attempt-status', 'restart', 'download-results', 'print']
+    .map(id => [id, node('div')]));
+  ids['exam-data'].textContent = JSON.stringify({ ...exam, questions: [
+    { id: 'a', type: 'single', prompt: 'A?', options: ['Yes', 'No'], correct: [0], solution: 'A' },
+    { id: 'b', type: 'single', prompt: 'B?', options: ['Yes', 'No'], correct: [1], solution: 'B' },
+    { id: 'w', type: 'open', prompt: 'Proof' }
+  ] });
+  ids.exam.reset = () => nodes.forEach(n => { n.value = ''; n.checked = false; });
+  require('node:vm').runInNewContext(require('node:fs').readFileSync(
+    require.resolve('../web/app.js'), 'utf8'), {
+    document: { getElementById: id => ids[id], createElement: node },
+    crypto: require('node:crypto').webcrypto, window: { confirm: () => true }
+  });
+  const [a, b, w] = ids.questions.children;
+  const feedback = card => card.children.find(n => n.className === 'feedback');
+  const solution = card => card.children.find(n => n.tag === 'details');
+  const before = card => card.children.find(n => n.id?.startsWith('notes-before'));
+  const after = card => card.children.find(n => n.id?.startsWith('notes-after'));
+  const button = card => card.children.find(n => n.tag === 'button');
+  const answer = card => card.children.find(n => n.className === 'option').children[0];
+  assert.equal(button(a).type, 'button');
+  answer(a).checked = true;
+  button(a).fire('click');
+  assert.equal(feedback(a).hidden, false);
+  assert.match(feedback(a).textContent, /1 \/ 1 Punkte/);
+  assert.equal(solution(a).hidden, false);
+  assert.equal(before(a).readOnly, true);
+  assert.equal(after(a).disabled, false);
+  assert.equal(before(b).readOnly, false);
+  assert.equal(after(b).disabled, true);
+  assert.equal(feedback(b).hidden, true);
+  assert.equal(solution(b).hidden, true);
+  ids.exam.fire('input', answer(b));
+  assert.equal(feedback(a).hidden, false);
+  button(b).fire('click');
+  ids.exam.fire('input', before(a));
+  assert.equal(feedback(a).hidden, false);
+  ids.exam.fire('input', answer(a));
+  assert.equal(feedback(a).hidden, true);
+  assert.equal(solution(a).hidden, true);
+  assert.equal(feedback(b).hidden, false);
+  ids.exam.fire('submit');
+  assert.equal(ids.result.hidden, false);
+  assert.equal(feedback(a).hidden, false);
+  assert.equal(before(w).readOnly, true);
+  assert.match(feedback(w).textContent, /keine automatische Bewertung/);
+  ids.exam.fire('input', answer(a));
+  assert.equal(ids.result.hidden, true);
+  assert.equal(feedback(b).hidden, false);
+  ids.restart.fire('click');
+  for (const card of [a, b, w]) {
+    assert.equal(before(card).readOnly, false);
+    assert.equal(after(card).disabled, true);
+    assert.equal(feedback(card).hidden, true);
+  }
 });
 
 test('points default to one and support fractional values', () => {

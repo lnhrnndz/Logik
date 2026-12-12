@@ -19,10 +19,12 @@
   // answers or a returned export can never change previously graded evidence.
   function createAttempt(exam, attemptId, startedAt) {
     let submissions = [];
-    let lockedNotes = null;
+    const lockedNotes = Object.create(null);
+    const questionSubmissions = [];
+    const firstGraded = Object.create(null);
 
-    function snapshot(draft, gradedAt = null) {
-      const items = exam.questions.map(q => {
+    function snapshot(draft, gradedAt = null, selected = exam.questions) {
+      const items = selected.map(q => {
         const type = q.type ?? 'kprim';
         const entry = draft[q.id] || {};
         const answer = type === 'open' ? (entry.answer ?? '')
@@ -42,7 +44,9 @@
           points_available: automatic ? (q.points ?? 1) : null,
           points_awarded: automatic && gradedAt !== null ? scoreQuestion(q, answer) : null,
           assessment_status: !automatic ? 'unassessed' : gradedAt === null ? 'not_graded' : 'graded',
-          notes_before_grading: lockedNotes === null ? (entry.before || '') : lockedNotes[q.id],
+          notes_before_grading: Object.hasOwn(lockedNotes, q.id) ? lockedNotes[q.id] : (entry.before || ''),
+          first_graded_at: firstGraded[q.id] ?? null,
+          phase: 'ungraded_draft',
           notes_after_grading: entry.after || ''
         };
       });
@@ -57,22 +61,38 @@
     }
 
     return {
-      grade(draft, at) {
-        if (lockedNotes === null) {
-          lockedNotes = Object.fromEntries(exam.questions.map(q => [q.id, draft[q.id]?.before || '']));
-        }
-        const submission = { submission_number: submissions.length + 1,
-          phase: submissions.length ? 'correction_after_feedback' : 'first_graded_submission',
-          ...snapshot(draft, at) };
-        submissions.push(submission);
+      grade(draft, at, questionId = null) {
+        const selected = questionId === null ? exam.questions
+          : exam.questions.filter(q => q.id === questionId);
+        if (!selected.length) throw new Error('Unknown question ID');
+        const previous = new Set(Object.keys(firstGraded));
+        selected.forEach(q => {
+          if (!Object.hasOwn(lockedNotes, q.id)) {
+            lockedNotes[q.id] = draft[q.id]?.before || '';
+            firstGraded[q.id] = at;
+          }
+        });
+        const history = questionId === null ? submissions : questionSubmissions;
+        const submission = { submission_number: history.length + 1,
+          scope: questionId === null ? 'exam' : 'question',
+          phase: questionId === null
+            ? (submissions.length ? 'correction_after_feedback' : 'first_graded_submission')
+            : (previous.has(questionId) ? 'correction_after_feedback' : 'first_graded_submission'),
+          ...snapshot(draft, at, selected) };
+        submission.questions.forEach(q => {
+          q.phase = previous.has(q.question_id) ? 'correction_after_feedback' : 'first_graded_submission';
+        });
+        history.push(submission);
         return copy(submission);
       },
       export(draft, at) {
         return copy({
-          export_schema_version: 1, exported_at: at,
+          export_schema_version: 2, exported_at: at,
           exam: { id: exam.id, title: exam.title, content_version: exam.content_version },
           attempt: { id: attemptId, started_at: startedAt,
-            notes_before_grading_locked: lockedNotes !== null,
+            notes_before_grading_locked: exam.questions.every(q => Object.hasOwn(lockedNotes, q.id)),
+            locked_question_ids: Object.keys(lockedNotes),
+            question_submissions: questionSubmissions,
             first_graded_submission: submissions[0] || null,
             subsequent_submissions: submissions.slice(1),
             current_draft: snapshot(draft) }
@@ -92,7 +112,6 @@
   const result = document.getElementById('result');
   const questions = document.getElementById('questions');
   const records = [];
-  let graded = false;
   function newAttempt() {
     const started = new Date().toISOString();
     // crypto.randomUUID is not available in every file:// browser context.
@@ -189,8 +208,19 @@
       card.append(label, field);
       notes[phase] = field;
     }
+    const gradeButton = element('button', 'Aufgabe auswerten');
+    gradeButton.type = 'button';
+    gradeButton.setAttribute('aria-label', `Aufgabe ${index + 1} auswerten`);
+    card.append(gradeButton);
+    feedback.setAttribute('role', 'status');
+    const record = { q, card, inputs, labels, feedback, solution, textarea, notes };
+    gradeButton.addEventListener('click', () => {
+      attempt.grade(draft(), new Date().toISOString(), q.id);
+      showGrading(record);
+      updateAttemptStatus();
+    });
     questions.append(card);
-    records.push({ q, card, inputs, labels, feedback, solution, textarea, notes });
+    records.push(record);
   });
 
   function answers(record) {
@@ -222,10 +252,9 @@
     document.getElementById('progress').textContent = `${answered} / ${mc.length} Auswahlaufgaben vollständig beantwortet`;
   }
 
-  function clearGrading() {
-    graded = false;
+  function clearGrading(selected = records) {
     result.hidden = true;
-    records.forEach(record => {
+    selected.forEach(record => {
       record.card.classList.remove('correct', 'partial', 'incorrect');
       record.feedback.hidden = true;
       record.labels.forEach(label => label.classList.remove('answer-key'));
@@ -239,50 +268,57 @@
   form.addEventListener('input', event => {
     // Notes are context, never answers or a reason to invalidate points.
     if (!records.some(record => Object.values(record.notes).includes(event.target))) {
-      if (graded) clearGrading();
+      const record = records.find(record => record.textarea === event.target || record.inputs.includes(event.target));
+      if (record) clearGrading([record]);
       updateProgress();
     }
   });
 
+  function updateAttemptStatus() {
+    const count = records.filter(record => record.notes.before.readOnly).length;
+    document.getElementById('attempt-status').textContent =
+      `${count} / ${records.length} Aufgaben erstmals ausgewertet. Vorabnotizen dieser Aufgaben sind gesperrt; erneute Auswertungen gelten als Korrekturen nach Feedback.`;
+  }
+
+  function showGrading(record) {
+    record.notes.before.readOnly = true;
+    record.notes.after.disabled = false;
+    const { q, card, labels, feedback, solution } = record;
+    if (q.type === 'open') {
+      feedback.textContent = 'Offene Aufgabe zur Selbstkontrolle; keine automatische Bewertung.';
+      feedback.hidden = false;
+      return;
+    }
+    const selected = answers(record);
+    const points = scoreQuestion(q, selected);
+    const max = q.points ?? 1;
+    card.classList.toggle('correct', points === max);
+    card.classList.toggle('partial', points > 0 && points < max);
+    card.classList.toggle('incorrect', points === 0);
+    const verdict = points === max ? 'Richtig' : points > 0 ? 'Teilweise richtig' : 'Nicht richtig';
+    const key = q.type === 'kprim'
+      ? q.correct.map((answer, index) => `${index + 1}: ${answer ? 'richtig' : 'falsch'}`).join('; ')
+      : q.correct.map(index => q.options[index]).join('; ');
+    feedback.textContent = `${verdict}${isComplete(record) ? '' : ' (unvollständig beantwortet)'}: `
+      + `${points} / ${max} Punkte. Lösung: ${key}`;
+    feedback.hidden = false;
+    labels.forEach((label, index) => {
+      const correct = q.type === 'kprim'
+        ? q.correct[Math.floor(index / 2)] === (index % 2 === 0)
+        : q.correct.includes(index);
+      label.classList.toggle('answer-key', correct);
+    });
+    if (solution) solution.hidden = false;
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
-    attempt.grade(draft(), new Date().toISOString());
-    records.forEach(record => {
-      record.notes.before.readOnly = true;
-      record.notes.after.disabled = false;
-    });
-    document.getElementById('attempt-status').textContent =
-      'Erste Auswertung gesichert. Vorabnotizen sind gesperrt; weitere Auswertungen gelten als Korrekturen nach Feedback.';
-    let earned = 0;
-    let possible = 0;
-    let unanswered = 0;
-    records.forEach(record => {
-      const { q, card, inputs, labels, feedback, solution } = record;
-      if (q.type === 'open') return;
-      const selected = answers(record);
-      const points = scoreQuestion(q, selected);
-      const max = q.points ?? 1;
-      earned += points;
-      possible += max;
-      if (!isComplete(record)) unanswered++;
-      card.classList.toggle('correct', points === max);
-      card.classList.toggle('partial', points > 0 && points < max);
-      card.classList.toggle('incorrect', points === 0);
-      const verdict = points === max ? 'Richtig' : points > 0 ? 'Teilweise richtig' : 'Nicht richtig';
-      const key = q.type === 'kprim'
-        ? q.correct.map((answer, index) => `${index + 1}: ${answer ? 'richtig' : 'falsch'}`).join('; ')
-        : q.correct.map(index => q.options[index]).join('; ');
-      feedback.textContent = `${verdict}${isComplete(record) ? '' : ' (unvollständig beantwortet)'}: `
-        + `${points} / ${max} Punkte. Lösung: ${key}`;
-      feedback.hidden = false;
-      labels.forEach((label, index) => {
-        const correct = q.type === 'kprim'
-          ? q.correct[Math.floor(index / 2)] === (index % 2 === 0)
-          : q.correct.includes(index);
-        label.classList.toggle('answer-key', correct);
-      });
-      if (solution) solution.hidden = false;
-    });
+    const submission = attempt.grade(draft(), new Date().toISOString());
+    records.forEach(showGrading);
+    updateAttemptStatus();
+    const earned = submission.automatic_points_awarded;
+    const possible = submission.automatic_points_available;
+    const unanswered = records.filter(record => record.q.type !== 'open' && !isComplete(record)).length;
     const openCount = records.filter(record => record.q.type === 'open').length;
     result.textContent = possible
       ? `${earned} / ${possible} Punkte (${Math.round(100 * earned / possible)} %). `
@@ -290,7 +326,6 @@
       : 'Keine automatisch bewertbaren Aufgaben. ';
     result.textContent += `${openCount} offene Aufgaben zur Selbstkontrolle; nicht in der Punktzahl enthalten.`;
     result.hidden = false;
-    graded = true;
     result.focus();
   });
 

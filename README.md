@@ -52,9 +52,11 @@ but a PDF does not retain interactive grading.
 
 The page defaults to Kprim grading and also supports explicit single-choice
 and exact-match multiple-choice questions, written answers, optional solution
-reveals, progress, restarting, and **local JSON result downloads**. Editing an
-answer clears the visible grading, but never the saved first graded snapshot
-or later graded snapshots within the current tab. Answers are deliberately not
+reveals, progress, restarting, and **local JSON result downloads**.
+**Aufgabe auswerten** grades just that exercise; **Alles auswerten** grades the
+whole exam. Written exercises remain unassessed self-checks. Editing an answer
+clears only that exercise's feedback and the whole-exam total, not feedback on
+other exercises or any saved graded snapshots within the current tab. Answers are deliberately not
 persisted: reloading or closing the page loses the attempt. Download before
 leaving. No answer data is transmitted.
 
@@ -63,8 +65,9 @@ leaving. No answer data is transmitted.
 1. Solve the chosen exam **individually**. Each question has two separately
    labelled optional notes: pre-grading reasoning/uncertainty/difficulty and
    post-grading reflection (enabled only after grading). Neither affects points.
-   The first grading of the
-   **whole exam** locks all pre-grading notes, including blank questions.
+   The first grading of an exercise locks only its pre-grading notes and enables
+   its reflection. Grading the **whole exam** locks all remaining pre-grading
+   notes, including blank questions.
 2. Use **Ergebnisse als JSON herunterladen** to download answers, results and
    notes locally. Partial work can be exported even before grading. After
    grading, the export retains the first answers and score independently of
@@ -91,7 +94,7 @@ update. Written solutions remain available as before, including intentional
 omissions. Since written solutions can be opened immediately and keys are in
 the HTML source, “first graded” records timing, not proof of unaided work.
 
-### Attempt lifecycle and JSON schema v1
+### Attempt lifecycle and JSON schema v2
 
 - Each fresh page/reset has a random attempt ID and start time. No localStorage,
   cookies or saved-attempt restoration is used, avoiding accidental version
@@ -105,11 +108,20 @@ the HTML source, “first graded” records timing, not proof of unaided work.
   separators, UTF-8). Prompt/key/scoring/metadata changes change the version;
   formatting-only JSON and UI-only changes do not. Keep exports of different
   versions/attempt IDs separate; no import/merge is implemented.
-- `attempt.first_graded_submission` is `null` before grading, then immutable.
-  `subsequent_submissions` retains every later grading with submission number,
-  timestamp and phase `correction_after_feedback`. First-grading notes lock
-  even if the first attempt was incomplete. Do not interpret newly answered
-  questions in a later submission as pre-feedback answers.
+- `attempt.first_graded_submission` is `null` before **whole-exam** grading,
+  then immutable. `subsequent_submissions` retains later whole-exam gradings.
+  `question_submissions` separately retains every individual grading, containing
+  only the selected exercise and its own point denominator. Each history has
+  sequential submission numbers; `scope` distinguishes `exam` from `question`.
+  Use scope, submission number and question ID when citing evidence.
+- `locked_question_ids` lists exercises whose pre-grading notes are frozen;
+  `notes_before_grading_locked` is true only when all exercises are locked.
+  Each question records `first_graded_at` and a per-question `phase`: first
+  grading, correction after feedback, or ungraded draft. A first whole-exam
+  submission can contain corrections to individually graded exercises alongside
+  first answers to untouched exercises. Use the **question's phase**, not the
+  whole-exam phase, to distinguish these. First-grading notes lock even for blank
+  answers. Written work remains unassessed even after a self-check.
 - `current_draft` always reflects the live answers/notes and is explicitly
   **ungraded**, even when it happens to match the last submission. Its points
   are `null`, not stale scores. Graded snapshots retain their contemporaneous

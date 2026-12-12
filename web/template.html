@@ -28,8 +28,10 @@
       ausdrücklichen Wunsch als lokale JSON-Datei heruntergeladen, niemals versendet.</p>
     <p class="muted">Pro Aufgabe sind beide Notizen freiwillig und ohne Einfluss auf Punkte.
       Nachher-Notizen sind erst nach der Auswertung bearbeitbar.
-      Vorabnotizen werden bei der ersten Auswertung der gesamten Prüfung gesperrt,
-      auch bei unbeantworteten Aufgaben. Danach kannst du weiterarbeiten und reflektieren.
+      Mit „Aufgabe auswerten“ erhältst du nur für diese Aufgabe Feedback;
+      nur ihre Vorabnotizen werden gesperrt. „Alles auswerten“ wertet alle Aufgaben aus
+      und sperrt auch bei unbeantworteten Aufgaben die Vorabnotizen.
+      Danach kannst du weiterarbeiten und reflektieren.
       Der Erststand bleibt getrennt von Korrekturen erhalten. „Neu beginnen“ löscht
       Antworten, Notizen und alle Auswertungen im Tab, nicht bereits exportierte Dateien.</p>
   </header>
@@ -37,7 +39,7 @@
   <form id="exam">
     <div class="toolbar">
       <span id="progress" role="status"></span>
-      <button type="submit">Auswerten</button>
+      <button type="submit">Alles auswerten</button>
       <button type="button" id="download-results" class="secondary">Ergebnisse als JSON herunterladen</button>
       <button type="button" id="restart" class="secondary">Neu beginnen</button>
       <button type="button" id="print" class="secondary">Drucken / PDF</button>
@@ -45,7 +47,7 @@
     <p id="attempt-status" role="status" class="muted">Noch keine Auswertung. Vorabnotizen sind bis zur ersten Auswertung bearbeitbar.</p>
     <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
     <div id="questions"></div>
-    <button type="submit" class="bottom-grade">Auswerten</button>
+    <button type="submit" class="bottom-grade">Alles auswerten</button>
   </form>
   <footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.
     Zum Weitergeben die HTML-Datei speichern; sie benötigt keine weiteren Dateien.</footer>
