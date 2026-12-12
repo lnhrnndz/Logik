@@ -253,13 +253,19 @@ test('UI grades independently, copies one exercise, supports whole grading and r
   const answer = card => card.children.find(n => n.className === 'option').children[0];
   const copyButton = card => card.children.find(n => n.textContent === 'Für KI kopieren');
   const fallback = card => card.children.find(n => n.tag === 'textarea' && n.rows === 8);
-  assert.equal(copyButton(a).disabled, true);
+  for (const card of [a, b, w]) {
+    assert.equal(copyButton(card).disabled, true);
+    assert.equal(copyButton(card).hidden, true);
+  }
   assert.equal(button(a).type, 'button');
   answer(a).checked = true;
   button(a).fire('click');
   assert.equal(feedback(a).hidden, false);
   assert.equal(copyButton(a).disabled, false);
+  assert.equal(copyButton(a).hidden, false);
   assert.equal(copyButton(b).disabled, true);
+  assert.equal(copyButton(b).hidden, true);
+  assert.equal(copyButton(w).hidden, true);
   await copyButton(a).fire('click');
   assert.equal(copied.length, 1);
   assert.match(copied[0], /A\?/);
@@ -294,10 +300,16 @@ test('UI grades independently, copies one exercise, supports whole grading and r
   assert.equal(feedback(a).hidden, true);
   assert.equal(solution(a).hidden, true);
   assert.equal(copyButton(a).disabled, true);
+  assert.equal(copyButton(a).hidden, true);
+  assert.equal(copyButton(b).hidden, false);
   assert.equal(fallback(a).hidden, true);
   assert.equal(feedback(b).hidden, false);
   ids.exam.fire('submit');
   assert.equal(ids.result.hidden, false);
+  for (const card of [a, b, w]) {
+    assert.equal(copyButton(card).hidden, false);
+    assert.equal(copyButton(card).disabled, false);
+  }
   assert.equal(feedback(a).hidden, false);
   assert.equal(before(w).readOnly, true);
   assert.match(feedback(w).textContent, /keine automatische Bewertung/);
@@ -310,6 +322,7 @@ test('UI grades independently, copies one exercise, supports whole grading and r
     assert.equal(after(card).disabled, true);
     assert.equal(feedback(card).hidden, true);
     assert.equal(copyButton(card).disabled, true);
+    assert.equal(copyButton(card).hidden, true);
   }
 });
 

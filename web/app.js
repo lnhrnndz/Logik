@@ -250,6 +250,7 @@
     const copyButton = element('button', 'Für KI kopieren');
     copyButton.type = 'button';
     copyButton.disabled = true;
+    copyButton.hidden = true;
     copyButton.setAttribute('aria-label', `Aufgabe ${index + 1} für KI kopieren`);
     const copyStatus = element('p', '', 'muted');
     copyStatus.setAttribute('role', 'status');
@@ -324,6 +325,7 @@
       record.card.classList.remove('correct', 'partial', 'incorrect');
       record.feedback.hidden = true;
       record.copyButton.disabled = true;
+      record.copyButton.hidden = true;
       record.copyStatus.textContent = '';
       record.copyFallback.hidden = true;
       record.copyFallback.value = '';
@@ -361,6 +363,7 @@
   function showGrading(record) {
     clearCopyPreview(record);
     record.copyButton.disabled = false;
+    record.copyButton.hidden = false;
     record.notes.before.readOnly = true;
     record.notes.after.disabled = false;
     const { q, card, labels, feedback, solution } = record;
