@@ -43,10 +43,15 @@ all 52 retained PDFs open successfully.
 2. **Tutorial 11 slides** are absent, if an eleventh session took place. The
    available tutorial series ends at session 10 on 08.12.2026. Do not infer a
    missing session just because there are eleven lectures/exercise sheets.
-3. No clearly named **past exam, exam regulations, or grading rubric** is
-   present. Exercise 11 is a useful exam-style source, but not evidence of the
-   exact examination format. Its introduction explicitly calls it the last
-   exercise sheet, so exercise 12 is not an expected gap.
+3. No clearly named **past exam** is present. A later content review found
+   explicit exam guidance inside `lectures/lecture-11.pdf`, pp. 3–4:
+   a 90-minute closed-book exam; single-choice, multiple-choice, and Kprim
+   labels; full Kprim credit for no errors, half for one, zero for more; and
+   a pass threshold of 60/100. This is not a complete topic-weighting or
+   single/multiple-choice scoring specification. See `docs/exam-blueprint.md`.
+   Exercise 11 is useful exam-style practice, not a verified past exam.
+   Its introduction calls it the last exercise sheet, so exercise 12 is not
+   an expected gap.
 
 There are no internal numbering gaps in lectures 01–11, exercise sheets 01–11,
 or tutorial sessions 01–10. Additional lectures cannot be inferred from the

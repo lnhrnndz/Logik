@@ -110,8 +110,10 @@ blank still earn half points. Progress counts a Kprim question as complete only
 when all four statements have an answer. There are no penalties.
 Explicit single/multiple questions still award full points only for the exact
 correct selection, otherwise zero. Written questions are excluded from the
-score denominator. The Kprim rule is a practice default, **not a verified claim
-about the university's official examination rubric**.
+score denominator. Lecture 11, p. 4, confirms this Kprim credit rule for the
+course exam. The website's blank-answer handling and exact-match scoring for
+single/multiple choice are still practice rules, not a complete verified
+examination rubric; its partial totals are not official exam grades.
 Solutions for written questions can be revealed immediately; choice answer keys
 and explanations appear after grading. Keys are embedded in the HTML, so this
 is for self-study, not secure assessment.
@@ -148,7 +150,15 @@ JSON so question text cannot break out of its script element.
 - `scripts/build.py`: standalone HTML and index builder.
 - `tests/`: builder/data validation, Kprim, and exact-set grading tests.
 - `docs/course-inventory.md`: cleanup report and likely missing sources.
+- `docs/exam-blueprint.md`: evidence-based question families and exam guidance.
+- `course-materials/learning-profile.md`: **private, ignored** learning evidence
+  and practice priorities; collaborative answers do not establish individual mastery.
 - `course-materials/`: **ignored local PDFs and cleanup manifest**.
+
+The blueprint guides which task formats to practise; the private profile adjusts
+emphasis while retaining broad coverage and retention checks. They are planning
+documents, not automatic tracking. Result export, per-question before/after notes,
+and automatic learning-log updates are planned but not implemented yet.
 
 Keep PDFs, students' names/grades, and private submissions out of question data
 and Git. The original course materials are not licensed here for redistribution;
