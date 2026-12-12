@@ -131,7 +131,7 @@
         "∀x(Zx ↔ Lx)"
       ],
       "correct": [0, 2],
-      "solution": "‚Nur‘ macht den Ausweis zur notwendigen, nicht zur hinreichenden Bedingung für die Erlaubnis: Zx → Lx. Gleichwertig ist, dass es keine Person mit Erlaubnis ohne Ausweis gibt. Die Umkehrung und das Bikonditional verlangen zusätzlich, dass jeder Ausweisinhaber eintreten darf. Gegenbeispiel dazu: eine Person mit Ausweis, aber ohne Erlaubnis. Existenz wird von keiner der beiden richtigen Formeln verlangt.",
+      "solution": "‚Nur‘ macht den Ausweis zur notwendigen, nicht zur hinreichenden Bedingung für die Erlaubnis: Zx → Lx. Gleichwertig ist, dass es keine Person mit Erlaubnis ohne Ausweis gibt. Die Umkehrung verlangt dagegen, dass jeder Ausweisinhaber eintreten darf; sie drückt die umgekehrte Bedingung aus. Das Bikonditional verlangt beide Richtungen. Gegenbeispiel dazu: eine Person mit Ausweis, aber ohne Erlaubnis. Existenz wird von keiner der beiden richtigen Formeln verlangt.",
       "source": "Eigene Variation; Blueprint F06; exercises/exercise-10.pdf A1–2 und official-solutions/solution-10.pdf S. 1–3 (relativ zu course-materials/)."
     },
     {
@@ -166,7 +166,7 @@
       "task_families": ["F07-arguments", "F08-tableaux"],
       "topics": ["T-al-tableau", "T-counterexample", "T-proof-annotation"],
       "prompt": "Richtzeit: 4 Minuten. Prüfe {p → q, q} ⊨ p mit einem AL-Baum. Nummeriere die Zeilen, gib Herkunft und Regel an, entwickle den offenen Ast fertig und lies daraus eine Gegenbewertung ab. Verwende keine freien Äquivalenzumformungen anstelle von Baumregeln.",
-      "solution": "Start:\n1. p → q (Prämisse)\n2. q (Prämisse)\n3. ¬p (negierte Konklusion)\nβ-Entwicklung von 1: linker Ast 4L. ¬p (1, β); rechter Ast 4R. q (1, β).\nBeide Äste sind fertig und offen: Es stehen nur Literale darauf, und kein Ast enthält eine Formel zusammen mit ihrer Negation. Die Wiederholung von ¬p oder q schliesst keinen Ast. Auf beiden Ästen erhält man p = f, q = w. Damit sind die Prämissen wahr und die Konklusion falsch; die Folgerung gilt nicht.\nManuelle Kontrolle (keine automatischen Punkte): richtige Startmenge, beide β-Äste, Herkunft/Regel, keine falsche Schliessung, fertiger offener Ast und überprüfte Gegenbewertung.",
+      "solution": "Start:\n1. p → q (Prämisse)\n2. q (Prämisse)\n3. ¬p (negierte Konklusion)\nβ-Entwicklung von 1: linker Ast 4L. ¬p (1, β); rechter Ast 4R. q (1, β).\nBeide Äste sind fertig und offen: Die einzige zusammengesetzte Formel wurde entwickelt; alle übrigen Formeln sind Literale. Kein Ast enthält eine Formel zusammen mit ihrer Negation. Die Wiederholung von ¬p oder q schliesst keinen Ast. Auf beiden Ästen erhält man p = f, q = w. Damit sind die Prämissen wahr und die Konklusion falsch; die Folgerung gilt nicht.\nManuelle Kontrolle (keine automatischen Punkte): richtige Startmenge, beide β-Äste, Herkunft/Regel, keine falsche Schliessung, fertiger offener Ast und überprüfte Gegenbewertung.",
       "source": "Eigene Variation; Blueprint F07/F08; exercise-07 A2–5 und exercise-08 Begleitblatt S. 2–4 (relativ zu course-materials/exercises/)."
     },
     {
