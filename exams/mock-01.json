@@ -109,7 +109,7 @@
       "task_families": ["F05-valuations"],
       "topics": ["T-boolean-extension", "T-truth-functions"],
       "points": 2,
-      "prompt": "Jede Zeile ist ein eigener Fall. Können die jeweils beiden Wertvorgaben gemeinsam zu einer booleschen Bewertung erweitert werden? w = wahr, f = falsch.",
+      "prompt": "Jede Zeile ist ein eigener Fall. Können die beiden Wertvorgaben jeder Zeile gemeinsam zu einer booleschen Bewertung erweitert werden? w = wahr, f = falsch.",
       "options": [
         "b(p ∨ q) = w und b(p → q) = f.",
         "b(p ∧ q) = w und b(p ↔ q) = f.",
