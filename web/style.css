@@ -13,6 +13,10 @@ p { margin: .6rem 0 1rem; }
 .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .05em; }
 .muted, .source, footer { color: #526171; font-size: .88rem; }
 .rules { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.exam-meta { font-weight: 600; color: var(--accent); }
+.save-warning { font-size: .88rem; }
+header details { margin: .35rem 0; }
+header details p { font-size: .88rem; }
 .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin: 1.8rem 0; }
 .toolbar span { flex: 1 1 100%; font-size: .9rem; }
 button { font: inherit; border: 1px solid var(--accent); border-radius: .4rem;

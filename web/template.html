@@ -12,8 +12,14 @@
   <header>
     <p class="eyebrow">Logik I · Selbststudium</p>
     <h1 id="title"></h1>
+    <p class="exam-meta">@@METADATA@@</p>
     <p id="description"></p>
-    <p class="rules">Standard: Kprim. Beurteile jede der vier Aussagen als richtig (+)
+    <p><strong>Bewertung:</strong> @@SCORING@@</p>
+    <p class="save-warning"><strong>Achtung:</strong> Beim Neuladen oder Schließen gehen Antworten verloren.
+      Vor dem Verlassen Ergebnisse herunterladen.</p>
+    <details>
+      <summary>Bewertungsregeln</summary>
+      <p>Standard: Kprim. Beurteile jede der vier Aussagen als richtig (+)
       oder falsch (−). Vier richtige Urteile: volle Punktzahl; drei: halbe Punktzahl;
       null bis zwei: 0 Punkte. Nicht beantwortete Aussagen zählen als falsch beurteilt.
       Bei ausdrücklich gekennzeichneter Einzel- oder Mehrfachauswahl gibt es nur für
@@ -22,11 +28,15 @@
       Die Kprim-Punkteverteilung ist in Vorlesung 11, S. 4, bestätigt.
       Leerantworten und die exakte Einzel-/Mehrfachauswahl sind Übungsregeln;
       automatische Teilpunkte sind keine offizielle Klausurnote.</p>
-    <p class="muted">Alles bleibt in deinem Browser. Antworten werden nicht gespeichert;
+    </details>
+    @@CONVENTIONS@@
+    <details>
+      <summary>Bedienung &amp; Datenschutz</summary>
+    <p>Alles bleibt in deinem Browser. Antworten werden nicht gespeichert;
       beim Schließen oder Neuladen gehen sie verloren. Diese Übungsseite enthält
       den Lösungsschlüssel im Quelltext. Ergebnisse und Notizen werden nur auf
       ausdrücklichen Wunsch als lokale JSON-Datei heruntergeladen, niemals versendet.</p>
-    <p class="muted">Pro Aufgabe sind beide Notizen freiwillig und ohne Einfluss auf Punkte.
+    <p>Pro Aufgabe sind beide Notizen freiwillig und ohne Einfluss auf Punkte.
       Nachher-Notizen sind erst nach der Auswertung bearbeitbar.
       Mit „Aufgabe auswerten“ erhältst du nur für diese Aufgabe Feedback;
       nur ihre Vorabnotizen werden gesperrt. „Alles auswerten“ wertet alle Aufgaben aus
@@ -34,6 +44,8 @@
       Danach kannst du weiterarbeiten und reflektieren.
       Der Erststand bleibt getrennt von Korrekturen erhalten. „Neu beginnen“ löscht
       Antworten, Notizen und alle Auswertungen im Tab, nicht bereits exportierte Dateien.</p>
+      <p>Lösungen erst nach dem eigenen Versuch öffnen.</p>
+    </details>
   </header>
   <noscript>Bitte JavaScript aktivieren, um Fragen anzuzeigen und auszuwerten.</noscript>
   <form id="exam">

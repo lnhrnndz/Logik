@@ -54,8 +54,9 @@ lists all `exams/*.json` files as cards, with question-type counts and automatic
 point totals. Course sheets (`sheet-*.json`) and mock exams appear in separate
 sections, each in natural filename order; `template.json` is shown separately
 as a demo. Titles follow `Logik I · Übungsblatt NN` or `Logik I · Mock Exam NN`,
-with dates and durations in the descriptions. Cards show only a short
-description excerpt; full scoring notes remain on the individual exam pages.
+with duration and allowed aids shown separately when provided. Cards show only
+a short description excerpt; detailed scoring and usage notes are collapsed on
+the individual exam pages.
 
 Send any generated exam HTML file on its own; recipients do not need Python or
 the repository. Its optional **Übersicht** link works when `index.html` is beside
@@ -163,6 +164,15 @@ and content version; keys are not copied into result files.
    based on the course topics, verify each answer, and record source references.
    Student submissions may contain mistakes; use official solutions to check.
 3. Run the tests and builder. Share `site/mock-01.html`.
+
+Keep introductions short: at most two sentences / 40 words in `description`,
+and under 100 words in the expanded introduction (excluding title and controls).
+Do not repeat shared scoring rules. Optional `duration_minutes` (positive integer),
+`aids` (text) and `conventions` (text) provide metadata and a collapsed conventions
+section; task counts and automatic totals are calculated. Keep the reload-loss
+warning visible and details collapsed. Check desktop and mobile layouts.
+See [the authoring rules](docs/exam-blueprint.md#kurze-einleitungen-auf-aufgabenseiten)
+for the full presentation policy.
 
 All content is **plain text**, not HTML or Markdown. Unicode logical symbols
 (`¬ ∧ ∨ → ↔ ∀ ∃`) and newlines work without a math rendering service.

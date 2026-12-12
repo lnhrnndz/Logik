@@ -1,7 +1,10 @@
 {
   "id": "mock-01",
   "title": "Logik I · Mock Exam 01",
-  "description": "Neues, kursnahes Mock Exam für 30 Minuten, keine Abschrift und keine offizielle Prüfung. Richtzeit: 30 Minuten ohne Hilfsmittel; etwa 14 Minuten für Aufgaben 1–9 und 16 Minuten für Aufgaben 10–12. Schwerpunkt: PL-Syntax, Quantoren, Formalisierung und regelgerechter Baumkalkül; dazu kurze AL-Wiederholungen. Klassische AL/PL mit nichtleerem Individuenbereich. Bindungsstärke: Quantoren, ¬, ∧, ∨, →, ↔. Automatisch: maximal 18 Punkte; Kprim mit 4 richtigen Urteilen volle, mit 3 halbe, sonst null Punkte. SC/MC nur bei exakt richtiger Auswahl volle Punkte (Übungsregel). Schriftliche Aufgaben werden separat manuell beurteilt und sind nicht im automatischen Total enthalten; keine 100-Punkte-Simulation und keine Bestehensprognose. Lösungen erst nach dem eigenen Versuch öffnen. Die Richtzeiten und Aufgabenverteilung sind Entwurfsentscheidungen.",
+  "description": "Schwerpunkt: PL-Syntax, Quantoren, Formalisierung und Baumkalkül; dazu kurze AL-Wiederholungen.",
+  "duration_minutes": 30,
+  "aids": "ohne Hilfsmittel",
+  "conventions": "Klassische AL/PL mit nichtleerem Individuenbereich. Bindungsstärke: Quantoren, ¬, ∧, ∨, →, ↔.",
   "questions": [
     {
       "id": "folgerung-konsistenz",

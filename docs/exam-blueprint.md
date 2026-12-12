@@ -262,6 +262,31 @@ Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
 10. Öffentliche Dokumente enthalten keine persönlichen Noten, Namen oder
     Lernbefunde. PDFs und Lernprofil bleiben lokal und ausserhalb des Website-Builds.
 
+### Kurze Einleitungen auf Aufgabenseiten
+
+- Die Aufgaben stehen im Vordergrund; die Einleitung ist kein Handbuch.
+- Kurze Titel nach dem bestehenden Namensschema verwenden. Dauer, Aufgabenzahl
+  und Hilfsmittel separat anzeigen (`duration_minutes`, automatisch gezählte
+  Aufgaben, `aids`), nicht in den Titel oder Beschreibungstext packen.
+- `description`: höchstens zwei kurze Sätze / 40 Wörter zu Schwerpunkt und
+  unbedingt nötigen Besonderheiten. Die gesamte standardmässig sichtbare
+  Einleitung bleibt unter 100 Wörtern, ohne Titel und Bedienelemente.
+- Jede Regel nur einmal nennen. Gemeinsame Bewertungsregeln nicht in
+  Beschreibungen wiederholen; Punktetotal und Aufgabenzahl werden berechnet.
+- Den Verlust von Antworten beim Neuladen sichtbar warnen. Bewertungsdetails,
+  `conventions` sowie Bedienung und Datenschutz in klar benannten, zunächst
+  geschlossenen Aufklappbereichen anbieten.
+- Quellen, Herkunft und Entwurfsbegründungen gehören in Dokumentation oder
+  Lösungsnotizen, nicht vor die erste Aufgabe.
+- Generierte Seite bei Desktop- und Mobilbreite prüfen: keine Textwand vor
+  Aufgabe 1. Wortgrenzen ersetzen keine Prüfung des tatsächlichen Layouts.
+
+Mock Exam 01 ist eine neu entworfene, inoffizielle Kurzprüfung, keine Abschrift.
+Als unverbindliche Zeiteinteilung sind etwa 14 Minuten für Aufgaben 1–9 und
+16 Minuten für Aufgaben 10–12 vorgesehen. Dauer und Aufgabenverteilung sind
+Entwurfsentscheidungen; die 18 automatischen Punkte sind keine Simulation
+von 100 Prüfungspunkten und erlauben keine Bestehensprognose.
+
 ## 5. Pflege, offene Fragen und nächste Stufe
 
 - Neue Belege mit Datum, PDF-Seite und Aufgabe ergänzen. Prognosen nicht

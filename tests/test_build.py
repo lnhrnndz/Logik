@@ -171,6 +171,47 @@ class BuildTests(unittest.TestCase):
         data = page.split('<script id="exam-data" type="application/json">')[1].split('</script>')[0]
         self.assertEqual(json.loads(data)['questions'][0]['prompt'], payload)
 
+    def test_compact_mock_header(self):
+        exam = json.loads((ROOT / 'exams/mock-01.json').read_text())
+        page = builder.render(exam)
+        header = page.split('<header>')[1].split('</header>')[0]
+        self.assertIn('30 Minuten · 12 Aufgaben · ohne Hilfsmittel', header)
+        self.assertIn('Auswahlaufgaben: max. 18 Punkte.', header)
+        self.assertIn('nicht im Punktetotal', header)
+        self.assertIn('Beim Neuladen oder Schließen gehen Antworten verloren', header)
+        for label in ('Bewertungsregeln', 'Logische Konventionen',
+                      'Bedienung &amp; Datenschutz'):
+            self.assertIn(f'<summary>{label}</summary>', header)
+        self.assertEqual(header.count('<details>'), 3)
+        self.assertNotIn('<details open', header)
+        import re
+        visible = re.sub(r'<details>.*?</details>', '', header, flags=re.S)
+        visible = re.sub(r'<h1.*?</h1>', '', visible, flags=re.S)
+        visible = re.sub(r'<[^>]+>', ' ', visible) + ' ' + exam['description']
+        self.assertLess(len(visible.split()), 100)
+        self.assertLessEqual(len(exam['description'].split()), 40)
+
+    def test_optional_header_metadata_is_validated_and_escaped(self):
+        page = builder.render(self.exam)
+        self.assertNotIn('<summary>Logische Konventionen</summary>', page)
+        self.exam.update(duration_minutes=15, aids='<b>Keine</b>',
+                         conventions='<script>nicht ausführen</script>')
+        page = builder.render(self.exam)
+        self.assertIn('15 Minuten · 4 Aufgaben · &lt;b&gt;Keine&lt;/b&gt;', page)
+        self.assertIn('&lt;script&gt;nicht ausführen&lt;/script&gt;', page)
+        for field, value in [('duration_minutes', True), ('duration_minutes', 0),
+                             ('duration_minutes', 1.5), ('aids', ''),
+                             ('conventions', 12)]:
+            with self.subTest(field=field, value=value):
+                exam = copy.deepcopy(self.exam)
+                exam[field] = value
+                with self.assertRaises(ValueError):
+                    builder.validate(exam)
+        self.exam['questions'] = [{'id': 'o', 'type': 'open', 'prompt': 'Text'}]
+        page = builder.render(self.exam)
+        self.assertIn('15 Minuten · 1 Aufgabe', page)
+        self.assertIn('max. 0 Punkte.', page)
+
     def test_bad_questions_rejected(self):
         bad_values = [
             ('correct', []), ('correct', [99]), ('correct', [True]),

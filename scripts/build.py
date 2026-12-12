@@ -26,6 +26,12 @@ def validate(exam):
     if 'id' in exam:
         require(text(exam['id']), 'Exam id must be nonempty text')
     require(isinstance(exam.get('description', ''), str), 'Description must be text')
+    for field in ('aids', 'conventions'):
+        if field in exam:
+            require(text(exam[field]), f'{field} must be nonempty text')
+    if 'duration_minutes' in exam:
+        require(type(exam['duration_minutes']) is int and exam['duration_minutes'] > 0,
+                'duration_minutes must be a positive integer')
     questions = exam.get('questions')
     require(isinstance(questions, list) and bool(questions), 'Exam needs questions')
     ids = set()
@@ -85,13 +91,33 @@ def render(exam):
     data = json.dumps(published, ensure_ascii=False, allow_nan=False)
     data = data.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     template = (ROOT / 'web/template.html').read_text(encoding='utf-8')
+    total = len(exam['questions'])
+    metadata = []
+    if 'duration_minutes' in exam:
+        metadata.append(f"{exam['duration_minutes']} Minuten")
+    metadata.append(f"{total} {'Aufgabe' if total == 1 else 'Aufgaben'}")
+    if 'aids' in exam:
+        metadata.append(exam['aids'])
+    points = sum(q.get('points', 1) for q in exam['questions']
+                 if q.get('type', 'kprim') != 'open')
+    points_label = f'{points:g}'.replace('.', ',')
+    scoring = f'Auswahlaufgaben: max. {points_label} Punkte.'
+    if any(q.get('type') == 'open' for q in exam['questions']):
+        scoring += ' Schriftliche Aufgaben: separate Selbstkontrolle, nicht im Punktetotal.'
+    conventions = ''
+    if 'conventions' in exam:
+        conventions = ('<details><summary>Logische Konventionen</summary><p>'
+                       + html.escape(exam['conventions']) + '</p></details>')
     replacements = {
         'TITLE': html.escape(exam['title']),
+        'METADATA': html.escape(' · '.join(metadata)),
+        'SCORING': scoring,
+        'CONVENTIONS': conventions,
         'STYLE': (ROOT / 'web/style.css').read_text(encoding='utf-8'),
         'DATA': data,
         'SCRIPT': (ROOT / 'web/app.js').read_text(encoding='utf-8'),
     }
-    return re.sub(r'@@(TITLE|STYLE|DATA|SCRIPT)@@',
+    return re.sub(r'@@(TITLE|METADATA|SCORING|CONVENTIONS|STYLE|DATA|SCRIPT)@@',
                   lambda match: replacements[match[1]], template)
 
 
