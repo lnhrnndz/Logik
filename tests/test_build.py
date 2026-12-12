@@ -59,7 +59,7 @@ class BuildTests(unittest.TestCase):
             source.mkdir()
             output = Path(directory) / 'output'
             # Unsorted inputs; no hardcoded sheet-10/11 navigation.
-            slugs = ['template', 'mock-10', 'sheet-10', 'zukunft', 'sheet-2', 'mock-2']
+            slugs = ['template', 'mock-10', 'sheet-10', 'zukunft', 'sheet-2', 'mock-2', 'mock-1']
             for slug in slugs:
                 exam = copy.deepcopy(self.exam)
                 exam['title'] = f'Titel {slug}'
@@ -67,8 +67,9 @@ class BuildTests(unittest.TestCase):
             builder.build(source, output)
             index = (output / 'index.html').read_text()
             links = list(dict.fromkeys(LinkParser(index).links))
-            self.assertEqual(links, ['mock-2.html', 'mock-10.html', 'zukunft.html',
-                                     'sheet-2.html', 'sheet-10.html', 'template.html'])
+            self.assertEqual(links, ['zukunft.html', 'mock-10.html', 'mock-2.html',
+                                     'mock-1.html', 'sheet-2.html', 'sheet-10.html',
+                                     'template.html'])
             self.assertLess(index.index('id="exams"'), index.index('id="sheets"'))
             self.assertLess(index.index('id="sheets"'), index.index('id="demo"'))
             self.assertEqual(index.count('<article class="exam-card">'), len(slugs))

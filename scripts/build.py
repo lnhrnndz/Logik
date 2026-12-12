@@ -157,7 +157,8 @@ def render_index(exams):
         ('demo', 'Website ausprobieren',
          'Die Template-Demo zeigt die Fragetypen. Sie ist kein vollständiges Mock Exam.'),
     ):
-        cards = [render_card(slug, exam) for slug, exam in exams
+        section_exams = reversed(exams) if section_id == 'exams' else exams
+        cards = [render_card(slug, exam) for slug, exam in section_exams
                  if ('demo' if slug == 'template' else
                      'sheets' if slug.startswith('sheet-') else 'exams') == section_id]
         if cards:
