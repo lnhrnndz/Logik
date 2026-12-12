@@ -326,6 +326,7 @@ test('AI export includes only one exercise with judgments, notes and source', ()
     assert.ok(text.includes(included));
   }
   assert.doesNotMatch(text, /PRIVATE OTHER/);
+  assert.match(text, /Halte nach jeder Aufgabe an und warte auf meine Fragen oder mein „Weiter“/);
 });
 
 test('AI export handles selection questions and unassessed written answers', () => {

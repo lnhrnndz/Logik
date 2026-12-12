@@ -109,6 +109,7 @@
     const lines = [
       'Bitte erkläre mir diese Logikaufgabe Schritt für Schritt. Gehe besonders auf meine falschen oder fehlenden Antworten ein und gib nach Möglichkeit ein Gegenbeispiel.',
       'Falls ich alles richtig habe, erkläre die Begründung. Prüfe den Lösungsschlüssel kritisch und benenne mögliche Unklarheiten. Offene Antworten sind nicht automatisch bewertet.',
+      'Halte nach jeder Aufgabe an und warte auf meine Fragen oder mein „Weiter“, bevor du mit der nächsten Aufgabe fortfährst.',
       '', `Prüfung: ${exam.title}`, `Aufgabe: ${question.id}`, question.prompt, ''
     ];
     if (type === 'open') {
