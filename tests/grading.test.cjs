@@ -34,6 +34,23 @@ test('Kprim blank statements are incorrect, not false judgments', () => {
   assert.equal(scoreQuestion(q, [false, false, false, false]), 1);
 });
 
+test('Kprim scoring for every key and every answered/blank combination', () => {
+  for (let key = 0; key < 16; key++) {
+    const correct = Array.from({ length: 4 }, (_, i) => Boolean(key & (1 << i)));
+    for (let state = 0; state < 81; state++) {
+      let remaining = state;
+      const selected = correct.map(() => {
+        const answer = [null, false, true][remaining % 3];
+        remaining = Math.floor(remaining / 3);
+        return answer;
+      });
+      const count = selected.reduce((sum, answer, i) => sum + (answer === correct[i] ? 1 : 0), 0);
+      assert.equal(scoreQuestion({ correct, points: 2 }, selected),
+        count === 4 ? 2 : count === 3 ? 1 : 0);
+    }
+  }
+});
+
 test('points default to one and support fractional values', () => {
   assert.equal(scoreQuestion({ type: 'single', correct: [0] }, [0]), 1);
   assert.equal(scoreQuestion({ type: 'single', correct: [0], points: 0.5 }, [0]), 0.5);
