@@ -20,7 +20,8 @@ Open `site/index.html` or `site/template.html` directly in a browser. Send
 `site/template.html` on its own; recipients do not need Python or the repository.
 Print / PDF is also available, but a PDF does not retain interactive grading.
 
-The page supports single-choice and multiple-choice grading, written answers,
+The page defaults to Kprim grading and also supports explicit single-choice
+and exact-match multiple-choice questions, written answers,
 optional solution reveals, progress, and restarting. Editing an answer clears
 old grading so results cannot become stale. Answers are deliberately not saved:
 reloading or closing the page loses the attempt. No answer data is transmitted.
@@ -45,10 +46,10 @@ All content is **plain text**, not HTML or Markdown. Unicode logical symbols
   "questions": [
     {
       "id": "q1",
-      "type": "single",
-      "prompt": "Welche Formel ist eine Tautologie?",
-      "options": ["p ∨ ¬p", "p ∧ ¬p"],
-      "correct": [0],
+      "type": "kprim",
+      "prompt": "Beurteile für jede Formel: Ist sie eine Tautologie?",
+      "options": ["p ∨ ¬p", "p ∧ ¬p", "p → p", "p ∧ q"],
+      "correct": [true, false, true, false],
       "points": 2,
       "solution": "p oder seine Negation ist bei jeder Bewertung wahr.",
       "source": "Eigene Aufgabe; Thema: AL, Tautologien."
@@ -57,20 +58,30 @@ All content is **plain text**, not HTML or Markdown. Unicode logical symbols
 }
 ```
 
-- Every question needs a unique text `id`, `type`, and `prompt`.
-- `single`: exactly one correct option. `multiple`: one or more correct options.
-- `options`: at least two distinct nonempty strings. `correct`: an array of
-  **zero-based option indices**. For a question with no true statements, add an
-  explicit “Keine der genannten Antworten” option instead of an empty key.
+- Every question needs a unique text `id` and `prompt`.
+- `kprim` is the **default when `type` is omitted**: exactly four statements in
+  `options`, with four JSON booleans in `correct`, in the same order. Each
+  statement has explicit true/false radio buttons; leaving one blank is not
+  equivalent to answering false. All-true and all-false keys are supported.
+- Explicit `single`: exactly one correct option. Explicit `multiple`: one or
+  more correct options. These retain exact-match grading and use **zero-based
+  option indices** in `correct`, not booleans. For a question with no true
+  options, add a “Keine der genannten Antworten” option instead of an empty key.
+- `options`: distinct nonempty strings (exactly four for Kprim, at least two
+  for other choice types).
 - `points`: positive finite number, defaults to 1.
 - `open`: written question, **not automatically graded**. Omit `options`,
   `correct`, and `points`. `solution` is optional; omit it if unavailable.
 - `solution` and `source` are optional text fields on all question types.
 
-Scoring is deliberately simple: full points for the exact correct set, otherwise
-zero; no partial credit or penalties. Unanswered choice questions receive zero.
-Written questions are excluded from the score denominator. This is **not an
-implementation of the university's Kprim or official examination rubric**.
+Kprim scoring: **4 correct judgments = full points; 3 = half; 0–2 = zero**.
+Blank statements count as incorrect judgments, so three correct answers and one
+blank still earn half points. Progress counts a Kprim question as complete only
+when all four statements have an answer. There are no penalties.
+Explicit single/multiple questions still award full points only for the exact
+correct selection, otherwise zero. Written questions are excluded from the
+score denominator. The Kprim rule is a practice default, **not a verified claim
+about the university's official examination rubric**.
 Solutions for written questions can be revealed immediately; choice answer keys
 and explanations appear after grading. Keys are embedded in the HTML, so this
 is for self-study, not secure assessment.
@@ -103,7 +114,7 @@ JSON so question text cannot break out of its script element.
 - `exams/`: questions and answer keys only.
 - `web/`: shared HTML template, CSS, and browser JavaScript.
 - `scripts/build.py`: standalone HTML and index builder.
-- `tests/`: builder/data validation and exact-set grading tests.
+- `tests/`: builder/data validation, Kprim, and exact-set grading tests.
 - `docs/course-inventory.md`: cleanup report and likely missing sources.
 - `course-materials/`: **ignored local PDFs and cleanup manifest**.
 

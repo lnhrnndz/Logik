@@ -4,6 +4,10 @@
 
   function scoreQuestion(question, selected) {
     const expected = question.correct;
+    if ((question.type ?? 'kprim') === 'kprim') {
+      const correct = expected.filter((answer, index) => selected[index] === answer).length;
+      return (question.points ?? 1) * (correct === 4 ? 1 : correct === 3 ? 0.5 : 0);
+    }
     const actual = new Set(selected);
     return actual.size === expected.length && expected.every(index => actual.has(index))
       ? (question.points ?? 1) : 0;
@@ -33,11 +37,13 @@
   document.getElementById('title').textContent = exam.title;
   document.getElementById('description').textContent = exam.description || '';
 
-  exam.questions.forEach((q, index) => {
+  exam.questions.forEach((question, index) => {
+    const q = { ...question, type: question.type ?? 'kprim' };
     const card = element('fieldset', undefined, 'question');
     card.append(element('legend', `Aufgabe ${index + 1}`));
     const kind = q.type === 'open' ? 'Offene Aufgabe · Selbstkontrolle'
-      : `${q.type === 'single' ? 'Einzelauswahl' : 'Mehrfachauswahl'} · ${q.points ?? 1} Punkte`;
+      : `${q.type === 'kprim' ? 'Kprim · Jede Aussage als richtig oder falsch beurteilen'
+        : q.type === 'single' ? 'Einzelauswahl' : 'Mehrfachauswahl'} · ${q.points ?? 1} Punkte`;
     card.append(element('p', kind, 'muted'));
     card.append(element('p', q.prompt, 'prompt'));
     const inputs = [];
@@ -50,6 +56,23 @@
       const label = element('label', 'Deine Antwort (freiwillig)');
       label.htmlFor = textarea.id;
       card.append(label, textarea);
+    } else if (q.type === 'kprim') {
+      q.options.forEach((option, optionIndex) => {
+        const statement = element('fieldset', undefined, 'statement');
+        statement.append(element('legend', `${optionIndex + 1}. ${option}`));
+        [true, false].forEach(answer => {
+          const label = element('label', undefined, 'option');
+          const input = element('input');
+          input.type = 'radio';
+          input.name = `question-${index}-statement-${optionIndex}`;
+          input.value = String(answer);
+          label.append(input, element('span', answer ? 'Richtig (+)' : 'Falsch (−)'));
+          statement.append(label);
+          inputs.push(input);
+          labels.push(label);
+        });
+        card.append(statement);
+      });
     } else {
       q.options.forEach((option, optionIndex) => {
         const label = element('label', undefined, 'option');
@@ -81,17 +104,33 @@
     records.push({ q, card, inputs, labels, feedback, solution, textarea });
   });
 
+  function answers(record) {
+    if (record.q.type !== 'kprim') {
+      return record.inputs.flatMap((input, index) => input.checked ? [index] : []);
+    }
+    return record.q.options.map((_, index) => {
+      const yes = record.inputs[index * 2];
+      const no = record.inputs[index * 2 + 1];
+      return yes.checked ? true : no.checked ? false : null;
+    });
+  }
+
+  function isComplete(record) {
+    const selected = answers(record);
+    return record.q.type === 'kprim' ? selected.every(answer => answer !== null) : selected.length > 0;
+  }
+
   function updateProgress() {
     const mc = records.filter(record => record.q.type !== 'open');
-    const answered = mc.filter(record => record.inputs.some(input => input.checked)).length;
-    document.getElementById('progress').textContent = `${answered} / ${mc.length} Auswahlaufgaben beantwortet`;
+    const answered = mc.filter(isComplete).length;
+    document.getElementById('progress').textContent = `${answered} / ${mc.length} Auswahlaufgaben vollständig beantwortet`;
   }
 
   function clearGrading() {
     graded = false;
     result.hidden = true;
     records.forEach(record => {
-      record.card.classList.remove('correct', 'incorrect');
+      record.card.classList.remove('correct', 'partial', 'incorrect');
       record.feedback.hidden = true;
       record.labels.forEach(label => label.classList.remove('answer-key'));
       if (record.solution && record.q.type !== 'open') {
@@ -114,25 +153,34 @@
     records.forEach(record => {
       const { q, card, inputs, labels, feedback, solution } = record;
       if (q.type === 'open') return;
-      const selected = inputs.flatMap((input, index) => input.checked ? [index] : []);
+      const selected = answers(record);
       const points = scoreQuestion(q, selected);
       const max = q.points ?? 1;
       earned += points;
       possible += max;
-      if (!selected.length) unanswered++;
+      if (!isComplete(record)) unanswered++;
       card.classList.toggle('correct', points === max);
-      card.classList.toggle('incorrect', points !== max);
-      feedback.textContent = `${selected.length ? (points ? 'Richtig' : 'Nicht richtig') : 'Nicht beantwortet'}: `
-        + `${points} / ${max} Punkte. Richtige Antwort${q.correct.length > 1 ? 'en' : ''}: `
-        + q.correct.map(index => q.options[index]).join('; ');
+      card.classList.toggle('partial', points > 0 && points < max);
+      card.classList.toggle('incorrect', points === 0);
+      const verdict = points === max ? 'Richtig' : points > 0 ? 'Teilweise richtig' : 'Nicht richtig';
+      const key = q.type === 'kprim'
+        ? q.correct.map((answer, index) => `${index + 1}: ${answer ? 'richtig' : 'falsch'}`).join('; ')
+        : q.correct.map(index => q.options[index]).join('; ');
+      feedback.textContent = `${verdict}${isComplete(record) ? '' : ' (unvollständig beantwortet)'}: `
+        + `${points} / ${max} Punkte. Lösung: ${key}`;
       feedback.hidden = false;
-      labels.forEach((label, index) => label.classList.toggle('answer-key', q.correct.includes(index)));
+      labels.forEach((label, index) => {
+        const correct = q.type === 'kprim'
+          ? q.correct[Math.floor(index / 2)] === (index % 2 === 0)
+          : q.correct.includes(index);
+        label.classList.toggle('answer-key', correct);
+      });
       if (solution) solution.hidden = false;
     });
     const openCount = records.filter(record => record.q.type === 'open').length;
     result.textContent = possible
       ? `${earned} / ${possible} Punkte (${Math.round(100 * earned / possible)} %). `
-        + `${unanswered} Auswahlaufgaben unbeantwortet (0 Punkte). `
+        + `${unanswered} Auswahlaufgaben nicht vollständig beantwortet. `
       : 'Keine automatisch bewertbaren Aufgaben. ';
     result.textContent += `${openCount} offene Aufgaben zur Selbstkontrolle; nicht in der Punktzahl enthalten.`;
     result.hidden = false;

@@ -33,7 +33,10 @@ input { accent-color: var(--accent); flex-shrink: 0; }
 textarea { display: block; width: 100%; font: inherit; padding: .7rem; border: 1px solid #8996a3;
   border-radius: .4rem; resize: vertical; margin: .5rem 0 1rem; }
 .correct { border-left: 5px solid #217040; }
+.partial { border-left: 5px solid #966000; }
 .incorrect { border-left: 5px solid #a13832; }
+.statement { min-width: 0; border: 1px solid #cbd4dd; margin: 1rem 0; padding: .5rem .8rem; }
+.statement legend { font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
 .answer-key { border: 2px solid #217040; }
 .feedback { font-weight: 600; }
 .result { background: #e3eef9; border: 1px solid var(--accent); border-radius: .5rem; padding: 1rem; }

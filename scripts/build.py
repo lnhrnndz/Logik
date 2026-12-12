@@ -31,8 +31,8 @@ def validate(exam):
         require(key not in ids, f'Duplicate question id: {key}')
         ids.add(key)
         require(text(q.get('prompt')), f'{key}: missing prompt')
-        kind = q.get('type')
-        require(kind in ('single', 'multiple', 'open'), f'{key}: unknown type')
+        kind = q.get('type', 'kprim')
+        require(kind in ('kprim', 'single', 'multiple', 'open'), f'{key}: unknown type')
         for field in ('solution', 'source'):
             require(isinstance(q.get(field, ''), str), f'{key}: {field} must be text')
         if kind == 'open':
@@ -47,6 +47,12 @@ def validate(exam):
                 f'{key}: provide at least two text options')
         require(len(set(options)) == len(options), f'{key}: duplicate options')
         correct = q.get('correct')
+        if kind == 'kprim':
+            require(len(options) == 4, f'{key}: Kprim needs exactly four statements')
+            require(isinstance(correct, list) and len(correct) == 4
+                    and all(type(answer) is bool for answer in correct),
+                    f'{key}: Kprim correct must contain four booleans')
+            continue
         require(isinstance(correct, list) and bool(correct), f'{key}: correct must be a nonempty array')
         require(all(type(i) is int and 0 <= i < len(options) for i in correct),
                 f'{key}: correct contains an invalid zero-based index')

@@ -4,31 +4,30 @@
   "questions": [
     {
       "id": "tautologie",
-      "type": "single",
       "points": 2,
-      "prompt": "Welche Formel ist eine Tautologie?",
+      "prompt": "Beurteile für jede Formel: Ist sie eine Tautologie?",
       "options": ["p ∧ ¬p", "p ∨ ¬p", "p → q", "p ∧ q"],
-      "correct": [1],
+      "correct": [false, true, false, false],
       "solution": "p ∨ ¬p ist bei jeder booleschen Bewertung wahr: Ist p wahr, ist das linke Disjunkt wahr; ist p falsch, ist ¬p wahr.",
       "source": "Eigene Demoaufgabe zur klassischen Aussagenlogik (AL)."
     },
     {
       "id": "folgerung",
-      "type": "multiple",
+      "type": "kprim",
       "points": 2,
-      "prompt": "Welche Formeln folgen aus der Prämissenmenge {p → q, p}? Wähle alle richtigen Antworten.",
+      "prompt": "Beurteile für jede Formel: Folgt sie aus der Prämissenmenge {p → q, p}?",
       "options": ["q", "¬q", "p ∧ q", "¬p"],
-      "correct": [0, 2],
+      "correct": [true, false, true, false],
       "solution": "Aus p → q und p folgt q durch Modus ponens. Zusammen mit der Prämisse p folgt auch p ∧ q. Bei p = wahr und q = wahr sind beide Prämissen wahr, ¬p und ¬q aber falsch.",
       "source": "Eigene Demoaufgabe zu Folgerung und Modus ponens."
     },
     {
       "id": "quantoren",
-      "type": "single",
+      "type": "kprim",
       "points": 2,
-      "prompt": "Welche Formel ist in klassischer Prädikatenlogik äquivalent zu ¬∀x Px?",
+      "prompt": "Beurteile für jede Formel: Ist sie in klassischer Prädikatenlogik äquivalent zu ¬∀x Px?",
       "options": ["∀x ¬Px", "∃x ¬Px", "¬∃x Px", "∃x Px"],
-      "correct": [1],
+      "correct": [false, true, false, false],
       "solution": "Nicht alle Gegenstände haben P genau dann, wenn es mindestens einen Gegenstand gibt, der P nicht hat. Daher gilt ¬∀x Px ↔ ∃x ¬Px.",
       "source": "Eigene Demoaufgabe zur klassischen Prädikatenlogik (PL)."
     },

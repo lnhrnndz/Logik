@@ -14,6 +14,9 @@ spec.loader.exec_module(builder)
 class BuildTests(unittest.TestCase):
     def setUp(self):
         self.exam = json.loads((ROOT / 'exams/template.json').read_text())
+        # Legacy choice fixture; real template exercises default to Kprim.
+        self.exam['questions'][0]['type'] = 'single'
+        self.exam['questions'][0]['correct'] = [1]
 
     def test_all_exams_validate(self):
         for path in (ROOT / 'exams').glob('*.json'):
@@ -63,6 +66,27 @@ class BuildTests(unittest.TestCase):
                 exam['questions'][0][field] = value
                 with self.assertRaises(ValueError):
                     builder.validate(exam)
+
+    def test_kprim_is_default_and_accepts_all_false(self):
+        q = self.exam['questions'][0]
+        del q['type']
+        q['correct'] = [False] * 4
+        builder.validate(self.exam)
+        q['type'] = 'kprim'
+        q['correct'] = [True] * 4
+        builder.validate(self.exam)
+
+    def test_invalid_kprim_rejected(self):
+        q = self.exam['questions'][0]
+        q['type'] = 'kprim'
+        for key in ([0, 1, 2, 3], [True] * 3, [True, False, None, True], []):
+            q['correct'] = key
+            with self.assertRaises(ValueError):
+                builder.validate(self.exam)
+        q['correct'] = [True] * 4
+        q['options'] = ['A', 'B', 'C']
+        with self.assertRaises(ValueError):
+            builder.validate(self.exam)
 
     def test_duplicate_ids_rejected(self):
         self.exam['questions'][1]['id'] = self.exam['questions'][0]['id']
