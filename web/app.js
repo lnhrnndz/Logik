@@ -13,9 +13,77 @@
       ? (question.points ?? 1) : 0;
   }
 
-  // Expose only the pure grading function to Node's built-in test runner.
+  const copy = value => JSON.parse(JSON.stringify(value));
+
+  // In-memory attempt only. Snapshots are copied at every boundary so editing
+  // answers or a returned export can never change previously graded evidence.
+  function createAttempt(exam, attemptId, startedAt) {
+    let submissions = [];
+    let lockedNotes = null;
+
+    function snapshot(draft, gradedAt = null) {
+      const items = exam.questions.map(q => {
+        const type = q.type ?? 'kprim';
+        const entry = draft[q.id] || {};
+        const answer = type === 'open' ? (entry.answer ?? '')
+          : type === 'kprim' ? (entry.answer ?? [null, null, null, null])
+            : (entry.answer ?? []);
+        const blank = type === 'open' ? !answer.trim()
+          : type === 'kprim' ? answer.every(a => a === null) : answer.length === 0;
+        const complete = type === 'kprim' ? answer.every(a => a !== null) : !blank;
+        const automatic = type !== 'open';
+        return {
+          question_id: q.id, type,
+          task_families: q.task_families || [], topics: q.topics || [],
+          source: q.source || '',
+          answer: copy(answer), blank, complete,
+          blank_judgments: type === 'kprim' ? answer.map((a, i) => a === null ? i : -1).filter(i => i >= 0) : [],
+          grading_mode: automatic ? 'automatic' : 'manual_review',
+          points_available: automatic ? (q.points ?? 1) : null,
+          points_awarded: automatic && gradedAt !== null ? scoreQuestion(q, answer) : null,
+          assessment_status: !automatic ? 'unassessed' : gradedAt === null ? 'not_graded' : 'graded',
+          notes_before_grading: lockedNotes === null ? (entry.before || '') : lockedNotes[q.id],
+          notes_after_grading: entry.after || ''
+        };
+      });
+      return {
+        graded_at: gradedAt,
+        questions: items,
+        automatic_points_awarded: gradedAt === null ? null
+          : items.reduce((sum, q) => sum + (q.points_awarded ?? 0), 0),
+        automatic_points_available: items.reduce((sum, q) => sum + (q.points_available ?? 0), 0),
+        manual_review_count: items.filter(q => q.grading_mode === 'manual_review').length
+      };
+    }
+
+    return {
+      grade(draft, at) {
+        if (lockedNotes === null) {
+          lockedNotes = Object.fromEntries(exam.questions.map(q => [q.id, draft[q.id]?.before || '']));
+        }
+        const submission = { submission_number: submissions.length + 1,
+          phase: submissions.length ? 'correction_after_feedback' : 'first_graded_submission',
+          ...snapshot(draft, at) };
+        submissions.push(submission);
+        return copy(submission);
+      },
+      export(draft, at) {
+        return copy({
+          export_schema_version: 1, exported_at: at,
+          exam: { id: exam.id, title: exam.title, content_version: exam.content_version },
+          attempt: { id: attemptId, started_at: startedAt,
+            notes_before_grading_locked: lockedNotes !== null,
+            first_graded_submission: submissions[0] || null,
+            subsequent_submissions: submissions.slice(1),
+            current_draft: snapshot(draft) }
+        });
+      }
+    };
+  }
+
+  // Pure grading and attempt state are testable without a browser dependency.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { scoreQuestion };
+    module.exports = { scoreQuestion, createAttempt };
     return;
   }
 
@@ -25,6 +93,13 @@
   const questions = document.getElementById('questions');
   const records = [];
   let graded = false;
+  function newAttempt() {
+    const started = new Date().toISOString();
+    // crypto.randomUUID is not available in every file:// browser context.
+    const bytes = crypto.getRandomValues(new Uint32Array(4));
+    return createAttempt(exam, Array.from(bytes, n => n.toString(16).padStart(8, '0')).join(''), started);
+  }
+  let attempt = newAttempt();
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -100,8 +175,22 @@
       card.append(element('p', 'Für diese Aufgabe ist keine Musterlösung hinterlegt.', 'muted'));
     }
     if (q.source) card.append(element('p', `Bezug: ${q.source}`, 'source'));
+    const notes = {};
+    for (const [phase, title] of [
+      ['before', 'Vor der ersten Auswertung (optional): Gedankengang, Unsicherheit, Schwierigkeiten'],
+      ['after', 'Nach der Auswertung (optional): Reflexion nach dem Feedback']
+    ]) {
+      const field = element('textarea');
+      field.id = `notes-${phase}-${index}`;
+      field.rows = 2;
+      if (phase === 'after') field.disabled = true;
+      const label = element('label', title);
+      label.htmlFor = field.id;
+      card.append(label, field);
+      notes[phase] = field;
+    }
     questions.append(card);
-    records.push({ q, card, inputs, labels, feedback, solution, textarea });
+    records.push({ q, card, inputs, labels, feedback, solution, textarea, notes });
   });
 
   function answers(record) {
@@ -113,6 +202,13 @@
       const no = record.inputs[index * 2 + 1];
       return yes.checked ? true : no.checked ? false : null;
     });
+  }
+
+  function draft() {
+    return Object.fromEntries(records.map(record => [record.q.id, {
+      answer: record.q.type === 'open' ? record.textarea.value : answers(record),
+      before: record.notes.before.value, after: record.notes.after.value
+    }]));
   }
 
   function isComplete(record) {
@@ -140,13 +236,23 @@
     });
   }
 
-  form.addEventListener('change', () => {
-    if (graded) clearGrading();
-    updateProgress();
+  form.addEventListener('input', event => {
+    // Notes are context, never answers or a reason to invalidate points.
+    if (!records.some(record => Object.values(record.notes).includes(event.target))) {
+      if (graded) clearGrading();
+      updateProgress();
+    }
   });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    attempt.grade(draft(), new Date().toISOString());
+    records.forEach(record => {
+      record.notes.before.readOnly = true;
+      record.notes.after.disabled = false;
+    });
+    document.getElementById('attempt-status').textContent =
+      'Erste Auswertung gesichert. Vorabnotizen sind gesperrt; weitere Auswertungen gelten als Korrekturen nach Feedback.';
     let earned = 0;
     let possible = 0;
     let unanswered = 0;
@@ -189,11 +295,30 @@
   });
 
   document.getElementById('restart').addEventListener('click', () => {
-    if (!window.confirm('Alle Antworten und Ergebnisse löschen?')) return;
+    if (!window.confirm('Alle Antworten, Notizen, Erstabgabe und Korrekturen dieses Versuchs löschen? Bereits heruntergeladene Dateien bleiben erhalten.')) return;
     form.reset();
+    attempt = newAttempt();
+    records.forEach(record => {
+      record.notes.before.readOnly = false;
+      record.notes.after.disabled = true;
+    });
+    document.getElementById('attempt-status').textContent = 'Noch keine Auswertung. Vorabnotizen sind bis zur ersten Auswertung bearbeitbar.';
     clearGrading();
     records.forEach(record => { if (record.solution) record.solution.open = false; });
     updateProgress();
+  });
+  document.getElementById('download-results').addEventListener('click', () => {
+    const data = attempt.export(draft(), new Date().toISOString());
+    const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = `logik-ergebnisse-${data.attempt.id}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    // Allow the browser to start reading the Blob before releasing it.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   document.getElementById('print').addEventListener('click', () => window.print());
   updateProgress();

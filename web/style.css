@@ -32,6 +32,7 @@ legend { font-weight: 700; padding: 0 .5rem; }
 input { accent-color: var(--accent); flex-shrink: 0; }
 textarea { display: block; width: 100%; font: inherit; padding: .7rem; border: 1px solid #8996a3;
   border-radius: .4rem; resize: vertical; margin: .5rem 0 1rem; }
+textarea[readonly] { background: #f3f5f7; border-style: dashed; }
 .correct { border-left: 5px solid #217040; }
 .partial { border-left: 5px solid #966000; }
 .incorrect { border-left: 5px solid #a13832; }

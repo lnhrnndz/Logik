@@ -201,6 +201,43 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             builder.validate(self.exam)
 
+    def test_content_version_is_deterministic_and_tracks_source_changes(self):
+        def embedded(exam):
+            page = builder.render(exam)
+            return json.loads(page.split('<script id="exam-data" type="application/json">')[1]
+                              .split('</script>')[0])
+        original = copy.deepcopy(self.exam)
+        data = embedded(self.exam)
+        self.assertRegex(data['content_version'], r'^sha256:[0-9a-f]{64}$')
+        self.assertEqual(data['id'], self.exam['id'])
+        self.assertEqual(self.exam, original)  # Render never mutates the source.
+        reordered = dict(reversed(list(self.exam.items())))
+        self.assertEqual(embedded(reordered)['content_version'], data['content_version'])
+        for change in ('prompt', 'points', 'correct', 'topics'):
+            exam = copy.deepcopy(self.exam)
+            q = exam['questions'][0]
+            q[change] = {'prompt': 'Changed', 'points': 3, 'correct': [0],
+                         'topics': ['T-equivalence']}[change]
+            self.assertNotEqual(embedded(exam)['content_version'], data['content_version'])
+            self.assertEqual(embedded(exam)['id'], data['id'])
+        legacy = copy.deepcopy(self.exam)
+        del legacy['id']
+        self.assertEqual(embedded(legacy)['id'], embedded(legacy)['content_version'])
+
+    def test_metadata_validation(self):
+        for field, values in [('task_families', [[], ['wrong'], ['F01-consequence'] * 2, 'F01-consequence']),
+                              ('topics', [[], ['wrong'], ['T-entailment'] * 2, [None]])]:
+            for value in values:
+                exam = copy.deepcopy(self.exam)
+                exam['questions'][0][field] = value
+                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                    builder.validate(exam)
+        for value in ('', 3, None):
+            exam = copy.deepcopy(self.exam)
+            exam['id'] = value
+            with self.assertRaises(ValueError):
+                builder.validate(exam)
+
     def test_empty_input_fails(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)

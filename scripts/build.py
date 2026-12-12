@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import html
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -22,6 +23,8 @@ def validate(exam):
 
     require(isinstance(exam, dict), 'Exam must be an object')
     require(text(exam.get('title')), 'Exam needs a title')
+    if 'id' in exam:
+        require(text(exam['id']), 'Exam id must be nonempty text')
     require(isinstance(exam.get('description', ''), str), 'Description must be text')
     questions = exam.get('questions')
     require(isinstance(questions, list) and bool(questions), 'Exam needs questions')
@@ -33,6 +36,14 @@ def validate(exam):
         require(key not in ids, f'Duplicate question id: {key}')
         ids.add(key)
         require(text(q.get('prompt')), f'{key}: missing prompt')
+        for field, pattern in (('task_families', r'F\d{2}-[a-z-]+'),
+                               ('topics', r'T-[a-z-]+')):
+            if field in q:
+                values = q[field]
+                require(isinstance(values, list) and bool(values)
+                        and all(isinstance(v, str) and re.fullmatch(pattern, v) for v in values)
+                        and len(set(values)) == len(values),
+                        f'{key}: {field} must contain distinct blueprint identifiers')
         kind = q.get('type', 'kprim')
         require(kind in ('kprim', 'single', 'multiple', 'open'), f'{key}: unknown type')
         for field in ('solution', 'source'):
@@ -65,8 +76,13 @@ def validate(exam):
 
 def render(exam):
     validate(exam)
+    # Hash canonical source content, not build time or generated UI code.
+    canonical = json.dumps(exam, ensure_ascii=False, allow_nan=False,
+                           sort_keys=True, separators=(',', ':'))
+    version = 'sha256:' + hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+    published = {**exam, 'id': exam.get('id', version), 'content_version': version}
     # Keep data inert even if a question contains HTML/script-looking text.
-    data = json.dumps(exam, ensure_ascii=False, allow_nan=False)
+    data = json.dumps(published, ensure_ascii=False, allow_nan=False)
     data = data.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     template = (ROOT / 'web/template.html').read_text(encoding='utf-8')
     replacements = {

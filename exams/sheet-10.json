@@ -1,9 +1,12 @@
 {
+  "id": "sheet-10",
   "title": "Einführung in die formale Logik I · Übungsblatt 10",
   "description": "Übungsblatt 10 (30.11.2026), Herbstsemester 2026. Aufgaben aus dem Übungsblatt; Antwortschlüssel und Formalisierungsvorschläge aus der offiziellen Musterlösung vom 08.12.2026. Die Musterlösung nennt nur Gesamtpunkte je Aufgabe: Aufgabe 1: 10, Aufgabe 2: 32, Aufgabe 3: 44, Aufgabe 4: 14 Punkte (insgesamt 100). Diese Gesamtpunkte werden hier nicht auf Teilaufgaben verteilt; die automatisch bewerteten Teilaufgaben verwenden je einen Übungspunkt, keine offizielle Gesamtbewertung. Kprim: vier richtige Urteile = voller Punkt, drei = halber Punkt, sonst null. Multiple und Single: nur die exakt richtige Auswahl erhält den Punkt. Offene Aufgaben werden nicht automatisch bewertet. Die Beth-Beweise zu Aufgabe 3 sind nicht als Lösung transkribiert.",
   "questions": [
     {
       "id": "s10-1-1",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation"],
       "type": "multiple",
       "prompt": "Aufgabe 1\nKreuzen Sie diejenigen Ausdrücke an, die die prädikatenlogische Struktur der Überlegung des Pinguins korrekt wiedergeben (berücksichtigen Sie äquivalente Formeln und unterschiedlich detaillierte Formalisierungen).\n\nPENGUINS ARE BLACK AND WHITE.\nSOME OLD TV SHOWS ARE BLACK AND WHITE.\nTHEREFORE, SOME PENGUINS ARE OLD TV SHOWS.\n\nLogic: another thing that\npenguins aren’t very good at.\n\n1.1. Penguins are black and white.",
       "options": [
@@ -25,6 +28,8 @@
     },
     {
       "id": "s10-1-2",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation"],
       "type": "multiple",
       "prompt": "Aufgabe 1\nKreuzen Sie diejenigen Ausdrücke an, die die prädikatenlogische Struktur der Überlegung des Pinguins korrekt wiedergeben (berücksichtigen Sie äquivalente Formeln und unterschiedlich detaillierte Formalisierungen).\n\n1.2. Some old TV shows are black and white.",
       "options": [
@@ -46,6 +51,8 @@
     },
     {
       "id": "s10-1-3",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation"],
       "type": "multiple",
       "prompt": "Aufgabe 1\nKreuzen Sie diejenigen Ausdrücke an, die die prädikatenlogische Struktur der Überlegung des Pinguins korrekt wiedergeben (berücksichtigen Sie äquivalente Formeln und unterschiedlich detaillierte Formalisierungen).\n\n1.3. Therefore, some Penguins are old TV shows.",
       "options": [
@@ -67,6 +74,8 @@
     },
     {
       "id": "s10-1-4",
+      "task_families": ["F07-arguments"],
+      "topics": ["T-valid-patterns", "T-fallacies"],
       "type": "kprim",
       "prompt": "1.4. Helfen Sie dem Pinguin auf die Sprünge: Mit welcher zweiten Prämisse ergibt sich ein gültiger Schluss?\n\nPenguins are black and white.\n???\nTherefore, some penguins are old TV shows.",
       "options": [
@@ -81,6 +90,8 @@
     },
     {
       "id": "s10-1-5",
+      "task_families": ["F07-arguments"],
+      "topics": ["T-valid-patterns", "T-fallacies"],
       "type": "kprim",
       "prompt": "1.5. Mit welcher ersten Prämisse ergibt sich ein gültiger Schluss?\n\n???\nSome old TV shows are black and white.\nTherefore, some penguins are old TV shows.",
       "options": [
@@ -94,6 +105,8 @@
     },
     {
       "id": "s10-2-a",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation"],
       "type": "open",
       "prompt": "Aufgabe 2\nGeben Sie die prädikatenlogische Struktur der folgenden Sätze mit Hilfe der Sprache PL so detailliert wie möglich an. (Bitte geben Sie auch die Interpretation aller Prädikat- und Individuenkonstanten an, die Sie verwenden.)\n\n(a) Alle Häuser, die in der Parkstrasse stehen, haben schadhafte Dächer.",
       "solution": "∀x(Px ∧ Qxa → Rx)\n\nPx: x ist ein Haus\nQxy: x steht in y\nRx: x hat ein schadhaftes Dach\na: die Parkstrasse",
@@ -101,6 +114,8 @@
     },
     {
       "id": "s10-2-b",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation"],
       "type": "open",
       "prompt": "Aufgabe 2\nGeben Sie die prädikatenlogische Struktur der folgenden Sätze mit Hilfe der Sprache PL so detailliert wie möglich an. (Bitte geben Sie auch die Interpretation aller Prädikat- und Individuenkonstanten an, die Sie verwenden.)\n\n(b) Nur die Hotels, die in der Parkstrasse stehen, sind teuer.",
       "solution": "∀x(Px ∧ Rx → Qxa)\n\nPx: x ist ein Hotel\nQxy: x steht in y\nRx: x ist teuer\na: die Parkstrasse",
@@ -108,6 +123,8 @@
     },
     {
       "id": "s10-2-c",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation"],
       "type": "open",
       "prompt": "Aufgabe 2\nGeben Sie die prädikatenlogische Struktur der folgenden Sätze mit Hilfe der Sprache PL so detailliert wie möglich an. (Bitte geben Sie auch die Interpretation aller Prädikat- und Individuenkonstanten an, die Sie verwenden.)\n\n(c) Wer (oder was) ins Gefängnis geht, geht nicht über Los.",
       "solution": "Lösungsvorschlag 1:\n∀x(Px → ¬Qx)\nPx: x geht ins Gefängnis\nQx: x geht über Los\n\nLösungsvorschlag 2:\n∀x(Pxa → ¬Qxb)\nPxy: x geht nach/zu/in y\nQxy: x geht über y\na: das Gefängnis\nb: Los",
@@ -115,6 +132,8 @@
     },
     {
       "id": "s10-2-d",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation", "T-quantifier-order"],
       "type": "open",
       "prompt": "Aufgabe 2\nGeben Sie die prädikatenlogische Struktur der folgenden Sätze mit Hilfe der Sprache PL so detailliert wie möglich an. (Bitte geben Sie auch die Interpretation aller Prädikat- und Individuenkonstanten an, die Sie verwenden.)\n\n(d) Wenn jedes Kind ein Spielzeug mitnimmt, bleibt kein Spielzeug im Garten zurück.",
       "solution": "∀x(Px → ∃y(Qy ∧ Rxy)) → ¬∃x(Qx ∧ Sxa)\n\nPx: x ist ein Kind\nQx: x ist ein Spielzeug\nRxy: x nimmt y mit\nSxy: x bleibt in y zurück\na: der Garten",
@@ -122,36 +141,48 @@
     },
     {
       "id": "s10-3-a",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
       "type": "open",
       "prompt": "Aufgabe 3\nBeweisen Sie mit Hilfe des Beth-Kalküls, dass es sich bei den folgenden Formeln um prädikatenlogische Tautologien handelt. Bitte erläutern Sie Ihre Beweise: Nummerieren Sie die Zeilen und geben Sie an, aus welchen anderen Zeilen sie durch Anwendung welcher Regel jeweils gewonnen wurden (vgl. die Folien zur 10. Vorlesung).\n\na) ∃xPx → ∃yPy",
       "source": "course-materials/exercises/exercise-10.pdf, S. 2, Aufgabe 3(a); Beweis in course-materials/official-solutions/solution-10.pdf, S. 3, Aufgabe 3(a), hier nicht transkribiert."
     },
     {
       "id": "s10-3-b",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
       "type": "open",
       "prompt": "Aufgabe 3\nBeweisen Sie mit Hilfe des Beth-Kalküls, dass es sich bei den folgenden Formeln um prädikatenlogische Tautologien handelt. Bitte erläutern Sie Ihre Beweise: Nummerieren Sie die Zeilen und geben Sie an, aus welchen anderen Zeilen sie durch Anwendung welcher Regel jeweils gewonnen wurden (vgl. die Folien zur 10. Vorlesung).\n\nb) ∀xPx ↔ ¬∃x¬Px",
       "source": "course-materials/exercises/exercise-10.pdf, S. 2, Aufgabe 3(b); Beweis in course-materials/official-solutions/solution-10.pdf, S. 3, Aufgabe 3(b), hier nicht transkribiert."
     },
     {
       "id": "s10-3-c",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
       "type": "open",
       "prompt": "Aufgabe 3\nBeweisen Sie mit Hilfe des Beth-Kalküls, dass es sich bei den folgenden Formeln um prädikatenlogische Tautologien handelt. Bitte erläutern Sie Ihre Beweise: Nummerieren Sie die Zeilen und geben Sie an, aus welchen anderen Zeilen sie durch Anwendung welcher Regel jeweils gewonnen wurden (vgl. die Folien zur 10. Vorlesung).\n\nc) ∃xPx ↔ ¬∀x¬Px",
       "source": "course-materials/exercises/exercise-10.pdf, S. 2, Aufgabe 3(c); Beweis in course-materials/official-solutions/solution-10.pdf, S. 3, Aufgabe 3(c), hier nicht transkribiert."
     },
     {
       "id": "s10-3-d",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
       "type": "open",
       "prompt": "Aufgabe 3\nBeweisen Sie mit Hilfe des Beth-Kalküls, dass es sich bei den folgenden Formeln um prädikatenlogische Tautologien handelt. Bitte erläutern Sie Ihre Beweise: Nummerieren Sie die Zeilen und geben Sie an, aus welchen anderen Zeilen sie durch Anwendung welcher Regel jeweils gewonnen wurden (vgl. die Folien zur 10. Vorlesung).\n\nd) ∃x(Px ∧ Qx) → ∃xPx ∧ ∃xQx",
       "source": "course-materials/exercises/exercise-10.pdf, S. 2, Aufgabe 3(d); Beweis in course-materials/official-solutions/solution-10.pdf, S. 4, Aufgabe 3(d), hier nicht transkribiert."
     },
     {
       "id": "s10-3-e",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
       "type": "open",
       "prompt": "Aufgabe 3\nBeweisen Sie mit Hilfe des Beth-Kalküls, dass es sich bei den folgenden Formeln um prädikatenlogische Tautologien handelt. Bitte erläutern Sie Ihre Beweise: Nummerieren Sie die Zeilen und geben Sie an, aus welchen anderen Zeilen sie durch Anwendung welcher Regel jeweils gewonnen wurden (vgl. die Folien zur 10. Vorlesung).\n\ne) ∀xPx ∨ ∀xQx → ∀x(Px ∨ Qx)",
       "source": "course-materials/exercises/exercise-10.pdf, S. 2, Aufgabe 3(e); Beweis in course-materials/official-solutions/solution-10.pdf, S. 4, Aufgabe 3(e), hier nicht transkribiert."
     },
     {
       "id": "s10-4-a",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(a) ¬(∀x¬Rxx ∧ ∀x∀y∀z(Rxy∧Ryz→Rxz) → ∀x∀y(Rxy → ¬Ryx))",
       "options": [
@@ -172,6 +203,8 @@
     },
     {
       "id": "s10-4-b",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(b) ∃x((Pxa ∧ Qx) ∧ ∀y(Qy ∧ ¬Ryy → Rxy)) → ∃x((Pxa ∧ Qx) ∧ Rxx)",
       "options": [
@@ -192,6 +225,8 @@
     },
     {
       "id": "s10-4-c",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(c) ∀x((Px → Qx) ∧ ∃x(Px ∧ Rx) → ∃x(Qx ∧ Rx))",
       "options": [
@@ -212,6 +247,8 @@
     },
     {
       "id": "s10-4-d",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope", "T-free-bound"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(d) ∀x¬∃y(Pxy → Qx ∧ Rxy) ∨ (Qb → ¬Pxy) ∧ ∃z∀x(¬Rzx → ¬Pxy)",
       "options": [
@@ -232,6 +269,8 @@
     },
     {
       "id": "s10-4-e",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(e) ¬(∀x(Px → Qx) ∧ ∃x(Px ∧ Rx) ∨ ∃x(Qx ∧ Rx))",
       "options": [
@@ -252,6 +291,8 @@
     },
     {
       "id": "s10-4-f",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(f) ¬∀x(¬Rxx ∧ ∀x∀y∀z(Rxy ∧ Ryz → Rxz) → ∀x∀y(Rxy → ¬Ryx))",
       "options": [
@@ -273,6 +314,8 @@
     },
     {
       "id": "s10-4-g",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "prompt": "Aufgabe 4\nPrüfen Sie die nachstehenden Ausdrücke auf ihre Formelhaftigkeit hin. Für Zeichenketten, die keine PL-Formeln sind, kreuzen Sie bitte „keine PL-Formel“ an. Wenn es sich aber um eine PL-Formel handelt, kreuzen Sie bitte an, mit welcher Art von Formel Sie es zu tun haben. (Wenn es sich um eine Negation handelt, unterscheiden Sie bitte, welche Formel jeweils negiert wurde, ob es sich also um eine negierte Konjunktion, eine negierte Adjunktion, ein negiertes Konditional oder ein negiertes Bikonditional handelt.)\n\n(g) ∃x∀y((Px → Qy) ∧ (Rx → ¬Qy) → ∀z(¬Sz ∧ ¬Rxz))",
       "options": [

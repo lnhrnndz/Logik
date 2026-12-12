@@ -1,9 +1,12 @@
 {
+  "id": "template",
   "title": "Logik I · Template & Kurz-Demo",
   "description": "Vier kurze Beispielaufgaben zum Ausprobieren der Website. Keine vollständige oder repräsentative Probeklausur; keine offizielle Prüfungsbewertung.",
   "questions": [
     {
       "id": "tautologie",
+      "task_families": ["F01-consequence"],
+      "topics": ["T-entailment"],
       "points": 2,
       "prompt": "Beurteile für jede Formel: Ist sie eine Tautologie?",
       "options": ["p ∧ ¬p", "p ∨ ¬p", "p → q", "p ∧ q"],
@@ -13,6 +16,8 @@
     },
     {
       "id": "folgerung",
+      "task_families": ["F01-consequence", "F07-arguments"],
+      "topics": ["T-entailment", "T-valid-patterns"],
       "type": "kprim",
       "points": 2,
       "prompt": "Beurteile für jede Formel: Folgt sie aus der Prämissenmenge {p → q, p}?",
@@ -23,6 +28,8 @@
     },
     {
       "id": "quantoren",
+      "task_families": ["F01-consequence"],
+      "topics": ["T-equivalence"],
       "type": "kprim",
       "points": 2,
       "prompt": "Beurteile für jede Formel: Ist sie in klassischer Prädikatenlogik äquivalent zu ¬∀x Px?",
@@ -33,6 +40,8 @@
     },
     {
       "id": "gegenbewertung",
+      "task_families": ["F07-arguments"],
+      "topics": ["T-fallacies", "T-counterexample"],
       "type": "open",
       "prompt": "Zeige mit einer Gegenbewertung, dass aus p → q und q nicht notwendigerweise p folgt. Begründe deine Antwort kurz.",
       "solution": "Setze p = falsch und q = wahr. Dann sind p → q und q beide wahr, während p falsch ist. Es gibt also eine Bewertung mit wahren Prämissen und falscher Konklusion; der Schluss ist ungültig (fallacia consequentis).",

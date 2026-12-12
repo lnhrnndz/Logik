@@ -1,9 +1,12 @@
 {
+  "id": "sheet-11",
   "title": "Logik I · Übungsblatt 11 (07.12.2026)",
   "description": "Vollständige Aufgaben 1–15 aus Übungsblatt 11 mit den Schlüsseln und Musterlösungen der offiziellen Lösung. Originalumfang: 100 Punkte. Offene Aufgaben (7, 8, 11, 14 und 15; zusammen 50 Originalpunkte) bleiben unbewertet; ihre ursprünglichen Gesamtpunktzahlen stehen im Aufgabentext. Aufgabe 12 hat im Original 8 Punkte insgesamt, ohne ausdrücklich ausgewiesene Einzelgewichtung; die Website vergibt hier je Formel 1 Übungspunkt. Die automatisch erreichbaren 50 Punkte sind daher keine offizielle Gesamtbewertung oder Klausurnote. Kprim: vier richtige Urteile ergeben die volle Punktzahl, drei die halbe, sonst null. Die offiziellen Schlüssel werden unverändert übernommen, auch bei Aufgabe 4(b) und 12(h).",
   "questions": [
     {
       "id": "11-1",
+      "task_families": ["F12-puzzles"],
+      "topics": ["T-knights-knaves", "T-constraint-reasoning"],
       "type": "kprim",
       "points": 4,
       "prompt": "Aufgabe 1 (kprim 4 Punkte)\nJeder Bewohner der Insel der Ritter und Schurken ist entweder ein Ritter oder ein Schurke. Alles, was Ritter sagen, ist wahr. Alles, was Schurken sagen, ist falsch. Auf der Insel begegnen Ihnen die zwei Inselbewohner Armin und Barnim. Armin behauptet, dass mindestens einer von beiden ein Schurke und 5+7=12 sei. Welche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
@@ -19,6 +22,8 @@
     },
     {
       "id": "11-2",
+      "task_families": ["F01-consequence"],
+      "topics": ["T-entailment", "T-consistency"],
       "type": "kprim",
       "points": 2,
       "prompt": "Aufgabe 2 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
@@ -34,6 +39,8 @@
     },
     {
       "id": "11-3",
+      "task_families": ["F01-consequence"],
+      "topics": ["T-entailment", "T-consistency"],
       "type": "kprim",
       "points": 2,
       "prompt": "Aufgabe 3 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
@@ -49,6 +56,8 @@
     },
     {
       "id": "11-4",
+      "task_families": ["F03-subformulas", "F02-syntax-classification"],
+      "topics": ["T-subformula", "T-immediate-subformula", "T-free-bound"],
       "type": "kprim",
       "points": 2,
       "prompt": "Aufgabe 4 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
@@ -64,6 +73,8 @@
     },
     {
       "id": "11-5",
+      "task_families": ["F01-consequence", "F10-relations-sets"],
+      "topics": ["T-entailment", "T-consistency", "T-set-relations"],
       "type": "kprim",
       "points": 2,
       "prompt": "Aufgabe 5 (kprim 2 Punkte)\nM sei eine Menge von Aussagen A1, A2, A3, ... , An , aus denen die Aussage A folgt. M sei eine echte Teilmenge von M*. Welche der nachstehenden Aussagen treffen dann zu (+), welche nicht (-)?",
@@ -79,6 +90,8 @@
     },
     {
       "id": "11-6",
+      "task_families": ["F01-consequence", "F11-language-connectives"],
+      "topics": ["T-entailment", "T-equivalence", "T-meta-object"],
       "type": "kprim",
       "points": 2,
       "prompt": "Aufgabe 6 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
@@ -94,6 +107,8 @@
     },
     {
       "id": "11-7",
+      "task_families": ["F03-subformulas"],
+      "topics": ["T-subformula", "T-precedence"],
       "type": "open",
       "prompt": "Aufgabe 7 (4 Punkte)\nWieviele Teilformeln hat die nachstehende Formel? Tragen Sie Ihre Antwort (eine Ziffer zwischen 1 und 20) in das Kästchen ein.\nDie Formel p ∨ q → ( p ∧ q → r) ⟷ p ∨ q ∧ s → ¬q hat [   ] Teilformeln.",
       "solution": "13",
@@ -101,6 +116,8 @@
     },
     {
       "id": "11-8a",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
       "type": "open",
       "prompt": "Aufgabe 8(a) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(a) p ∨ q ⟷ r → ¬s ∨ t ∧ ¬u",
       "solution": "BApqMrANsKtNu",
@@ -108,6 +125,8 @@
     },
     {
       "id": "11-8b",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
       "type": "open",
       "prompt": "Aufgabe 8(b) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(b) p ∨ (q ⟷ r) → ¬s ∨ t ∧ ¬u",
       "solution": "MApBqrANsKtNu",
@@ -115,6 +134,8 @@
     },
     {
       "id": "11-8c",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
       "type": "open",
       "prompt": "Aufgabe 8(c) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(c) p ∨ q ⟷ (r → ¬s) ∨ t ∧ ¬u",
       "solution": "BApqAMrNsKtNu",
@@ -122,6 +143,8 @@
     },
     {
       "id": "11-8d",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
       "type": "open",
       "prompt": "Aufgabe 8(d) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(d) (p ∨ q ⟷ r) → ¬s ∨ t ∧ ¬u",
       "solution": "MBApqrANsKtNu",
@@ -129,6 +152,8 @@
     },
     {
       "id": "11-9a",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
       "type": "kprim",
       "points": 4,
       "prompt": "Aufgabe 9(a) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
@@ -144,6 +169,8 @@
     },
     {
       "id": "11-9b",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
       "type": "kprim",
       "points": 4,
       "prompt": "Aufgabe 9(b) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
@@ -159,6 +186,8 @@
     },
     {
       "id": "11-9c",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
       "type": "kprim",
       "points": 4,
       "prompt": "Aufgabe 9(c) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
@@ -174,6 +203,8 @@
     },
     {
       "id": "11-9d",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
       "type": "kprim",
       "points": 4,
       "prompt": "Aufgabe 9(d) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
@@ -189,6 +220,8 @@
     },
     {
       "id": "11-10",
+      "task_families": ["F07-arguments"],
+      "topics": ["T-valid-patterns", "T-fallacies"],
       "type": "kprim",
       "points": 4,
       "prompt": "Aufgabe 10 (kprim 4 Punkte)\nWelche der folgenden Überlegungen enthalten einen gültigen Schluss (+), welche einen Fehlschluss (-)?",
@@ -204,6 +237,8 @@
     },
     {
       "id": "11-11a",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-symbol-interpretation", "T-quantifier-order"],
       "type": "open",
       "prompt": "Aufgabe 11(a) (12 Punkte insgesamt)\nWenn jeder Kunde des Coiffeurs SIDUBA eine Perücke oder ein Haarteil trägt, taugt der Coiffeur SIDUBA nichts. Die nachstehenden Formeln geben die logische Struktur dieses Satzes auf unterschiedliche Weise und unterschiedlich detailliert an. Bitte geben Sie für jede Formel die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n(a) ∀x(Pxa → ∃y((Qy ∨ Ry) ∧ Sxy)) → ¬Ta\nPxy:\nQx:\nRx:\nSxy:\nTx:\na:",
       "solution": "Pxy: x ist (ein) Kunde von y\nQx: x ist eine Perücke\nRx: x ist ein Haarteil\nSxy: x trägt y\nTx: x taugt etwas\na: der Coiffeur SIDUBA",
@@ -211,6 +246,8 @@
     },
     {
       "id": "11-11b",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-symbol-interpretation"],
       "type": "open",
       "prompt": "Aufgabe 11(b) (12 Punkte insgesamt)\nWenn jeder Kunde des Coiffeurs SIDUBA eine Perücke oder ein Haarteil trägt, taugt der Coiffeur SIDUBA nichts. Die nachstehenden Formeln geben die logische Struktur dieses Satzes auf unterschiedliche Weise und unterschiedlich detailliert an. Bitte geben Sie für jede Formel die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n(b) ¬∃x(Pxa ∧ Qx) → Ra\nPxy:\nQx:\nRx:\na:",
       "solution": "Pxy: x ist (ein) Kunde von y\nQx: x trägt weder eine Perücke noch ein Haarteil\nRx: x taugt nichts\na: der Coiffeur SIDUBA",
@@ -218,6 +255,8 @@
     },
     {
       "id": "11-11c",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-symbol-interpretation"],
       "type": "open",
       "prompt": "Aufgabe 11(c) (12 Punkte insgesamt)\nWenn jeder Kunde des Coiffeurs SIDUBA eine Perücke oder ein Haarteil trägt, taugt der Coiffeur SIDUBA nichts. Die nachstehenden Formeln geben die logische Struktur dieses Satzes auf unterschiedliche Weise und unterschiedlich detailliert an. Bitte geben Sie für jede Formel die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n(c) ∀xPx → Qa\nPx:\nQx:\na:",
       "solution": "Px: x ist kein Kunde des Coiffeurs SIDUBA, der keine Perücke und kein Haarteil trägt\nQx: x taugt nichts\na: der Coiffeur SIDUBA",
@@ -225,6 +264,8 @@
     },
     {
       "id": "11-12a",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(a) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(a) ∃x(Px∧Qx∨Rx→∀y(Sy→(Txy ⟷Qy)))",
@@ -235,6 +276,8 @@
     },
     {
       "id": "11-12b",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(b) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(b) ∃x(Px∧Qx∨Rx)→∀y(Sy→(Tay ⟷Qy))",
@@ -245,6 +288,8 @@
     },
     {
       "id": "11-12c",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(c) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(c) ∃xPx∧∃x(Qx∨Rx)→∀y(Sy→Tay)⟷Qa",
@@ -255,6 +300,8 @@
     },
     {
       "id": "11-12d",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(d) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(d) ¬∃x(Px∧Qx∨Rx)→∀y(Sy→(Tby ⟷Qy))",
@@ -265,6 +312,8 @@
     },
     {
       "id": "11-12e",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(e) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(e) ¬(∃x(Px∧Qx∨Rx)→∀y(Sy→(Tay ⟷Qy)))",
@@ -275,6 +324,8 @@
     },
     {
       "id": "11-12f",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(f) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(f) ∃x(Px∧Qx)∨(Ra→∀y(Sy→Tay⟷Qy))",
@@ -285,6 +336,8 @@
     },
     {
       "id": "11-12g",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(g) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(g) ∀x∃y(Px∧Qx∨Rx)→¬∀z(Sz→Taz ⟷Qz)",
@@ -295,6 +348,8 @@
     },
     {
       "id": "11-12h",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
       "type": "single",
       "points": 1,
       "prompt": "Aufgabe 12(h) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(h) ¬∃x((Px∧Qx∨Rx)→∀y(Sy→Txy ⟷Qy))",
@@ -305,6 +360,8 @@
     },
     {
       "id": "11-13",
+      "task_families": ["F07-arguments"],
+      "topics": ["T-valid-patterns", "T-fallacies"],
       "type": "kprim",
       "points": 8,
       "prompt": "Aufgabe 13 (kprim 8 Punkte)\nWelche der folgenden Überlegungen enthalten einen gültigen Schluss (+), welche einen Fehlschluss (-)?",
@@ -320,6 +377,8 @@
     },
     {
       "id": "11-14",
+      "task_families": ["F08-tableaux", "F10-relations-sets"],
+      "topics": ["T-pl-tableau", "T-proof-annotation", "T-relation-properties"],
       "type": "open",
       "prompt": "Aufgabe 14 (12 Punkte)\nBeweisen Sie im Baumkalkül, dass ∀x∀y(Pxy→¬Pyx) aus {∀x¬Pxx, ∀x∀y∀z(Pxy∧Pyz→Pxz)} folgt. Erläutern Sie Ihren Beweis, indem Sie für jede Zeile angeben, aus welcher anderen Zeile sie durch die Anwendung welcher Regel gewonnen wird (α-Regel, β-Regel, AB oder EB).",
       "solution": "Offizielle Musterlösung, Baum als Text mit Verzweigungen:\n1. ¬(∀x¬Pxx ∧ ∀x∀y∀z(Pxy ∧ Pyz → Pxz) → ∀x∀y(Pxy → ¬Pyx)) — NdF\n2. ∀x¬Pxx ∧ ∀x∀y∀z(Pxy ∧ Pyz → Pxz) — α aus 1\n3. ¬∀x∀y(Pxy → ¬Pyx) — α aus 1\n4. ∀x¬Pxx — α aus 2\n5. ∀x∀y∀z(Pxy ∧ Pyz → Pxz) — α aus 2\n6. ¬∀y(Pay → ¬Pya) — EB aus 3\n7. ¬(Pab → ¬Pba) — EB aus 6\n8. Pab — α aus 7\n9. ¬¬Pba — α aus 7\n10. ∀y∀z(Pay ∧ Pyz → Paz) — AB aus 5\n11. ∀z(Pab ∧ Pbz → Paz) — AB aus 10\n12. Pab ∧ Pba → Paa — AB aus 11\nβ aus 12 verzweigt in:\nLinker Ast: 13. ¬(Pab ∧ Pba). β aus 13 verzweigt weiter in 14. ¬Pab (geschlossen mit 8) und ¬Pba (geschlossen mit 9).\nRechter Ast: Paa. Dazu 15. ¬Paa — AB aus 4; geschlossen.\nAlle Äste sind geschlossen.",
@@ -327,6 +386,8 @@
     },
     {
       "id": "11-15",
+      "task_families": ["F06-formalization", "F08-tableaux"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation", "T-quantifier-order", "T-pl-tableau", "T-proof-annotation"],
       "type": "open",
       "prompt": "Aufgabe 15 (10 Punkte)\nWenn niemand von jedem geliebt wird, wird jemand von jemandem nicht geliebt. Formalisieren Sie diesen Satz (der Individuenbereich sei auf Personen beschränkt) und weisen Sie seine Wahrheit mit Hilfe des Baumkalküls nach. Vergessen Sie nicht die Interpretation aller verwendeten Konstanten anzugeben und Ihren Beweis zu erläutern, indem Sie für jede Zeile angeben, aus welcher Zeile sie durch die Anwendung welcher Regel gewonnen wurde (α-Regel, β-Regel, AB oder EB).",
       "solution": "i. Interpretation der Prädikatkonstanten\nPxy: x wird von y geliebt\n\nii. Formalisierung\n¬∃x∀yPxy ⇒ ∃x∃y¬Pxy\n⊢ ¬∃x∀yPxy → ∃x∃y¬Pxy\n\niii. Beweis der Gültigkeit\n1. ¬(¬∃x∀yPxy → ∃x∃y¬Pxy) — NdF\n2. ¬∃x∀yPxy — α aus 1\n3. ¬∃x∃y¬Pxy — α aus 1\n4. ¬∀yPay — AB aus 2\n5. ¬Pab — EB aus 4\n6. ¬∃y¬Pay — AB aus 3\n7. ¬¬Pab — AB aus 6\nDer Ast ist geschlossen (5 und 7).",

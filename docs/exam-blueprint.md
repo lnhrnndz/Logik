@@ -51,8 +51,8 @@ Im Folgenden sind verkürzte PDF-Pfade relativ zu `course-materials/` angegeben.
 
 ## 2. Aufgabenfamilien und Quellen
 
-Die Kennungen sind stabile Vorschläge für spätere Fragen und Ergebnisexporte.
-Sie sind **noch keine implementierten JSON-Felder**. Aufgabenformat und Thema
+Die Kennungen werden in Fragen und Ergebnisexporten als `task_families` und
+`topics` verwendet; mehrere Kennungen sind bei gemischten Aufgaben möglich. Aufgabenformat und Thema
 sind getrennt: Kprim ist ein Format, keine eigene logische Fähigkeit.
 
 ### F01-consequence — Folgerung, Gültigkeit, Konsistenz und Äquivalenz
@@ -238,8 +238,8 @@ Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
 ## 4. Regeln für künftige Probeklausuren
 
 1. Für jede Frage Aufgabenfamilie, feinere Themen, Antwortformat, Quellenanker
-   und geprüften Lösungsschlüssel festhalten. Diese Metadaten erst in der
-   nächsten Umsetzungsstufe ins Website-Schema aufnehmen.
+   und geprüften Lösungsschlüssel festhalten. `task_families` und `topics`
+   verwenden die stabilen Kennungen dieses Dokuments.
 2. Kursnahe Aufgabenmuster variieren, statt beliebige Logikfragen zu erzeugen.
    Nicht nur Definitionen abfragen: auch produzieren, begründen und beweisen.
 3. Starke Familien über die Serie wiederholt abdecken; mittlere rotieren.
@@ -270,13 +270,14 @@ Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
   weiterhin eindeutig zuordenbar sein. Noch gibt es keinen Ergebnisimport.
 - Nicht belegt: tatsächliche Klausuraufgaben, Themenanteile, MC-Teilpunkte und
   genaue Bewertung alternativer schriftlicher Beweisführungen.
-- Die Website bezeichnet ihre Kprim-Regel derzeit noch als nicht offiziell
-  bestätigt. Der Quellenfund in Vorlesung 11 klärt die Punkteverteilung;
-  die sichtbaren Hinweise können in der nächsten Website-Stufe präzisiert werden.
-  Die Unsicherheit bei MC-Regeln und automatischen Teilscores bleibt bestehen.
-- Nächste Umsetzung: stabile Frage-/Versionskennungen, Familien-/Themenmetadaten,
-  getrennte optionale Notizen vor/nach Auswertung und Ergebnisexport. Danach ein
-  vollständiger Rückkopplungszyklus mit individuell bearbeitetem neuen Mock.
+- Die Website nennt Vorlesung 11 als Beleg der Kprim-Punkteverteilung.
+  Die Unsicherheit bei MC-Regeln, Leerantworten und automatischen Teilscores
+  bleibt bestehen.
+- Implementiert: stabile Frage-/Prüfungskennungen, Inhaltsversionen,
+  Familien-/Themenmetadaten, getrennte optionale Notizen und lokaler JSON-Export
+  mit Erstabgabe und Korrekturen. Das private Lernprofil wird nur manuell nach
+  Prüfung individueller Ergebnisse aktualisiert (Ablauf und Schema: README).
+  Ein neuer gezielter Mock folgt erst nach Ergebnissen und ausdrücklicher Freigabe.
 
 Prüfumfang dieser Fassung: Texte aller elf Aufgabenblätter, ausgewählte Lösungen
 und Vorlesungs-/Übungsfolien; gezielte visuelle Prüfung der Prüfungsangaben sowie

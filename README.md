@@ -51,10 +51,86 @@ it, but the exam itself needs no other files. Print / PDF is also available,
 but a PDF does not retain interactive grading.
 
 The page defaults to Kprim grading and also supports explicit single-choice
-and exact-match multiple-choice questions, written answers,
-optional solution reveals, progress, and restarting. Editing an answer clears
-old grading so results cannot become stale. Answers are deliberately not saved:
-reloading or closing the page loses the attempt. No answer data is transmitted.
+and exact-match multiple-choice questions, written answers, optional solution
+reveals, progress, restarting, and **local JSON result downloads**. Editing an
+answer clears the visible grading, but never the saved first graded snapshot
+or later graded snapshots within the current tab. Answers are deliberately not
+persisted: reloading or closing the page loses the attempt. Download before
+leaving. No answer data is transmitted.
+
+## Results → private learning log → next exam (manual)
+
+1. Solve the chosen exam **individually**. Each question has two separately
+   labelled optional notes: pre-grading reasoning/uncertainty/difficulty and
+   post-grading reflection (enabled only after grading). Neither affects points.
+   The first grading of the
+   **whole exam** locks all pre-grading notes, including blank questions.
+2. Use **Ergebnisse als JSON herunterladen** to download answers, results and
+   notes locally. Partial work can be exported even before grading. After
+   grading, the export retains the first answers and score independently of
+   subsequent changes; further gradings are corrections after feedback.
+3. Provide the JSON explicitly to an agent. Keep it out of Git, `exams/` and
+   `site/`: it can contain personal written answers and notes. Downloading does
+   not contact an agent, upload anything, or update a profile.
+4. Have the agent update the private, ignored
+   `course-materials/learning-profile.md` only after reviewing the evidence.
+   Cite exam ID, content version, question ID and submission number. Separate
+   individual mock work from historical group work, initial answers from
+   corrections, errors from omissions, and written work awaiting assessment.
+   Notes provide context, not proof of competence. Do not reuse abandoned
+   assessment conclusions or overwrite a concurrent fresh assessment.
+5. **Only then**, with explicit authorization, prepare the next targeted exam.
+   The blueprint constrains task families and course terminology; the private
+   profile adjusts emphasis without losing broad coverage or periodic checks
+   of strong topics. Exam relevance and personal difficulty are separate.
+   Independently verify every key, explanation, proof and scoring rule; label
+   adapted mocks separately from faithful course-sheet transcriptions.
+
+There is no server, AI integration, profile import or automatic learning-log
+update. Written solutions remain available as before, including intentional
+omissions. Since written solutions can be opened immediately and keys are in
+the HTML source, “first graded” records timing, not proof of unaided work.
+
+### Attempt lifecycle and JSON schema v1
+
+- Each fresh page/reset has a random attempt ID and start time. No localStorage,
+  cookies or saved-attempt restoration is used, avoiding accidental version
+  mixing. **Neu beginnen**, after confirmation, clears all answers, both kinds
+  of notes, first submission and correction history in the tab and unlocks
+  pre-grading notes. Previously downloaded files are not deleted. Reloading also
+  starts over. The progress counter measures current choice completion only.
+- `export_schema_version`, `exported_at` and `exam` identify the format, download
+  time, stable exam `id`, title and `content_version`. The builder computes the
+  version as SHA-256 of the entire canonical source JSON (sorted keys, compact
+  separators, UTF-8). Prompt/key/scoring/metadata changes change the version;
+  formatting-only JSON and UI-only changes do not. Keep exports of different
+  versions/attempt IDs separate; no import/merge is implemented.
+- `attempt.first_graded_submission` is `null` before grading, then immutable.
+  `subsequent_submissions` retains every later grading with submission number,
+  timestamp and phase `correction_after_feedback`. First-grading notes lock
+  even if the first attempt was incomplete. Do not interpret newly answered
+  questions in a later submission as pre-feedback answers.
+- `current_draft` always reflects the live answers/notes and is explicitly
+  **ungraded**, even when it happens to match the last submission. Its points
+  are `null`, not stale scores. Graded snapshots retain their contemporaneous
+  post-grading notes; later reflections appear in the current draft (and in
+  subsequent snapshots if regraded). Editing notes does not clear feedback.
+- Question entries contain stable `question_id`, `type`, blueprint
+  `task_families` / `topics`, source, answer, `blank`, `complete`, grading mode,
+  assessment status, available/awarded automatic points, and separate
+  `notes_before_grading` / `notes_after_grading` strings (empty is allowed).
+  Kprim answers are four booleans or explicit `null` blanks;
+  `blank_judgments` lists zero-based blank positions. Single/multiple answers
+  are zero-based selected indices (`[]` means no selection); written answers
+  are text (`""` means blank; whitespace-only also counts as blank). A partly
+  answered Kprim is not blank but is incomplete. Blank automatic answers can
+  receive zero when graded; written answers always have `manual_review`,
+  `unassessed` and `null` points, never a fabricated zero grade. Automatic
+  totals exclude all written work, not just unanswered written work.
+
+The export is an evidence handoff, not an official grade or competence diagnosis.
+For precise question wording and option order, consult the matching exam JSON
+and content version; keys are not copied into result files.
 
 ## Create the next exam
 
@@ -88,7 +164,16 @@ All content is **plain text**, not HTML or Markdown. Unicode logical symbols
 }
 ```
 
-- Every question needs a unique text `id` and `prompt`.
+- Give each exam a stable `id` (e.g. `mock-01`), and never reuse it for a
+  different exam. Every question needs a unique stable text `id` and `prompt`;
+  do not renumber IDs when reordering questions. The builder computes the
+  content version automatically. Legacy inputs without an exam ID use the
+  content hash as identity, so add an explicit ID before distributing an exam.
+- Add `task_families` and `topics` as nonempty arrays of identifiers from
+  `docs/exam-blueprint.md` (e.g. `["F01-consequence"]`, `["T-entailment"]`).
+  Mixed questions may have several entries. All included exams carry these
+  fields; older third-party inputs may omit them (exported as empty arrays,
+  not guessed from the question format).
 - `kprim` is the **default when `type` is omitted**: exactly four statements in
   `options`, with four JSON booleans in `correct`, in the same order. Each
   statement has explicit true/false radio buttons; leaving one blank is not
@@ -142,6 +227,17 @@ python3 scripts/build.py
 ```
 
 Node is only needed for grading tests, not for building or viewing exams.
+For a repeatable real-browser offline/download check, with Firefox installed:
+
+```sh
+python3 scripts/check_browser.py
+```
+
+This optional standard-library script uses Firefox's built-in Marionette
+protocol (no Selenium or driver install), a disposable profile, synthetic
+answers/notes and actual file downloads. It removes its temporary files and
+never uses the private learning log. It checks both course sheets, note locking,
+first submissions/corrections, reset/reload, and export before/after grading.
 The builder validates question data before writing pages and escapes embedded
 JSON so question text cannot break out of its script element.
 
@@ -157,8 +253,9 @@ JSON so question text cannot break out of its script element.
 
 The blueprint guides which task formats to practise; the private profile adjusts
 emphasis while retaining broad coverage and retention checks. They are planning
-documents, not automatic tracking. Result export, per-question before/after notes,
-and automatic learning-log updates are planned but not implemented yet.
+documents, not automatic tracking. Result export and per-question before/after
+notes support the manual workflow above; automatic learning-log updates are
+intentionally not implemented.
 
 Keep PDFs, students' names/grades, and private submissions out of question data
 and Git. The original course materials are not licensed here for redistribution;

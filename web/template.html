@@ -19,19 +19,30 @@
       Bei ausdrücklich gekennzeichneter Einzel- oder Mehrfachauswahl gibt es nur für
       die exakt richtige Auswahl volle Punkte, sonst 0. Keine Minuspunkte.
       Offene Aufgaben zählen nicht zur automatischen Bewertung.
-      Diese Übungsregel ist nicht als offizielle Prüfungsbewertung bestätigt.</p>
+      Die Kprim-Punkteverteilung ist in Vorlesung 11, S. 4, bestätigt.
+      Leerantworten und die exakte Einzel-/Mehrfachauswahl sind Übungsregeln;
+      automatische Teilpunkte sind keine offizielle Klausurnote.</p>
     <p class="muted">Alles bleibt in deinem Browser. Antworten werden nicht gespeichert;
       beim Schließen oder Neuladen gehen sie verloren. Diese Übungsseite enthält
-      den Lösungsschlüssel im Quelltext.</p>
+      den Lösungsschlüssel im Quelltext. Ergebnisse und Notizen werden nur auf
+      ausdrücklichen Wunsch als lokale JSON-Datei heruntergeladen, niemals versendet.</p>
+    <p class="muted">Pro Aufgabe sind beide Notizen freiwillig und ohne Einfluss auf Punkte.
+      Nachher-Notizen sind erst nach der Auswertung bearbeitbar.
+      Vorabnotizen werden bei der ersten Auswertung der gesamten Prüfung gesperrt,
+      auch bei unbeantworteten Aufgaben. Danach kannst du weiterarbeiten und reflektieren.
+      Der Erststand bleibt getrennt von Korrekturen erhalten. „Neu beginnen“ löscht
+      Antworten, Notizen und alle Auswertungen im Tab, nicht bereits exportierte Dateien.</p>
   </header>
   <noscript>Bitte JavaScript aktivieren, um Fragen anzuzeigen und auszuwerten.</noscript>
   <form id="exam">
     <div class="toolbar">
       <span id="progress" role="status"></span>
       <button type="submit">Auswerten</button>
+      <button type="button" id="download-results" class="secondary">Ergebnisse als JSON herunterladen</button>
       <button type="button" id="restart" class="secondary">Neu beginnen</button>
       <button type="button" id="print" class="secondary">Drucken / PDF</button>
     </div>
+    <p id="attempt-status" role="status" class="muted">Noch keine Auswertung. Vorabnotizen sind bis zur ersten Auswertung bearbeitbar.</p>
     <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
     <div id="questions"></div>
     <button type="submit" class="bottom-grade">Auswerten</button>
