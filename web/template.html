@@ -53,6 +53,23 @@
       <span id="progress" role="status"></span>
       <button type="submit">Alles auswerten</button>
       <button type="button" id="download-results" class="secondary">Ergebnisse als JSON herunterladen</button>
+      <details class="export-help">
+        <summary aria-label="Info: Ergebnisse mit einer KI besprechen">ⓘ <span class="sr-only">Ergebnisse mit einer KI besprechen</span></summary>
+        <div class="export-help-content">
+          <p><strong>Mit einer KI durchgehen</strong></p>
+          <p>Lade die JSON-Datei in einen KI-Chat hoch oder füge ihren Inhalt dort ein.
+            Füge auch diese Prüfungsseite als gespeicherte HTML-Datei hinzu:
+            Der JSON-Export enthält deine Antworten und Bewertungen, aber nicht die Aufgabentexte und Lösungsschlüssel.</p>
+          <p>Zum Beispiel mit diesem Prompt:</p>
+          <blockquote>Gehen wir die Aufgaben einzeln der Reihe nach durch. Nutze die beigefügte
+            Prüfungsseite und meine JSON-Ergebnisse. Gib mir zu jeder Aufgabe Feedback zu meiner
+            Antwort und erkläre mögliche Fehler. Unterscheide meine erste Abgabe von späteren
+            Korrekturen; offene Aufgaben sind noch nicht bewertet. Behandle zunächst nur die erste
+            Aufgabe und warte danach auf meine Fragen oder mein „Weiter“, bevor du fortfährst.</blockquote>
+          <p class="muted">Die Datei enthält auch deine persönlichen Antworten und Notizen.
+            Prüfe sie vor dem Teilen. Hier wird nichts automatisch an eine KI gesendet.</p>
+        </div>
+      </details>
       <button type="button" id="restart" class="secondary">Neu beginnen</button>
       <button type="button" id="print" class="secondary">Drucken / PDF</button>
     </div>

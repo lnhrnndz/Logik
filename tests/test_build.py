@@ -31,6 +31,21 @@ class BuildTests(unittest.TestCase):
         self.exam['questions'][0]['type'] = 'single'
         self.exam['questions'][0]['correct'] = [1]
 
+    def test_export_help_has_ai_walkthrough_and_privacy_guidance(self):
+        page = builder.render(self.exam)
+        export = page.index('id="download-results"')
+        help_start = page.index('<details class="export-help">', export)
+        restart = page.index('id="restart"', export)
+        self.assertLess(help_start, restart)
+        help_text = page[help_start:page.index('</details>', help_start)]
+        self.assertIn('aria-label="Info: Ergebnisse mit einer KI besprechen"', help_text)
+        self.assertIn('JSON-Datei', help_text)
+        self.assertIn('HTML-Datei', help_text)
+        self.assertIn('nicht die Aufgabentexte und Lösungsschlüssel', help_text)
+        self.assertIn('warte danach auf meine Fragen', help_text)
+        self.assertIn('persönlichen Antworten und Notizen', help_text)
+        self.assertIn('nichts automatisch an eine KI gesendet', help_text)
+
     def test_all_exams_validate(self):
         for path in (ROOT / 'exams').glob('*.json'):
             builder.validate(json.loads(path.read_text()))
