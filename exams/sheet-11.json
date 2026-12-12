@@ -1,0 +1,336 @@
+{
+  "title": "Logik I · Übungsblatt 11 (07.12.2026)",
+  "description": "Vollständige Aufgaben 1–15 aus Übungsblatt 11 mit den Schlüsseln und Musterlösungen der offiziellen Lösung. Originalumfang: 100 Punkte. Offene Aufgaben (7, 8, 11, 14 und 15; zusammen 50 Originalpunkte) bleiben unbewertet; ihre ursprünglichen Gesamtpunktzahlen stehen im Aufgabentext. Aufgabe 12 hat im Original 8 Punkte insgesamt, ohne ausdrücklich ausgewiesene Einzelgewichtung; die Website vergibt hier je Formel 1 Übungspunkt. Die automatisch erreichbaren 50 Punkte sind daher keine offizielle Gesamtbewertung oder Klausurnote. Kprim: vier richtige Urteile ergeben die volle Punktzahl, drei die halbe, sonst null. Die offiziellen Schlüssel werden unverändert übernommen, auch bei Aufgabe 4(b) und 12(h).",
+  "questions": [
+    {
+      "id": "11-1",
+      "type": "kprim",
+      "points": 4,
+      "prompt": "Aufgabe 1 (kprim 4 Punkte)\nJeder Bewohner der Insel der Ritter und Schurken ist entweder ein Ritter oder ein Schurke. Alles, was Ritter sagen, ist wahr. Alles, was Schurken sagen, ist falsch. Auf der Insel begegnen Ihnen die zwei Inselbewohner Armin und Barnim. Armin behauptet, dass mindestens einer von beiden ein Schurke und 5+7=12 sei. Welche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
+      "options": [
+        "(a) Armin kann schon deshalb kein Schurke sein, weil kein Schurke behaupten kann, dass 5+7=12 ist.",
+        "(b) Armin kann schon deshalb kein Schurke sein, weil kein Schurke von einer Gruppe, der er selbst angehört behaupten kann, ihr gehörte mindestens ein Schurke an.",
+        "(c) Armin könnte ein Schurke sein, wenn 5+7 nicht 12 wäre.",
+        "(d) Wenn Armin ein Ritter ist, muss Barnim ein Schurke und 5+7=12 sein."
+      ],
+      "correct": [false, false, true, true],
+      "solution": "Offizieller Schlüssel: (a) −, (b) −, (c) +, (d) +.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 1, Aufgabe 1; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 1, Aufgabe 1."
+    },
+    {
+      "id": "11-2",
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Aufgabe 2 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
+      "options": [
+        "(a) Kein Schluss, in dem eine Kontradiktion vorkommt, ist gültig.",
+        "(b) Kein Schluss, in dem eine Tautologie vorkommt, ist ungültig.",
+        "(c) Schlüsse, deren Konklusion in sich widersprüchlich ist, sind ungültig.",
+        "(d) Die Konklusionen gültiger Schlüsse sind logische Wahrheiten."
+      ],
+      "correct": [false, false, false, false],
+      "solution": "Offizieller Schlüssel: (a) −, (b) −, (c) −, (d) −.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 1, Aufgabe 2; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 1, Aufgabe 2."
+    },
+    {
+      "id": "11-3",
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Aufgabe 3 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
+      "options": [
+        "(a) Weil jede Aussage aus sich selbst folgt, folgt, wenn A aus B folgt, B auch aus A.",
+        "(b) Wenn A aus B folgt, folgt B nicht aus A.",
+        "(c) Nur weil A aus B folgt, folgt B nicht unbedingt aus A.",
+        "(d) Wenn sowohl A als auch Nicht-A aus B folgen, ist B eine Kontradiktion."
+      ],
+      "correct": [false, false, true, true],
+      "solution": "Offizieller Schlüssel: (a) −, (b) −, (c) +, (d) +.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 1, Aufgabe 3; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 1, Aufgabe 3."
+    },
+    {
+      "id": "11-4",
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Aufgabe 4 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
+      "options": [
+        "(a) Jede Allaussage hat unendlich viele Teilformeln.",
+        "(b) Keine Existenzaussage hat unendlich viele Teilformeln.",
+        "(c) Jede PL-Formel hat mehr Teilformeln als unmittelbare Teilformeln.",
+        "(d) Keine offene PL-Formel ist eine reine Formel."
+      ],
+      "correct": [false, false, true, false],
+      "solution": "Offizieller Schlüssel: (a) −, (b) −, (c) +, (d) −. Auch die Markierung − bei (b) ist unverändert aus der Musterlösung übernommen.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 2, Aufgabe 4; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 1, Aufgabe 4."
+    },
+    {
+      "id": "11-5",
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Aufgabe 5 (kprim 2 Punkte)\nM sei eine Menge von Aussagen A1, A2, A3, ... , An , aus denen die Aussage A folgt. M sei eine echte Teilmenge von M*. Welche der nachstehenden Aussagen treffen dann zu (+), welche nicht (-)?",
+      "options": [
+        "(a) Wenn A1 die Negation von A2 ist, dann folgt A auch aus M*.",
+        "(b) Wenn M* inkonsistent ist, dann ist auch M inkonsistent, und wenn M konsistent ist, dann ist auch M* konsistent.",
+        "(c) Wenn A eine Kontradiktion ist, ist M inkonsistent.",
+        "(d) Die Menge der Aussagen A1, A2, A3, …, Nicht-An ist in jedem Fall inkonsistent."
+      ],
+      "correct": [true, false, true, false],
+      "solution": "Offizieller Schlüssel: (a) +, (b) −, (c) +, (d) −.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 2, Aufgabe 5; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 5."
+    },
+    {
+      "id": "11-6",
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Aufgabe 6 (kprim 2 Punkte)\nWelche der nachstehenden Aussagen sind richtig (+), welche nicht (-)?",
+      "options": [
+        "(a) «… folgt aus …» ist kein wahrheitsfunktionaler Satzoperator.",
+        "(b) Alle prädikatenlogischen Kontradiktionen sind logisch äquivalent, und alle prädikatenlogischen Tautologien sind logisch äquivalent.",
+        "(c) Alle logisch wahren Aussagen sind wahr, aber nicht alle wahren Aussagen sind logisch wahr.",
+        "(d) Logisch äquivalente (AL- oder PL-) Formeln folgen auseinander."
+      ],
+      "correct": [true, true, true, true],
+      "solution": "Offizieller Schlüssel: (a) +, (b) +, (c) +, (d) +.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 2, Aufgabe 6; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 6."
+    },
+    {
+      "id": "11-7",
+      "type": "open",
+      "prompt": "Aufgabe 7 (4 Punkte)\nWieviele Teilformeln hat die nachstehende Formel? Tragen Sie Ihre Antwort (eine Ziffer zwischen 1 und 20) in das Kästchen ein.\nDie Formel p ∨ q → ( p ∧ q → r) ⟷ p ∨ q ∧ s → ¬q hat [   ] Teilformeln.",
+      "solution": "13",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 2, Aufgabe 7; Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 7."
+    },
+    {
+      "id": "11-8a",
+      "type": "open",
+      "prompt": "Aufgabe 8(a) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(a) p ∨ q ⟷ r → ¬s ∨ t ∧ ¬u",
+      "solution": "BApqMrANsKtNu",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 8(a); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 8(a)."
+    },
+    {
+      "id": "11-8b",
+      "type": "open",
+      "prompt": "Aufgabe 8(b) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(b) p ∨ (q ⟷ r) → ¬s ∨ t ∧ ¬u",
+      "solution": "MApBqrANsKtNu",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 8(b); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 8(b)."
+    },
+    {
+      "id": "11-8c",
+      "type": "open",
+      "prompt": "Aufgabe 8(c) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(c) p ∨ q ⟷ (r → ¬s) ∨ t ∧ ¬u",
+      "solution": "BApqAMrNsKtNu",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 8(c); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 8(c)."
+    },
+    {
+      "id": "11-8d",
+      "type": "open",
+      "prompt": "Aufgabe 8(d) (12 Punkte insgesamt)\nGeben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für die Negation, die Konjunktion, die Adjunktion, die Materiale Implikation (das Konditional) und das Bikonditional. (Zur Erinnerung: Die polnische Notation kommt ohne Klammern aus, indem die Symbole mehrstelliger Junktoren vor ihre Argumente gestellt werden.) Verwenden Sie Kleinbuchstaben nur für Satzkonstanten.\n(d) (p ∨ q ⟷ r) → ¬s ∨ t ∧ ¬u",
+      "solution": "MBApqrANsKtNu",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 8(d); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 2, Aufgabe 8(d)."
+    },
+    {
+      "id": "11-9a",
+      "type": "kprim",
+      "points": 4,
+      "prompt": "Aufgabe 9(a) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
+      "options": [
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = w\nb((¬p → q)) = w\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = w\nb((¬p → q)) = w\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = f\nb((¬p → q)) = w\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = f\nb((¬p → q)) = f\nb((p⟷q)) = w"
+      ],
+      "correct": [false, true, false, false],
+      "solution": "Offizieller Schlüssel für die vier Bewertungen von links nach rechts: −, +, −, −.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 9(a), vier Spalten von links nach rechts; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 3, Aufgabe 9(a)."
+    },
+    {
+      "id": "11-9b",
+      "type": "kprim",
+      "points": 4,
+      "prompt": "Aufgabe 9(b) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
+      "options": [
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = f\nb((¬p → q)) = f\nb((p⟷q)) = f",
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = f\nb((¬p → q)) = f\nb((p⟷q)) = f",
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = w\nb((¬p → q)) = f\nb((p⟷q)) = f",
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = w\nb((¬p → q)) = w\nb((p⟷q)) = f"
+      ],
+      "correct": [false, false, false, true],
+      "solution": "Offizieller Schlüssel für die vier Bewertungen von links nach rechts: −, −, −, +.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 9(b), vier Spalten von links nach rechts; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 3, Aufgabe 9(b)."
+    },
+    {
+      "id": "11-9c",
+      "type": "kprim",
+      "points": 4,
+      "prompt": "Aufgabe 9(c) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
+      "options": [
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = f\nb((¬p → q)) = w\nb((p⟷q)) = f",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = w\nb((¬p → q)) = f\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = f\nb((¬p → q)) = f\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = w\nb((¬p → q)) = w\nb((p⟷q)) = f"
+      ],
+      "correct": [false, false, true, false],
+      "solution": "Offizieller Schlüssel für die vier Bewertungen von links nach rechts: −, −, +, −.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 9(c), vier Spalten von links nach rechts; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 3, Aufgabe 9(c)."
+    },
+    {
+      "id": "11-9d",
+      "type": "kprim",
+      "points": 4,
+      "prompt": "Aufgabe 9(d) (16 Punkte – 4 x kprim)\nSei M = {¬(p∧q), (p∨q), (¬p→q), (p⟷q)}. Welche der nachstehenden Bewertungen b über M kann zu einer booleschen Bewertung über der Menge A aller AL-Formeln erweitert werden (+), welche nicht (–)?",
+      "options": [
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = f\nb((¬p → q)) = w\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = f\nb((¬p → q)) = w\nb((p⟷q)) = f",
+        "b(¬(p ∧ q)) = w\nb((p ∨ q)) = w\nb((¬p → q)) = f\nb((p⟷q)) = w",
+        "b(¬(p ∧ q)) = f\nb((p ∨ q)) = w\nb((¬p → q)) = f\nb((p⟷q)) = f"
+      ],
+      "correct": [false, false, false, false],
+      "solution": "Offizieller Schlüssel für die vier Bewertungen von links nach rechts: −, −, −, −.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 3, Aufgabe 9(d), vier Spalten von links nach rechts; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 3, Aufgabe 9(d)."
+    },
+    {
+      "id": "11-10",
+      "type": "kprim",
+      "points": 4,
+      "prompt": "Aufgabe 10 (kprim 4 Punkte)\nWelche der folgenden Überlegungen enthalten einen gültigen Schluss (+), welche einen Fehlschluss (-)?",
+      "options": [
+        "(a) Wenn „Was heute nicht geschieht, ist morgen nicht getan“ dasselbe besagt wie „was du heute kannst besorgen, das verschiebe nicht auf morgen“, und aus ersterem folgt, dass man keinen Tag verpassen soll, dann folgt dies auch aus letzterem.",
+        "(b) Wenn die Sonne nach alter Weise in Brudersphären Wettgesang tönt und ihre Reise mit vorgeschriebenem Donnergang vollendet, gibt ihr Anblick den Engeln Stärke. Damit ihr Anblick den Engeln Stärke gibt, muss die Sonne also nach alter Weise tönen und ihre Reise mit vorgeschriebenem Donnergang vollenden.",
+        "(c) Wenn Stürme um die Wetter brausen, vom Land aufs Meer, vom Meer aufs Land, dann bilden sie wütend eine Kette der tiefsten Wirkung ringsumher und es flammt ein blitzendes Verheeren dem Pfade vor des Donners Schlag. Weder flammt ein blitzendes Verheeren, noch ertönt ein Donnerschlag. Also brausen die Stürme nicht um die Wette und bilden auch nicht wütend eine Kette.",
+        "(d) Wenn alle Boten des Herrn seinen Anblick und das sanfte Wandeln seines Tags verehren, dann sind Wesen, die das nicht tun, keine Boten des Herrn."
+      ],
+      "correct": [true, false, false, true],
+      "solution": "Offizieller Schlüssel: (a) +, (b) −, (c) −, (d) +.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 4, Aufgabe 10; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 3, Aufgabe 10."
+    },
+    {
+      "id": "11-11a",
+      "type": "open",
+      "prompt": "Aufgabe 11(a) (12 Punkte insgesamt)\nWenn jeder Kunde des Coiffeurs SIDUBA eine Perücke oder ein Haarteil trägt, taugt der Coiffeur SIDUBA nichts. Die nachstehenden Formeln geben die logische Struktur dieses Satzes auf unterschiedliche Weise und unterschiedlich detailliert an. Bitte geben Sie für jede Formel die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n(a) ∀x(Pxa → ∃y((Qy ∨ Ry) ∧ Sxy)) → ¬Ta\nPxy:\nQx:\nRx:\nSxy:\nTx:\na:",
+      "solution": "Pxy: x ist (ein) Kunde von y\nQx: x ist eine Perücke\nRx: x ist ein Haarteil\nSxy: x trägt y\nTx: x taugt etwas\na: der Coiffeur SIDUBA",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 4, Aufgabe 11(a); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 4, Aufgabe 11(a)."
+    },
+    {
+      "id": "11-11b",
+      "type": "open",
+      "prompt": "Aufgabe 11(b) (12 Punkte insgesamt)\nWenn jeder Kunde des Coiffeurs SIDUBA eine Perücke oder ein Haarteil trägt, taugt der Coiffeur SIDUBA nichts. Die nachstehenden Formeln geben die logische Struktur dieses Satzes auf unterschiedliche Weise und unterschiedlich detailliert an. Bitte geben Sie für jede Formel die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n(b) ¬∃x(Pxa ∧ Qx) → Ra\nPxy:\nQx:\nRx:\na:",
+      "solution": "Pxy: x ist (ein) Kunde von y\nQx: x trägt weder eine Perücke noch ein Haarteil\nRx: x taugt nichts\na: der Coiffeur SIDUBA",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 4–5, Aufgabe 11(b); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 4, Aufgabe 11(b)."
+    },
+    {
+      "id": "11-11c",
+      "type": "open",
+      "prompt": "Aufgabe 11(c) (12 Punkte insgesamt)\nWenn jeder Kunde des Coiffeurs SIDUBA eine Perücke oder ein Haarteil trägt, taugt der Coiffeur SIDUBA nichts. Die nachstehenden Formeln geben die logische Struktur dieses Satzes auf unterschiedliche Weise und unterschiedlich detailliert an. Bitte geben Sie für jede Formel die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n(c) ∀xPx → Qa\nPx:\nQx:\na:",
+      "solution": "Px: x ist kein Kunde des Coiffeurs SIDUBA, der keine Perücke und kein Haarteil trägt\nQx: x taugt nichts\na: der Coiffeur SIDUBA",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 4–5, Aufgabe 11(c); Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 4, Aufgabe 11(c)."
+    },
+    {
+      "id": "11-12a",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(a) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(a) ∃x(Px∧Qx∨Rx→∀y(Sy→(Txy ⟷Qy)))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [9],
+      "solution": "Offizieller Schlüssel: Existenzaussage.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(a); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(a)."
+    },
+    {
+      "id": "11-12b",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(b) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(b) ∃x(Px∧Qx∨Rx)→∀y(Sy→(Tay ⟷Qy))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [4],
+      "solution": "Offizieller Schlüssel: Konditional.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(b); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(b)."
+    },
+    {
+      "id": "11-12c",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(c) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(c) ∃xPx∧∃x(Qx∨Rx)→∀y(Sy→Tay)⟷Qa",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [6],
+      "solution": "Offizieller Schlüssel: Bikonditional.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(c); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(c)."
+    },
+    {
+      "id": "11-12d",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(d) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(d) ¬∃x(Px∧Qx∨Rx)→∀y(Sy→(Tby ⟷Qy))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [4],
+      "solution": "Offizieller Schlüssel: Konditional.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(d); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(d)."
+    },
+    {
+      "id": "11-12e",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(e) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(e) ¬(∃x(Px∧Qx∨Rx)→∀y(Sy→(Tay ⟷Qy)))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [5],
+      "solution": "Offizieller Schlüssel: negiertes Konditional.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(e); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(e)."
+    },
+    {
+      "id": "11-12f",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(f) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(f) ∃x(Px∧Qx)∨(Ra→∀y(Sy→Tay⟷Qy))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [2],
+      "solution": "Offizieller Schlüssel: Adjunktion.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(f); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(f)."
+    },
+    {
+      "id": "11-12g",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(g) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(g) ∀x∃y(Px∧Qx∨Rx)→¬∀z(Sz→Taz ⟷Qz)",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [4],
+      "solution": "Offizieller Schlüssel: Konditional.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(g); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(g)."
+    },
+    {
+      "id": "11-12h",
+      "type": "single",
+      "points": 1,
+      "prompt": "Aufgabe 12(h) (8 Punkte insgesamt)\nKreuzen Sie an, um welche Art von Formel es sich handelt.\n(h) ¬∃x((Px∧Qx∨Rx)→∀y(Sy→Txy ⟷Qy))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [8],
+      "solution": "Offizieller Schlüssel: Allaussage. Diese Markierung ist unverändert aus der Musterlösung übernommen; die gedruckte Formel beginnt mit ¬∃x.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 5, Aufgabe 12(h); Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 12(h)."
+    },
+    {
+      "id": "11-13",
+      "type": "kprim",
+      "points": 8,
+      "prompt": "Aufgabe 13 (kprim 8 Punkte)\nWelche der folgenden Überlegungen enthalten einen gültigen Schluss (+), welche einen Fehlschluss (-)?",
+      "options": [
+        "(a) „Wenn wir die Wissenschaft für etwas Hohes und Ehrwürdiges erachten und die eine mehr als die andere entweder nach ihrer Strenge, oder weil ihr Gegenstand vorzüglicher oder erstaunlicher ist, müssen wir aus den beiden Gründen die Erforschung der Seele füglich obenan stellen.“ (DA 402a, 1-5) Hieraus folgt, dass die Erforschung der Seele strenger ist als andere Wissenschaften und dass ihr Gegenstand vorzüglicher oder erstaunlicher ist als die Gegenstände anderer Wissenschaften.",
+        "(b) „Aber auch zum Blick in das gesamte Sein scheint ihre [der Seele] Kenntnis Wichtiges beizutragen, am meisten zum Blick in die Natur. Denn die Seele ist gewissermaßen der Grund der Lebewesen.“ (ibid. 5-7) Vorausgesetzt, dass der Blick in die Natur den Blick auf die Lebewesen umfasst, folgt hieraus, dass die Kenntnis dessen, was der Grund von etwas ist, zum Blick auf dieses Wichtiges beizutragen scheint.",
+        "(c) „Thesis: Die Welt hat einen Anfang in der Zeit, und ist dem Raum nach auch in Grenzen eingeschlossen. Beweis: Denn, man nehme an, die Welt habe der Zeit nach keinen Anfang: so ist bis zu jedem gegebenen Zeitpunkte eine Ewigkeit abgelaufen, und mithin eine unendliche Reihe auf einander folgender Zustände der Dinge in der Welt verflossen.“ (KrV A426|B 454) Hieraus folgt im Umkehrschluss, dass, die Welt einen Anfang hat, wenn nicht bis zu jedem gegebenen Zeitpunkt eine unendliche Reihe aufeinander folgender Zustände der Dinge in der Welt verflossen ist.",
+        "(d) „Nun besteht aber eben darin die Unendlichkeit einer Reihe, dass sie durch sukzessive Synthesis niemals vollendet sein kann. Also ist eine unendliche verflossene Weltreihe unmöglich, mithin ein Anfang der Welt eine notwendige Bedingung ihres Daseins; welches zuerst zu beweisen war.“ (ibid.) Aus dem letzten Satz folgt: Wenn der Anfang der Welt eine notwendige Bedingung ihres Daseins ist, ist eine unendliche verflossene Weltreihe unmöglich."
+      ],
+      "correct": [true, true, true, false],
+      "solution": "Offizieller Schlüssel: (a) +, (b) +, (c) +, (d) −.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 6, Aufgabe 13; Schlüssel: course-materials/official-solutions/solution-11.pdf, S. 5, Aufgabe 13."
+    },
+    {
+      "id": "11-14",
+      "type": "open",
+      "prompt": "Aufgabe 14 (12 Punkte)\nBeweisen Sie im Baumkalkül, dass ∀x∀y(Pxy→¬Pyx) aus {∀x¬Pxx, ∀x∀y∀z(Pxy∧Pyz→Pxz)} folgt. Erläutern Sie Ihren Beweis, indem Sie für jede Zeile angeben, aus welcher anderen Zeile sie durch die Anwendung welcher Regel gewonnen wird (α-Regel, β-Regel, AB oder EB).",
+      "solution": "Offizielle Musterlösung, Baum als Text mit Verzweigungen:\n1. ¬(∀x¬Pxx ∧ ∀x∀y∀z(Pxy ∧ Pyz → Pxz) → ∀x∀y(Pxy → ¬Pyx)) — NdF\n2. ∀x¬Pxx ∧ ∀x∀y∀z(Pxy ∧ Pyz → Pxz) — α aus 1\n3. ¬∀x∀y(Pxy → ¬Pyx) — α aus 1\n4. ∀x¬Pxx — α aus 2\n5. ∀x∀y∀z(Pxy ∧ Pyz → Pxz) — α aus 2\n6. ¬∀y(Pay → ¬Pya) — EB aus 3\n7. ¬(Pab → ¬Pba) — EB aus 6\n8. Pab — α aus 7\n9. ¬¬Pba — α aus 7\n10. ∀y∀z(Pay ∧ Pyz → Paz) — AB aus 5\n11. ∀z(Pab ∧ Pbz → Paz) — AB aus 10\n12. Pab ∧ Pba → Paa — AB aus 11\nβ aus 12 verzweigt in:\nLinker Ast: 13. ¬(Pab ∧ Pba). β aus 13 verzweigt weiter in 14. ¬Pab (geschlossen mit 8) und ¬Pba (geschlossen mit 9).\nRechter Ast: Paa. Dazu 15. ¬Paa — AB aus 4; geschlossen.\nAlle Äste sind geschlossen.",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 6, Aufgabe 14; Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 6, Aufgabe 14."
+    },
+    {
+      "id": "11-15",
+      "type": "open",
+      "prompt": "Aufgabe 15 (10 Punkte)\nWenn niemand von jedem geliebt wird, wird jemand von jemandem nicht geliebt. Formalisieren Sie diesen Satz (der Individuenbereich sei auf Personen beschränkt) und weisen Sie seine Wahrheit mit Hilfe des Baumkalküls nach. Vergessen Sie nicht die Interpretation aller verwendeten Konstanten anzugeben und Ihren Beweis zu erläutern, indem Sie für jede Zeile angeben, aus welcher Zeile sie durch die Anwendung welcher Regel gewonnen wurde (α-Regel, β-Regel, AB oder EB).",
+      "solution": "i. Interpretation der Prädikatkonstanten\nPxy: x wird von y geliebt\n\nii. Formalisierung\n¬∃x∀yPxy ⇒ ∃x∃y¬Pxy\n⊢ ¬∃x∀yPxy → ∃x∃y¬Pxy\n\niii. Beweis der Gültigkeit\n1. ¬(¬∃x∀yPxy → ∃x∃y¬Pxy) — NdF\n2. ¬∃x∀yPxy — α aus 1\n3. ¬∃x∃y¬Pxy — α aus 1\n4. ¬∀yPay — AB aus 2\n5. ¬Pab — EB aus 4\n6. ¬∃y¬Pay — AB aus 3\n7. ¬¬Pab — AB aus 6\nDer Ast ist geschlossen (5 und 7).",
+      "source": "course-materials/exercises/exercise-11.pdf, S. 6, Aufgabe 15; Musterlösung: course-materials/official-solutions/solution-11.pdf, S. 7, Aufgabe 15."
+    }
+  ]
+}

@@ -8,6 +8,29 @@ The included `exams/template.json` is a four-question **framework demo**, not th
 first complete mock exam. Future exams can be authored one at a time in JSON
 without changing the website code.
 
+## Transcribed course sheets
+
+- `exams/sheet-10.json` → `site/sheet-10.html`: exercise sheet 10, including
+  twelve-option selection questions, Kprim, formalizations, Beth-proof tasks,
+  and formula classification.
+- `exams/sheet-11.json` → `site/sheet-11.html`: exercise sheet 11, including
+  Kprim, Polish notation, valuations, interpretations, classification, and
+  tableau-proof tasks.
+
+These are faithful text transcriptions of the supplied sheets, **not newly
+invented mock exams**. Original exercise numbers are retained in the prompts;
+website card numbers simply count the separate subparts. Options and official
+keys keep their original order. The penguin comic's text is transcribed rather
+than embedding its image. PDF layout is not reproduced. Source references name
+local PDFs, but those files are not needed or included in the website.
+
+Original four-statement selection groups use true/false Kprim controls; larger
+selection sets and classification rows retain explicit multiple/single choice.
+Written answers remain open. Optional written solutions may be omitted; the
+page says when none is included. Each sheet's description explains point
+allocations and any omissions. Automatic totals exclude written work and must
+not be mistaken for the original sheet's 100-point grade.
+
 ## Build and use
 
 Requires Python 3.10+ (standard library only):
