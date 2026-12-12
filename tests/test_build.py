@@ -67,9 +67,10 @@ class BuildTests(unittest.TestCase):
             builder.build(source, output)
             index = (output / 'index.html').read_text()
             links = list(dict.fromkeys(LinkParser(index).links))
-            self.assertEqual(links, ['sheet-2.html', 'sheet-10.html',
-                                     'mock-2.html', 'mock-10.html',
-                                     'zukunft.html', 'template.html'])
+            self.assertEqual(links, ['mock-2.html', 'mock-10.html', 'zukunft.html',
+                                     'sheet-2.html', 'sheet-10.html', 'template.html'])
+            self.assertLess(index.index('id="exams"'), index.index('id="sheets"'))
+            self.assertLess(index.index('id="sheets"'), index.index('id="demo"'))
             self.assertEqual(index.count('<article class="exam-card">'), len(slugs))
             self.assertLess(index.index('zukunft.html'), index.index('id="demo"'))
             self.assertLess(index.index('id="demo"'), index.index('template.html'))

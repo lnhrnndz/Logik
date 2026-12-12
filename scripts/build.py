@@ -150,10 +150,10 @@ def render_card(slug, exam):
 def render_index(exams):
     sections = []
     for section_id, heading, description in (
-        ('sheets', 'Übungsblätter',
-         'Transkribierte Kursaufgaben mit den offiziellen Lösungsschlüsseln.'),
         ('exams', 'Mock Exams',
          'Neu erstellte Übungsprüfungen, keine Abschriften und keine offiziellen Prüfungen.'),
+        ('sheets', 'Übungsblätter',
+         'Transkribierte Kursaufgaben mit den offiziellen Lösungsschlüsseln.'),
         ('demo', 'Website ausprobieren',
          'Die Template-Demo zeigt die Fragetypen. Sie ist kein vollständiges Mock Exam.'),
     ):
