@@ -1,0 +1,182 @@
+{
+  "id": "mock-01",
+  "title": "Logik I · Probeklausur 01 (30 Minuten)",
+  "description": "Neue, kursnahe Kurzprobeklausur, keine Abschrift und keine offizielle Prüfung. Richtzeit: 30 Minuten ohne Hilfsmittel; etwa 14 Minuten für Aufgaben 1–9 und 16 Minuten für Aufgaben 10–12. Schwerpunkt: PL-Syntax, Quantoren, Formalisierung und regelgerechter Baumkalkül; dazu kurze AL-Wiederholungen. Klassische AL/PL mit nichtleerem Individuenbereich. Bindungsstärke: Quantoren, ¬, ∧, ∨, →, ↔. Automatisch: maximal 18 Punkte; Kprim mit 4 richtigen Urteilen volle, mit 3 halbe, sonst null Punkte. SC/MC nur bei exakt richtiger Auswahl volle Punkte (Übungsregel). Schriftliche Aufgaben werden separat manuell beurteilt und sind nicht im automatischen Total enthalten; keine 100-Punkte-Simulation und keine Bestehensprognose. Lösungen erst nach dem eigenen Versuch öffnen. Die Richtzeiten und Aufgabenverteilung sind Entwurfsentscheidungen.",
+  "questions": [
+    {
+      "id": "folgerung-konsistenz",
+      "type": "kprim",
+      "task_families": ["F01-consequence", "F07-arguments"],
+      "topics": ["T-entailment", "T-consistency", "T-fallacies"],
+      "points": 2,
+      "prompt": "Beurteile die Aussagen über klassische AL. Γ ⊨ A bedeutet: Jede Bewertung, die alle Formeln aus Γ wahr macht, macht auch A wahr.",
+      "options": [
+        "{p, ¬p} ⊨ q.",
+        "Wenn Γ ⊨ q, dann ist Γ erfüllbar.",
+        "{p → q, ¬q} ⊨ ¬p.",
+        "{p → q, ¬p} ⊨ ¬q."
+      ],
+      "correct": [true, false, true, false],
+      "solution": "1: Wahr, es gibt keine Bewertung, die beide widersprüchlichen Prämissen wahr macht; also keine Gegenbewertung. 2: Falsch, etwa Γ = {p, ¬p}. 3: Wahr (modus tollens): Bei q = f kann p → q nur wahr sein, wenn p = f. 4: Falsch: p = f, q = w macht beide Prämissen wahr und ¬q falsch.",
+      "source": "Eigene Variation nach docs/exam-blueprint.md, F01/F07; Aufgabenmuster: exercise-06 A1–2 und exercise-07 A2–5 (Pfade relativ zu course-materials/exercises/)."
+    },
+    {
+      "id": "pl-formelhaftigkeit",
+      "type": "kprim",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-free-bound", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "Sind die folgenden Ausdrücke wohlgeformte PL-Formeln? P ist einstellig, R zweistellig, a eine Individuenkonstante; x und y sind Variablen. Offene Formeln sind erlaubt.",
+      "options": [
+        "∀x(Rxa → Py)",
+        "∃a Pa",
+        "∀x∃x Px",
+        "∀x(Rx → Px)"
+      ],
+      "correct": [true, false, true, false],
+      "solution": "1: Wohlgeformt, obwohl y frei vorkommt. 2: Nicht wohlgeformt: Nur Variablen dürfen quantifiziert werden; a ist eine Konstante. 3: Wohlgeformt: Der innere Quantor bindet das Vorkommnis in Px; der äussere bindet hier kein Vorkommnis. 4: Nicht wohlgeformt: Das zweistellige R hat in Rx nur eine Argumentstelle besetzt.",
+      "source": "Eigene Variation; Blueprint F02; Kursanker: exercises/exercise-09.pdf A1–4, exercises/exercise-10.pdf A4; lectures/lecture-09.pdf S. 12–15 (relativ zu course-materials/)."
+    },
+    {
+      "id": "negierter-quantor-formelart",
+      "type": "single",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "Welche Formelart hat ¬∀x(Px → ∃y Rxy) nach der Kursklassifikation? Gefragt ist nicht nach dem rein syntaktisch äussersten Zeichen. P ist einstellig und R zweistellig.",
+      "options": ["Negiertes Konditional", "Allaussage", "Existenzaussage", "Keine PL-Formel"],
+      "correct": [2],
+      "solution": "Existenzaussage. Nach der ausdrücklich im Kurs verwendeten Klassifikation zählen negierte Allaussagen als Existenzaussagen. Hier ist die Formel äquivalent zu ∃x¬(Px → ∃y Rxy). Das Konditional innerhalb des Quantorenskopus bestimmt nicht die Formelart des Ganzen.",
+      "source": "Eigene Variation; Blueprint F02, Kurskonvention §3; tutorials/tutorial-10.pdf S. 19 und official-solutions/solution-11.pdf S. 5, A12(h) (relativ zu course-materials/)."
+    },
+    {
+      "id": "freie-vorkommnisse",
+      "type": "kprim",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-free-bound", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "Betrachte F = (∀x Rxy) → ∃y(Py ∧ Rxy). R ist zweistellig, P einstellig. Beurteile die Aussagen zu den Vorkommnissen in F.",
+      "options": [
+        "Das x im linken Rxy ist gebunden.",
+        "Das y im linken Rxy ist durch ∃y gebunden.",
+        "Das x im rechten Rxy ist frei.",
+        "F ist eine geschlossene Formel."
+      ],
+      "correct": [true, false, true, false],
+      "solution": "∀x hat nur das linke Rxy im Skopus. ∃y hat nur (Py ∧ Rxy) im Skopus. Daher ist links x gebunden und y frei; rechts ist y gebunden und x frei. F ist offen. Ein Quantor bindet nicht über seinen Skopus hinaus.",
+      "source": "Eigene Variation; Blueprint F02; exercises/exercise-09.pdf A3–4 und lectures/lecture-09.pdf S. 15 (relativ zu course-materials/)."
+    },
+    {
+      "id": "al-teilformeln",
+      "type": "multiple",
+      "task_families": ["F03-subformulas"],
+      "topics": ["T-subformula", "T-immediate-subformula"],
+      "points": 2,
+      "prompt": "MC: Wähle alle richtigen Aussagen über F = ¬(p ∨ q) → (p ∧ ¬q). Gleiche Teilformeln werden nur einmal gezählt; F zählt selbst mit.",
+      "options": [
+        "F hat genau acht verschiedene Teilformeln.",
+        "¬(p ∨ q) und (p ∧ ¬q) sind die unmittelbaren Teilformeln von F.",
+        "p → p ist eine Teilformel von F.",
+        "¬q ist eine Teilformel von F."
+      ],
+      "correct": [1, 3],
+      "solution": "Richtig sind die zweite und vierte Aussage. Die sieben verschiedenen Teilformeln sind p, q, (p ∨ q), ¬(p ∨ q), ¬q, (p ∧ ¬q) und F. p → p ist kein Teil des rekursiven Formelaufbaus. Die zwei Argumente des Hauptjunktors → sind die unmittelbaren Teilformeln.",
+      "source": "Eigene Variation; Blueprint F03; exercises/exercise-05.pdf A5–6 und lectures/lecture-05.pdf S. 5–7 (relativ zu course-materials/)."
+    },
+    {
+      "id": "polnische-notation",
+      "type": "single",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
+      "points": 2,
+      "prompt": "SC: Welche Formel entspricht MApqKNpr? Polnische Notation: N = ¬, K = ∧, A = ∨, M = →; N hat ein Argument, die anderen Operatoren haben zwei.",
+      "options": [
+        "(p ∨ q) → (¬p ∧ r)",
+        "((p ∨ q) → ¬p) ∧ r",
+        "p ∨ (q → (¬p ∧ r))",
+        "(p ∨ q) → ¬(p ∧ r)"
+      ],
+      "correct": [0],
+      "solution": "Der Hauptoperator M hat die Argumente Apq und KNpr. Apq steht für (p ∨ q); KNpr steht für (¬p ∧ r). Daher lautet die Formel (p ∨ q) → (¬p ∧ r).",
+      "source": "Eigene Variation; Blueprint F04; exercise-06 A4 und exercise-11 A8 (relativ zu course-materials/exercises/)."
+    },
+    {
+      "id": "boolesche-erweiterbarkeit",
+      "type": "kprim",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
+      "points": 2,
+      "prompt": "Jede Zeile ist ein eigener Fall. Können die jeweils beiden Wertvorgaben gemeinsam zu einer booleschen Bewertung erweitert werden? w = wahr, f = falsch.",
+      "options": [
+        "b(p ∨ q) = w und b(p → q) = f.",
+        "b(p ∧ q) = w und b(p ↔ q) = f.",
+        "b(p → q) = w und b(q → p) = f.",
+        "b(¬p) = w und b(p ∨ q) = f."
+      ],
+      "correct": [true, false, true, true],
+      "solution": "1: Ja, p = w, q = f. 2: Nein: Eine wahre Konjunktion erzwingt p = q = w, also ist auch das Bikonditional wahr. 3: Ja, p = f, q = w. 4: Ja, p = q = f. Die Formeln einer Zeile müssen dieselbe atomare Bewertung verwenden; verschiedene Zeilen dürfen verschiedene Bewertungen haben.",
+      "source": "Eigene Variation; Blueprint F05; exercise-05 A7–8 und Begleitblatt S. 3, exercise-11 A9 (relativ zu course-materials/exercises/)."
+    },
+    {
+      "id": "nur-formalisieren",
+      "type": "multiple",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation"],
+      "points": 2,
+      "prompt": "MC: Der Bereich besteht aus Personen. Lx: x hat einen Bibliotheksausweis; Zx: x darf das Magazin betreten. Welche Formeln geben genau die Bedingung wieder: ‚Nur Personen mit Bibliotheksausweis dürfen das Magazin betreten‘? Es wird nicht behauptet, dass jemand einen Ausweis hat oder das Magazin betreten darf.",
+      "options": [
+        "∀x(Zx → Lx)",
+        "∀x(Lx → Zx)",
+        "¬∃x(Zx ∧ ¬Lx)",
+        "∀x(Zx ↔ Lx)"
+      ],
+      "correct": [0, 2],
+      "solution": "‚Nur‘ macht den Ausweis zur notwendigen, nicht zur hinreichenden Bedingung für die Erlaubnis: Zx → Lx. Gleichwertig ist, dass es keine Person mit Erlaubnis ohne Ausweis gibt. Die Umkehrung und das Bikonditional verlangen zusätzlich, dass jeder Ausweisinhaber eintreten darf. Gegenbeispiel dazu: eine Person mit Ausweis, aber ohne Erlaubnis. Existenz wird von keiner der beiden richtigen Formeln verlangt.",
+      "source": "Eigene Variation; Blueprint F06; exercises/exercise-10.pdf A1–2 und official-solutions/solution-10.pdf S. 1–3 (relativ zu course-materials/)."
+    },
+    {
+      "id": "baumregeln-metatheorie",
+      "type": "kprim",
+      "task_families": ["F08-tableaux", "F09-metatheory"],
+      "topics": ["T-pl-tableau", "T-proof-annotation", "T-soundness", "T-completeness"],
+      "points": 2,
+      "prompt": "Beurteile die Aussagen zum klassischen Baumkalkül. AB = Allbeseitigung, EB = Existenzbeseitigung. ‚Beweisbar‘ meint einen Nachweis logischer Wahrheit im betrachteten Kalkül.",
+      "options": [
+        "Bei EB muss die verwendete Individuenkonstante auf dem betreffenden Ast neu sein.",
+        "Nach einer einzigen Anwendung von AB darf dieselbe Allformel auf diesem Ast nie nochmals verwendet werden.",
+        "Korrektheit bedeutet: Jede beweisbare Formel ist logisch wahr.",
+        "Vollständigkeit allein garantiert: Jede beweisbare Formel ist logisch wahr."
+      ],
+      "correct": [true, false, true, false],
+      "solution": "1: Wahr, EB braucht eine frische Konstante auf dem Ast. 2: Falsch, AB kann und muss bei Bedarf für mehrere Konstanten wiederholt werden. 3: Wahr, dies ist die Richtung der Korrektheit. 4: Falsch, Vollständigkeit besagt umgekehrt: Jede logisch wahre Formel ist beweisbar. Sie allein schliesst zusätzliche, ungültige Beweise nicht aus.",
+      "source": "Eigene Variation; Blueprint F08/F09; exercise-08 Begleitblatt S. 2–4, exercise-09 A5(j) (relativ zu course-materials/exercises/)."
+    },
+    {
+      "id": "relation-quantoren-schreiben",
+      "type": "open",
+      "task_families": ["F06-formalization", "F07-arguments"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation", "T-quantifier-order", "T-counterexample"],
+      "prompt": "Richtzeit: 5 Minuten. Formalisiere beide Sätze in PL und schreibe die Symbolinterpretationen vollständig aus. Der Bereich besteht aus Personen. Verwende ein einstelliges Prädikat für ‚studiert‘ und ein zweistelliges für ‚hilft‘; Gleichheit ist nicht nötig.\n(a) Jede studierende Person bekommt von mindestens einer Person Hilfe.\n(b) Es gibt eine Person, die jeder studierenden Person hilft.\nFolgt (b) aus (a)? Begründe mit einem konkreten endlichen Gegenmodell oder einem gültigen Argument.",
+      "solution": "Interpretation: Px: x studiert. Rxy: x hilft y. Bereich: Personen.\n(a) ∀x(Px → ∃y Ryx).\n(b) ∃y∀x(Px → Ryx).\n(b) folgt nicht aus (a). Gegenmodell: D = {u, v}, P = {u, v}, R = {(u, v), (v, u)}. Jede Person erhält Hilfe von der anderen, also gilt (a). Keine Person hilft beiden: u hilft nicht u und v hilft nicht v. Also ist (b) falsch. u und v sind hier Modellbezeichnungen.\nManuelle Kontrolle (keine automatischen Punkte): Sind Bereich, beide Prädikate und Argumentreihenfolge ausgeschrieben? Stimmen die Quantoren und der Skopus? Ist im Gegenmodell (a) wahr und (b) falsch? Äquivalente Formeln und konsistent umgekehrte Interpretationen von R sind zulässig.",
+      "source": "Eigene Variation; Blueprint F06/F07; exercises/exercise-09.pdf A6, exercises/exercise-10.pdf A2 und exercises/exercise-11.pdf A11 (relativ zu course-materials/exercises/)."
+    },
+    {
+      "id": "al-baum-gegenmodell",
+      "type": "open",
+      "task_families": ["F07-arguments", "F08-tableaux"],
+      "topics": ["T-al-tableau", "T-counterexample", "T-proof-annotation"],
+      "prompt": "Richtzeit: 4 Minuten. Prüfe {p → q, q} ⊨ p mit einem AL-Baum. Nummeriere die Zeilen, gib Herkunft und Regel an, entwickle den offenen Ast fertig und lies daraus eine Gegenbewertung ab. Verwende keine freien Äquivalenzumformungen anstelle von Baumregeln.",
+      "solution": "Start:\n1. p → q (Prämisse)\n2. q (Prämisse)\n3. ¬p (negierte Konklusion)\nβ-Entwicklung von 1: linker Ast 4L. ¬p (1, β); rechter Ast 4R. q (1, β).\nBeide Äste sind fertig und offen: Es stehen nur Literale darauf, und kein Ast enthält eine Formel zusammen mit ihrer Negation. Die Wiederholung von ¬p oder q schliesst keinen Ast. Auf beiden Ästen erhält man p = f, q = w. Damit sind die Prämissen wahr und die Konklusion falsch; die Folgerung gilt nicht.\nManuelle Kontrolle (keine automatischen Punkte): richtige Startmenge, beide β-Äste, Herkunft/Regel, keine falsche Schliessung, fertiger offener Ast und überprüfte Gegenbewertung.",
+      "source": "Eigene Variation; Blueprint F07/F08; exercise-07 A2–5 und exercise-08 Begleitblatt S. 2–4 (relativ zu course-materials/exercises/)."
+    },
+    {
+      "id": "pl-baum-eb-frische",
+      "type": "open",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
+      "prompt": "Richtzeit: 7 Minuten. Zeige mit einem vollständig erläuterten PL-Baum:\n{∀x(Px → Qx), ∃x Px, ∃x ¬Qx} ⊨ ∃x ¬Px.\nP und Q sind einstellig. Nummeriere die Zeilen, nenne Herkunft und Regel (α/β/AB/EB bzw. Negationsregeln), beachte EB-Frische und schliesse jeden Ast mit einem tatsächlichen Widerspruchspaar. Keine freie Äquivalenzumformung statt Baumregeln.",
+      "solution": "1. ∀x(Px → Qx) (Prämisse)\n2. ∃x Px (Prämisse)\n3. ∃x ¬Qx (Prämisse)\n4. ¬∃x ¬Px (negierte Konklusion)\n5. ∀x ¬¬Px (4, Negation einer Existenzformel)\n6. Pa (2, EB; a neu)\n7. ¬Qb (3, EB; b neu auf dem Ast, insbesondere verschieden von der bereits verwendeten Konstante a)\n8. ¬¬Pb (5, AB mit b)\n9. Pb (8, Doppelnegation)\n10. Pb → Qb (1, AB mit b)\nβ-Entwicklung von 10:\n11L. ¬Pb (10, β), Schluss mit 9/11L.\n11R. Qb (10, β), Schluss mit 7/11R.\nAlle Äste sind geschlossen; die Folgerung gilt. Dass a und b verschiedene Konstantenzeichen sind, behauptet nicht, dass sie in jedem Modell verschiedene Personen bezeichnen. Die erste Existenzprämisse ist für diesen Beweis inhaltlich entbehrlich; ihre EB-Anwendung oben macht die Frischebedingung sichtbar.\nManuelle Kontrolle (keine automatischen Punkte): negierte Konklusion, korrekte Quantorennegation, Doppelnegationsschritt, frische EB-Konstanten, richtige Instanzen, beide β-Äste und explizite Widerspruchspaare. Andere regelgerechte Reihenfolgen sind zulässig; unnötige Entwicklungen dürfen entfallen.",
+      "source": "Eigene Variation; Blueprint F08; exercise-08 Begleitblatt S. 2–4, exercise-10 A3 und exercise-11 A14–15 (relativ zu course-materials/exercises/)."
+    }
+  ]
+}

@@ -5,8 +5,18 @@ self-contained HTML file**: open it offline, send it to someone, or publish it
 on GitHub Pages. No server, npm install, CDN, tracking, or runtime dependencies.
 
 The included `exams/template.json` is a four-question **framework demo**, not the
-first complete mock exam. Future exams can be authored one at a time in JSON
+first complete mock exam. New exams can be authored one at a time in JSON
 without changing the website code.
+
+## Original mock exams
+
+- `exams/mock-01.json` → `site/mock-01.html`: a **30-minute** German short mock
+  with nine automatically graded questions (18 points) and three written tasks
+  assessed separately. Covers PL syntax, scope, formalization and tableaux,
+  alongside AL consequence, subformulas, Polish notation and valuations.
+  Includes worked solutions and source anchors for the course task patterns.
+  Newly authored practice, not a sheet transcription or a full 90-minute exam;
+  the automatic subtotal is not an official grade.
 
 ## Transcribed course sheets
 
