@@ -101,9 +101,42 @@
     };
   }
 
+  // Plain text keeps the export portable across AI chat apps.
+  function formatQuestionForAI(exam, question, entry) {
+    const type = question.type ?? 'kprim';
+    const judgment = value => value === true ? 'richtig (+)'
+      : value === false ? 'falsch (−)' : 'unbeantwortet';
+    const lines = [
+      'Bitte erkläre mir diese Logikaufgabe Schritt für Schritt. Gehe besonders auf meine falschen oder fehlenden Antworten ein und gib nach Möglichkeit ein Gegenbeispiel.',
+      'Falls ich alles richtig habe, erkläre die Begründung. Prüfe den Lösungsschlüssel kritisch und benenne mögliche Unklarheiten. Offene Antworten sind nicht automatisch bewertet.',
+      '', `Prüfung: ${exam.title}`, `Aufgabe: ${question.id}`, question.prompt, ''
+    ];
+    if (type === 'open') {
+      lines.push(`Meine Antwort: ${entry.answer || '(unbeantwortet)'}`,
+        'Bewertung: Selbstkontrolle; nicht automatisch bewertet.');
+    } else {
+      question.options.forEach((option, index) => {
+        const actual = type === 'kprim' ? judgment(entry.answer[index])
+          : entry.answer.includes(index) ? 'ausgewählt' : 'nicht ausgewählt';
+        const expected = type === 'kprim' ? judgment(question.correct[index])
+          : question.correct.includes(index) ? 'auszuwählen' : 'nicht auszuwählen';
+        const matches = type === 'kprim' ? entry.answer[index] === question.correct[index]
+          : entry.answer.includes(index) === question.correct.includes(index);
+        lines.push(`${index + 1}. ${option}`,
+          `Meine Antwort: ${actual}; Lösungsschlüssel: ${expected}; ${matches ? 'korrekt' : 'abweichend'}.`);
+      });
+      lines.push(`Punkte: ${scoreQuestion(question, entry.answer)} / ${question.points ?? 1}`);
+    }
+    lines.push('', `Hinterlegte Erklärung / Musterlösung: ${question.solution || '(keine hinterlegt)'}`);
+    if (question.source) lines.push(`Quellenhinweis (Quelltext nicht beigefügt): ${question.source}`);
+    if (entry.before) lines.push('', `Mein Gedankengang vor der Auswertung: ${entry.before}`);
+    if (entry.after) lines.push('', `Meine Reflexion nach der Auswertung: ${entry.after}`);
+    return lines.join('\n');
+  }
+
   // Pure grading and attempt state are testable without a browser dependency.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { scoreQuestion, createAttempt };
+    module.exports = { scoreQuestion, createAttempt, formatQuestionForAI };
     return;
   }
 
@@ -213,7 +246,39 @@
     gradeButton.setAttribute('aria-label', `Aufgabe ${index + 1} auswerten`);
     card.append(gradeButton);
     feedback.setAttribute('role', 'status');
-    const record = { q, card, inputs, labels, feedback, solution, textarea, notes };
+    const copyButton = element('button', 'Für KI kopieren');
+    copyButton.type = 'button';
+    copyButton.disabled = true;
+    copyButton.setAttribute('aria-label', `Aufgabe ${index + 1} für KI kopieren`);
+    const copyStatus = element('p', '', 'muted');
+    copyStatus.setAttribute('role', 'status');
+    const copyFallback = element('textarea');
+    copyFallback.readOnly = true;
+    copyFallback.rows = 8;
+    copyFallback.hidden = true;
+    copyFallback.setAttribute('aria-label', `KI-Text für Aufgabe ${index + 1} zum manuellen Kopieren`);
+    card.append(copyButton, copyStatus, copyFallback);
+    const record = { q, card, inputs, labels, feedback, solution, textarea, notes,
+      copyButton, copyStatus, copyFallback };
+    copyButton.addEventListener('click', async () => {
+      if (copyButton.disabled) return;
+      const text = formatQuestionForAI(exam, q, draft()[q.id]);
+      // Offer manual copying immediately, including in file:// contexts.
+      copyFallback.value = text;
+      copyFallback.hidden = false;
+      copyStatus.textContent = 'Text auswählen und kopieren, dann in einen KI-Chat einfügen. Enthält deine Antwort und Notizen; es wird nichts automatisch an eine KI gesendet.';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (copyFallback.value === text && !copyButton.disabled) {
+          copyStatus.textContent = 'Kopiert! In einen KI-Chat einfügen. Enthält deine Antwort und Notizen; es wurde nichts automatisch an eine KI gesendet.';
+        }
+      } catch {
+        if (copyFallback.value === text && !copyButton.disabled) {
+          copyFallback.focus();
+          copyFallback.select();
+        }
+      }
+    });
     gradeButton.addEventListener('click', () => {
       attempt.grade(draft(), new Date().toISOString(), q.id);
       showGrading(record);
@@ -257,6 +322,10 @@
     selected.forEach(record => {
       record.card.classList.remove('correct', 'partial', 'incorrect');
       record.feedback.hidden = true;
+      record.copyButton.disabled = true;
+      record.copyStatus.textContent = '';
+      record.copyFallback.hidden = true;
+      record.copyFallback.value = '';
       record.labels.forEach(label => label.classList.remove('answer-key'));
       if (record.solution && record.q.type !== 'open') {
         record.solution.hidden = true;
@@ -265,7 +334,15 @@
     });
   }
 
+  function clearCopyPreview(record) {
+    record.copyStatus.textContent = '';
+    record.copyFallback.hidden = true;
+    record.copyFallback.value = '';
+  }
+
   form.addEventListener('input', event => {
+    const changed = records.find(record => Object.values(record.notes).includes(event.target));
+    if (changed) clearCopyPreview(changed);
     // Notes are context, never answers or a reason to invalidate points.
     if (!records.some(record => Object.values(record.notes).includes(event.target))) {
       const record = records.find(record => record.textarea === event.target || record.inputs.includes(event.target));
@@ -281,6 +358,8 @@
   }
 
   function showGrading(record) {
+    clearCopyPreview(record);
+    record.copyButton.disabled = false;
     record.notes.before.readOnly = true;
     record.notes.after.disabled = false;
     const { q, card, labels, feedback, solution } = record;

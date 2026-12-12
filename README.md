@@ -78,7 +78,21 @@ whole exam. Written exercises remain unassessed self-checks. Editing an answer
 clears only that exercise's feedback and the whole-exam total, not feedback on
 other exercises or any saved graded snapshots within the current tab. Answers are deliberately not
 persisted: reloading or closing the page loses the attempt. Download before
-leaving. No answer data is transmitted.
+leaving. No answer data is transmitted automatically.
+
+After grading an individual exercise (or the whole exam), **Für KI kopieren**
+creates a ready-to-paste German prompt for that exercise only: its text and
+options, your current answers, the answer key and score (or an explicit
+unassessed label for written work), any included solution/source reference,
+and your before/after notes. Other exercises and attempt history are excluded;
+referenced PDFs are not attached. Paste the text into an AI chat to ask for
+explanations or counterexamples. Review the included personal notes before
+sharing. No API key, backend, or AI request is involved.
+
+If clipboard access is unavailable (including some offline browser contexts),
+the same text appears in a read-only box for manual copying. Editing an answer
+requires grading that exercise again before copying; editing notes does not
+invalidate grading, and the next copy includes the updated notes.
 
 ## Results → private learning log → next exam (manual)
 

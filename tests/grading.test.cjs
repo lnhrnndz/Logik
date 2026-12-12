@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { scoreQuestion, createAttempt } = require('../web/app.js');
+const { scoreQuestion, createAttempt, formatQuestionForAI } = require('../web/app.js');
 
 test('single choice: correct, incorrect and unanswered', () => {
   const q = { type: 'single', correct: [1], points: 2 };
@@ -209,16 +209,16 @@ test('individual grading after whole grading is a correction; written work stays
 });
 
 // Minimal DOM double exercises event wiring without runtime dependencies.
-test('UI grades independently, preserves other feedback, supports whole grading and reset', () => {
+test('UI grades independently, copies one exercise, supports whole grading and reset', async () => {
   const nodes = [];
   function node(tag) {
     const classes = new Set();
     const n = { tag, children: [], value: '', checked: false, readOnly: false,
       hidden: false, disabled: false, listeners: {},
       append(...children) { this.children.push(...children); },
-      setAttribute() {}, focus() {},
+      setAttribute() {}, focus() {}, select() { this.selected = true; },
       addEventListener(type, fn) { this.listeners[type] = fn; },
-      fire(type, target = this) { this.listeners[type]?.({ target, preventDefault() {} }); },
+      fire(type, target = this) { return this.listeners[type]?.({ target, preventDefault() {} }); },
       classList: {
         remove(...names) { names.forEach(name => classes.delete(name)); },
         toggle(name, on) { if (on) classes.add(name); else classes.delete(name); }
@@ -236,10 +236,13 @@ test('UI grades independently, preserves other feedback, supports whole grading 
     { id: 'w', type: 'open', prompt: 'Proof' }
   ] });
   ids.exam.reset = () => nodes.forEach(n => { n.value = ''; n.checked = false; });
+  const copied = [];
+  const clipboard = { writeText: async text => { copied.push(text); } };
   require('node:vm').runInNewContext(require('node:fs').readFileSync(
     require.resolve('../web/app.js'), 'utf8'), {
     document: { getElementById: id => ids[id], createElement: node },
-    crypto: require('node:crypto').webcrypto, window: { confirm: () => true }
+    crypto: require('node:crypto').webcrypto, window: { confirm: () => true },
+    navigator: { clipboard }
   });
   const [a, b, w] = ids.questions.children;
   const feedback = card => card.children.find(n => n.className === 'feedback');
@@ -248,10 +251,32 @@ test('UI grades independently, preserves other feedback, supports whole grading 
   const after = card => card.children.find(n => n.id?.startsWith('notes-after'));
   const button = card => card.children.find(n => n.tag === 'button');
   const answer = card => card.children.find(n => n.className === 'option').children[0];
+  const copyButton = card => card.children.find(n => n.textContent === 'Für KI kopieren');
+  const fallback = card => card.children.find(n => n.tag === 'textarea' && n.rows === 8);
+  assert.equal(copyButton(a).disabled, true);
   assert.equal(button(a).type, 'button');
   answer(a).checked = true;
   button(a).fire('click');
   assert.equal(feedback(a).hidden, false);
+  assert.equal(copyButton(a).disabled, false);
+  assert.equal(copyButton(b).disabled, true);
+  await copyButton(a).fire('click');
+  assert.equal(copied.length, 1);
+  assert.match(copied[0], /A\?/);
+  assert.doesNotMatch(copied[0], /B\?/);
+  clipboard.writeText = async () => { throw new Error('Clipboard blocked'); };
+  await copyButton(a).fire('click');
+  assert.equal(fallback(a).hidden, false);
+  assert.equal(fallback(a).selected, true);
+  assert.equal(fallback(a).value, copied[0]);
+  after(a).value = 'Updated reflection';
+  ids.exam.fire('input', after(a));
+  assert.equal(fallback(a).hidden, true);
+  assert.equal(copyButton(a).disabled, false);
+  delete clipboard.writeText;
+  await copyButton(a).fire('click');
+  assert.match(fallback(a).value, /Updated reflection/);
+  assert.equal(fallback(a).hidden, false);
   assert.match(feedback(a).textContent, /1 \/ 1 Punkte/);
   assert.equal(solution(a).hidden, false);
   assert.equal(before(a).readOnly, true);
@@ -268,6 +293,8 @@ test('UI grades independently, preserves other feedback, supports whole grading 
   ids.exam.fire('input', answer(a));
   assert.equal(feedback(a).hidden, true);
   assert.equal(solution(a).hidden, true);
+  assert.equal(copyButton(a).disabled, true);
+  assert.equal(fallback(a).hidden, true);
   assert.equal(feedback(b).hidden, false);
   ids.exam.fire('submit');
   assert.equal(ids.result.hidden, false);
@@ -282,7 +309,40 @@ test('UI grades independently, preserves other feedback, supports whole grading 
     assert.equal(before(card).readOnly, false);
     assert.equal(after(card).disabled, true);
     assert.equal(feedback(card).hidden, true);
+    assert.equal(copyButton(card).disabled, true);
   }
+});
+
+test('AI export includes only one exercise with judgments, notes and source', () => {
+  const question = { id: 'only', prompt: 'Which statements?',
+    options: ['First', 'Second', 'Third', 'Fourth'], correct: [true, false, true, false],
+    solution: 'Because logic.', source: 'local.pdf', points: 2 };
+  const text = formatQuestionForAI({ title: 'Logic', questions: [{ prompt: 'PRIVATE OTHER' }] },
+    question, { answer: [true, true, null, false], before: 'My reasoning', after: 'My reflection' });
+  assert.match(text, /Meine Antwort: richtig \(\+\); Lösungsschlüssel: falsch \(−\); abweichend/);
+  assert.match(text, /Meine Antwort: unbeantwortet/);
+  assert.match(text, /Punkte: 0 \/ 2/);
+  for (const included of ['Which statements?', 'Because logic.', 'local.pdf', 'My reasoning', 'My reflection']) {
+    assert.ok(text.includes(included));
+  }
+  assert.doesNotMatch(text, /PRIVATE OTHER/);
+});
+
+test('AI export handles selection questions and unassessed written answers', () => {
+  for (const type of ['single', 'multiple']) {
+    const text = formatQuestionForAI({ title: 'Logic' }, {
+      id: 'choice', type, prompt: 'Choose', options: ['Yes', 'No'], correct: [0]
+    }, { answer: [] });
+    assert.match(text, /Meine Antwort: nicht ausgewählt; Lösungsschlüssel: auszuwählen; abweichend/);
+    assert.match(text, /Punkte: 0 \/ 1/);
+  }
+  const text = formatQuestionForAI({ title: 'Logic' }, {
+    id: 'written', type: 'open', prompt: 'Prove it'
+  }, { answer: 'My proof' });
+  assert.match(text, /Meine Antwort: My proof/);
+  assert.match(text, /nicht automatisch bewertet/);
+  assert.match(text, /keine hinterlegt/);
+  assert.doesNotMatch(text, /Punkte:/);
 });
 
 test('points default to one and support fractional values', () => {
