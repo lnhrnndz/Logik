@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Build portable, dependency-free exams from JSON (Python 3.10+)."""
 import argparse
+from collections import Counter
 import html
 import json
 import math
 from pathlib import Path
 import re
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,33 +79,81 @@ def render(exam):
                   lambda match: replacements[match[1]], template)
 
 
+def render_card(slug, exam):
+    counts = Counter(q.get('type', 'kprim') for q in exam['questions'])
+    points = sum(q.get('points', 1) for q in exam['questions']
+                 if q.get('type', 'kprim') != 'open')
+    description = ' '.join(exam.get('description', '').split())
+    summary = re.split(r'(?<=[.!?])\s+', description, maxsplit=1)[0]
+    if len(summary) > 180:
+        summary = summary[:177].rsplit(' ', 1)[0] + '…'
+    summary = summary or 'Aufgaben zum selbstständigen Üben und Auswerten.'
+    href = html.escape(quote(slug, safe='') + '.html', quote=True)
+    title = html.escape(exam['title'])
+    total = len(exam['questions'])
+    question_label = 'Aufgabe' if total == 1 else 'Aufgaben'
+    points_label = f'{points:g}'.replace('.', ',')
+    formats = ' · '.join(f'{counts[kind]} {label}' for kind, label in (
+        ('kprim', 'Kprim'), ('single', 'Einzelauswahl'),
+        ('multiple', 'Mehrfachauswahl'), ('open', 'offen')))
+    return f'''<li><article class="exam-card">
+<h3><a href="{href}">{title}</a></h3>
+<p>{html.escape(summary)}</p>
+<p class="exam-counts">{total} {question_label} · {points_label} automatisch erreichbare Punkte</p>
+<p class="muted">{formats}</p>
+<a class="exam-start" href="{href}">Aufgaben öffnen <span aria-hidden="true">→</span><span class="sr-only">: {title}</span></a>
+</article></li>'''
+
+
+def render_index(exams):
+    sections = []
+    for demo, heading, description in (
+        (False, 'Übungsblätter & Probeklausuren',
+         'Die Übungsblätter sind transkribierte Kursaufgaben, keine neu erstellten Klausuren.'),
+        (True, 'Website ausprobieren',
+         'Die Template-Demo zeigt die Fragetypen. Sie ist keine vollständige Probeklausur.'),
+    ):
+        cards = [render_card(slug, exam) for slug, exam in exams
+                 if (slug == 'template') == demo]
+        if cards:
+            section_id = 'demo' if demo else 'exams'
+            sections.append(f'<section aria-labelledby="{section_id}">'
+                            f'<h2 id="{section_id}">{html.escape(heading)}</h2>'
+                            f'<p class="muted">{description}</p>'
+                            f'<ul class="exam-list">{"".join(cards)}</ul></section>')
+    css = (ROOT / 'web/style.css').read_text(encoding='utf-8')
+    return f'''<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logik I · Übungsübersicht</title><style>{css}</style></head>
+<body><main><header><p class="eyebrow">Logik I · Selbststudium</p>
+<h1>Logik üben. Schritt für Schritt.</h1>
+<p>Wähle ein Übungsblatt oder eine Probeklausur. Bearbeite die Aufgaben in deinem
+Tempo und werte deine Antworten direkt im Browser aus.</p>
+<p class="rules">Automatische Punkte zählen nur für Auswahlaufgaben.
+Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizielle Klausurnote.</p>
+</header>
+{''.join(sections)}
+<footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.
+Jede Aufgabenseite funktioniert auch einzeln offline: HTML-Datei speichern und öffnen.
+Antworten bleiben im Browser und gehen beim Neuladen verloren.</footer>
+</main></body></html>'''
+
+
 def build(input_dir, output_dir):
-    paths = sorted(input_dir.glob('*.json'))
+    # Natural filename order keeps future sheet-2 before sheet-10, for example.
+    paths = sorted(input_dir.glob('*.json'), key=lambda p: [
+        int(part) if part.isdigit() else part.casefold()
+        for part in re.split(r'(\d+)', p.name)])
     if not paths:
         raise ValueError(f'No exam JSON files in {input_dir}')
     # Validate/render everything before writing output.
     exams = [(p.stem, json.loads(p.read_text(encoding='utf-8'))) for p in paths]
     pages = [(slug, exam, render(exam)) for slug, exam in exams]
+    index = render_index(exams)
     output_dir.mkdir(parents=True, exist_ok=True)
     for slug, exam, content in pages:
         (output_dir / f'{slug}.html').write_text(content, encoding='utf-8')
-    links = '\n'.join(
-        f'<li><a href="{html.escape(slug, quote=True)}.html">{html.escape(exam["title"])}</a>'
-        f'<p>{html.escape(exam.get("description", ""))}</p></li>'
-        for slug, exam, _ in pages
-    )
-    css = (ROOT / 'web/style.css').read_text(encoding='utf-8')
-    index = f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logik I · Probeklausuren</title><style>{css}</style></head>
-<body><main><header><p class="eyebrow">Logik I · Selbststudium</p>
-<h1>Probeklausuren</h1><p>Wähle eine Klausur. Jede Seite funktioniert auch offline:
-Link speichern oder die HTML-Datei herunterladen und weitergeben.</p></header>
-<ul class="exam-list">{links}</ul>
-<p class="muted">Inoffizielles Lernangebot. Keine Verbindung zur Universität.
-Die kurzen Template-Fragen sind keine vollständige Probeklausur.</p>
-</main></body></html>'''
     (output_dir / 'index.html').write_text(index, encoding='utf-8')
     print(f'Built {len(pages)} exam(s) and index in {output_dir}')
 

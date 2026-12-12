@@ -1,14 +1,27 @@
 import copy
+from html.parser import HTMLParser
 import importlib.util
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('build', ROOT / 'scripts/build.py')
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
+
+
+class LinkParser(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.links = []
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.links.append(dict(attrs)['href'])
 
 
 class BuildTests(unittest.TestCase):
@@ -32,8 +45,96 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn('@@', page)
             self.assertNotIn('<script src=', page)
             self.assertNotIn('<link ', page)
-            self.assertIn('template.html', (output / 'index.html').read_text())
+            index = (output / 'index.html').read_text()
+            for path in (ROOT / 'exams').glob('*.json'):
+                self.assertIn(f'{path.stem}.html', index)
+            self.assertIn('href="index.html">← Übersicht</a>', page)
+            self.assertNotIn('<script src=', index)
+            self.assertNotIn('<link ', index)
             self.assertFalse(list(output.rglob('*.pdf')))
+
+    def test_index_discovers_future_exams_and_separates_demo(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'input'
+            source.mkdir()
+            output = Path(directory) / 'output'
+            # Unsorted inputs; no hardcoded sheet-10/11 navigation.
+            slugs = ['template', 'sheet-10', 'zukunft', 'sheet-2']
+            for slug in slugs:
+                exam = copy.deepcopy(self.exam)
+                exam['title'] = f'Titel {slug}'
+                (source / f'{slug}.json').write_text(json.dumps(exam))
+            builder.build(source, output)
+            index = (output / 'index.html').read_text()
+            links = list(dict.fromkeys(LinkParser(index).links))
+            self.assertEqual(links, ['sheet-2.html', 'sheet-10.html',
+                                     'zukunft.html', 'template.html'])
+            self.assertEqual(index.count('<article class="exam-card">'), len(slugs))
+            self.assertLess(index.index('zukunft.html'), index.index('id="demo"'))
+            self.assertLess(index.index('id="demo"'), index.index('template.html'))
+            self.assertIn('keine vollständige Probeklausur', index)
+            for slug in slugs:
+                self.assertTrue((output / f'{slug}.html').is_file())
+
+    def test_index_counts_formats_and_only_automatic_points(self):
+        exam = copy.deepcopy(self.exam)
+        exam['questions'] = [
+            {'id': 'k', 'prompt': 'Kprim', 'options': ['A', 'B', 'C', 'D'],
+             'correct': [True] * 4, 'points': 2},
+            {'id': 's', 'type': 'single', 'prompt': 'Single',
+             'options': ['A', 'B'], 'correct': [0]},
+            {'id': 'm', 'type': 'multiple', 'prompt': 'Multiple',
+             'options': ['A', 'B'], 'correct': [0, 1], 'points': 3},
+            {'id': 'o', 'type': 'open', 'prompt': 'Written'},
+        ]
+        builder.validate(exam)
+        index = builder.render_index([('new-exam', exam)])
+        self.assertIn('4 Aufgaben · 6 automatisch erreichbare Punkte', index)
+        self.assertIn('1 Kprim · 1 Einzelauswahl · 1 Mehrfachauswahl · 1 offen', index)
+        self.assertNotIn('id="demo"', index)
+        exam['questions'][0]['points'] = 2.5
+        self.assertIn('6,5 automatisch erreichbare Punkte',
+                      builder.render_index([('fractional', exam)]))
+        exam['questions'] = [exam['questions'][-1]]
+        index = builder.render_index([('open-only', exam)])
+        self.assertIn('1 Aufgabe · 0 automatisch erreichbare Punkte', index)
+        self.assertIn('0 Kprim · 0 Einzelauswahl · 0 Mehrfachauswahl · 1 offen', index)
+
+    def test_card_summary_is_short_and_escaped(self):
+        self.exam['title'] = '<b>Titel & Test</b>'
+        self.exam['description'] = '<script>kurz</script>. Lange Bewertungsnotizen. ' * 30
+        card = builder.render_card('future', self.exam)
+        self.assertIn('&lt;b&gt;Titel &amp; Test&lt;/b&gt;', card)
+        self.assertIn('&lt;script&gt;kurz&lt;/script&gt;.', card)
+        self.assertNotIn('Lange Bewertungsnotizen', card)
+        self.exam['description'] = 'Sehr lange Beschreibung ' * 100
+        card = builder.render_card('future', self.exam)
+        summary = card.split('<p>')[1].split('</p>')[0]
+        self.assertLessEqual(len(summary), 180)
+        self.assertTrue(summary.endswith('…'))
+        self.exam['description'] = ''
+        self.assertIn('Aufgaben zum selbstständigen Üben',
+                      builder.render_card('future', self.exam))
+
+    def test_relative_links_work_on_pages_and_offline(self):
+        slug = 'future #? & Übung'
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'input'
+            source.mkdir()
+            (source / f'{slug}.json').write_text(json.dumps(self.exam))
+            output = Path(directory) / 'site'
+            builder.build(source, output)
+            index = (output / 'index.html').read_text()
+            page = (output / f'{slug}.html').read_text()
+            for base in ('https://lnhrnndz.github.io/Logik/', output.as_uri() + '/'):
+                for href in LinkParser(index).links:
+                    target = urlsplit(urljoin(base + 'index.html', href))
+                    self.assertFalse(target.query or target.fragment)
+                    self.assertEqual(unquote(target.path),
+                                     unquote(urlsplit(base).path) + slug + '.html')
+                self.assertEqual(LinkParser(page).links, ['index.html'])
+                self.assertEqual(urljoin(base + 'exam.html', 'index.html'),
+                                 base + 'index.html')
 
     def test_form_controls_do_not_shadow_form_methods(self):
         import re

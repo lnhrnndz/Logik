@@ -39,9 +39,16 @@ Requires Python 3.10+ (standard library only):
 python3 scripts/build.py
 ```
 
-Open `site/index.html` or `site/template.html` directly in a browser. Send
-`site/template.html` on its own; recipients do not need Python or the repository.
-Print / PDF is also available, but a PDF does not retain interactive grading.
+Open `site/index.html` directly in a browser: the German overview automatically
+lists all `exams/*.json` files as cards, with question-type counts and automatic
+point totals. Course sheets and future exams appear first, in natural filename
+order; `template.json` is shown separately as a demo. Cards show only a short
+description excerpt; full scoring notes remain on the individual exam pages.
+
+Send any generated exam HTML file on its own; recipients do not need Python or
+the repository. Its optional **Übersicht** link works when `index.html` is beside
+it, but the exam itself needs no other files. Print / PDF is also available,
+but a PDF does not retain interactive grading.
 
 The page defaults to Kprim grading and also supports explicit single-choice
 and exact-match multiple-choice questions, written answers,
@@ -117,8 +124,10 @@ is for self-study, not secure assessment.
 3. The included workflow tests and builds on pushes to `main`, then publishes
    **only `site/`**. Pull requests run the checks without deploying.
 
-Generated pages use relative links and work under a repository subpath. The
-workflow builds from a fresh checkout, so local PDFs cannot enter its artifact.
+Once GitHub Pages is enabled and a deployment succeeds, the overview is at
+**https://lnhrnndz.github.io/Logik/**. Generated pages use relative links and work
+both under `/Logik/` and when opened locally with `file://`. The workflow builds
+from a fresh checkout, so local PDFs cannot enter its artifact.
 `site/` is ignored: rebuild it rather than committing generated copies.
 For local preview over HTTP, optionally run `python3 -m http.server -d site`.
 
