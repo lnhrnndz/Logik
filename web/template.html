@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@@TITLE@@</title>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Logik I · Selbststudium</p>
+    <h1 id="title"></h1>
+    <p id="description"></p>
+    <p class="rules">Einzelauswahl: genau eine Antwort. Mehrfachauswahl: alle richtigen
+      Antworten auswählen. Pro Aufgabe gibt es nur bei vollständig richtiger Auswahl
+      die volle Punktzahl, sonst 0 Punkte. Keine Minuspunkte. Offene Aufgaben zählen
+      nicht zur automatischen Bewertung. Dies ist keine offizielle Prüfungsbewertung.</p>
+    <p class="muted">Alles bleibt in deinem Browser. Antworten werden nicht gespeichert;
+      beim Schließen oder Neuladen gehen sie verloren. Diese Übungsseite enthält
+      den Lösungsschlüssel im Quelltext.</p>
+  </header>
+  <noscript>Bitte JavaScript aktivieren, um Fragen anzuzeigen und auszuwerten.</noscript>
+  <form id="exam">
+    <div class="toolbar">
+      <span id="progress" role="status"></span>
+      <button type="submit">Auswerten</button>
+      <button type="button" id="restart" class="secondary">Neu beginnen</button>
+      <button type="button" id="print" class="secondary">Drucken / PDF</button>
+    </div>
+    <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
+    <div id="questions"></div>
+    <button type="submit" class="bottom-grade">Auswerten</button>
+  </form>
+  <footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.
+    Zum Weitergeben die HTML-Datei speichern; sie benötigt keine weiteren Dateien.</footer>
+</main>
+<script id="exam-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
