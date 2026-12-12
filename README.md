@@ -8,6 +8,17 @@ The included `exams/template.json` is a four-question **framework demo**, not th
 first complete mock exam. New exams can be authored one at a time in JSON
 without changing the website code.
 
+## Baumregeln cheat sheet
+
+The overview links to **Baumregeln kompakt**, a German, standalone reference:
+`web/baumregeln.html` → `site/baumregeln.html`. It covers AL α/β rules,
+double negation, proof setups, branch closure and countervaluations, plus PL
+quantifier rules (AB/EB), freshness, and an annotated example. Open it offline
+or use the browser's Print / Save as PDF command; the print layout separates
+AL and PL onto two A4 pages. It is an unofficial study aid, not a statement
+about permitted exam materials. Build it with the same command below; no
+course PDFs or external resources are needed.
+
 ## Original mock exams
 
 - `exams/mock-01.json` → `site/mock-01.html`: a **30-minute** German short mock

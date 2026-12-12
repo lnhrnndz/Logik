@@ -4,9 +4,11 @@
 Builds disposable pages, uses a disposable profile and inspects real JSON
 file downloads. No HTTP server, npm packages or external browser driver needed.
 """
+import base64
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -109,6 +111,25 @@ def check():
 
                 command('WebDriver:NewSession', {'capabilities': {'alwaysMatch': {
                     'acceptInsecureCerts': False}}})
+                command('WebDriver:Navigate', {'url': (site / 'index.html').as_uri()})
+                reference_url = js("return document.querySelector('a[href=\"baumregeln.html\"]').href;")
+                command('WebDriver:Navigate', {'url': reference_url})
+                assert js("return document.title;") == 'Logik I · Baumregeln kompakt'
+                for width in (1280, 375, 320):
+                    command('WebDriver:SetWindowRect', {'width': width, 'height': 850})
+                    assert js("return document.documentElement.scrollWidth <= innerWidth;")
+                    assert js("return document.querySelectorAll('#alpha tbody tr, #beta tbody tr').length;") == 6
+                printed = command('WebDriver:Print', {
+                    'page': {'width': 21, 'height': 29.7},
+                    'margin': {'top': 1.2, 'bottom': 1.2, 'left': 1.2, 'right': 1.2},
+                    'shrinkToFit': False})
+                pdf = base64.b64decode(printed['value'])
+                assert pdf.startswith(b'%PDF-')
+                page_count = len(re.findall(rb'/Type\s*/Page\b', pdf))
+                assert page_count == 2, f'Expected two printed reference pages, got {page_count}'
+                overview_url = js("return document.querySelector('nav a').href;")
+                command('WebDriver:Navigate', {'url': overview_url})
+                assert js("return document.title;") == 'Logik I · Übungsübersicht'
                 command('WebDriver:Navigate', {'url': (site / 'template.html').as_uri()})
                 # Help is a top-layer popover: opening it must not reflow the exam.
                 for width in (1280, 375, 320):
@@ -219,7 +240,8 @@ def check():
                     assert exported['exam']['id'] == slug
                     assert all(q['task_families'] and q['topics']
                                for q in exported['attempt']['current_draft']['questions'])
-                print('Firefox file://: stable desktop/mobile popover, dismissal, focus, '
+                print('Firefox file://: responsive Baumregeln and two-page A4 print, '
+                      'stable desktop/mobile popover, dismissal, focus, '
                       'notes, locking, feedback, first submission, corrections, '
                       'real JSON downloads, reset, reload and both course sheets passed.')
             finally:

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logik I · Baumregeln kompakt</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172c37; background: #edf2f4; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+main { max-width: 980px; margin: 2rem auto; padding: 2rem; background: white; }
+a { color: #075c72; text-underline-offset: .2em; }
+nav { margin-bottom: 1.5rem; }
+h1 { font-size: 2rem; margin: .2rem 0; }
+h2 { font-size: 1.2rem; margin: 1rem 0 .5rem; }
+h3 { font-size: 1rem; margin: .5rem 0; }
+p { margin: .45rem 0; }
+ul, ol { padding-left: 1.3rem; margin: .5rem 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+caption { text-align: left; font-weight: bold; }
+th, td { text-align: left; border-bottom: 1px solid #b7c6cc; padding: .4rem .5rem; vertical-align: top; }
+th { background: #edf2f4; }
+.formula { font-family: "DejaVu Sans", sans-serif; white-space: nowrap; }
+.stack { display: inline-flex; flex-direction: column; }
+.note { border-left: 3px solid #08778b; padding: .3rem .8rem; background: #f1f7f8; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: .85rem; line-height: 1.6; overflow-x: auto; padding: .7rem; background: #f1f7f8; }
+footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; font-size: .8rem; }
+@media (max-width: 650px) { main { margin: 0; padding: 1rem; } .grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } }
+@page { size: A4; margin: 12mm; }
+@media print {
+  :root { background: white; color: black; }
+  body { font-size: 9pt; line-height: 1.2; }
+  main { max-width: none; margin: 0; padding: 0; }
+  nav, .print-hint { display: none; }
+  h1 { font-size: 22pt; } h2 { font-size: 12pt; margin-top: 3mm; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .pl { break-before: page; }
+  table, pre, .note, .keep { break-inside: avoid; }
+  pre { font-size: 8.5pt; line-height: 1.25; }
+  th, td { padding: 1.5mm; }
+  p { margin: 1mm 0; }
+  ul, ol { margin: 1mm 0; }
+  footer { margin-top: 2mm; padding-top: 1mm; font-size: 8pt; }
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Navigation"><a href="index.html">← Übersicht</a></nav>
+<header>
+<p class="eyebrow">Logik I · Inoffizielle Lernhilfe</p>
+<h1>Baumregeln kompakt</h1>
+<p>AL &amp; PL · Alle Formeln auf einem Ast werden als wahr angenommen.</p>
+<p class="print-hint">Drucken / als PDF speichern: Strg+P bzw. ⌘P. Drucklayout: zwei A4-Seiten, AL und PL getrennt.</p>
+</header>
+<section aria-labelledby="start">
+<h2 id="start">1 · Richtig starten</h2>
+<table>
+<thead><tr><th scope="col">Was soll gezeigt werden?</th><th scope="col">Startformeln auf einem Ast</th><th scope="col">Erfolg</th></tr></thead>
+<tbody>
+<tr><td>A ist logisch wahr</td><td class="formula">¬A</td><td>Alle Äste geschlossen</td></tr>
+<tr><td>A ist eine Kontradiktion</td><td class="formula">A</td><td>Alle Äste geschlossen</td></tr>
+<tr><td>Γ ⊨ C (gültige Folgerung)</td><td>Alle Prämissen aus Γ und <span class="formula">¬C</span></td><td>Alle Äste geschlossen</td></tr>
+<tr><td>A ist erfüllbar</td><td class="formula">A</td><td>Ein fertiger offener Ast genügt</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="al">
+<h2 id="al">2 · Aussagenlogik: Hauptoperator beachten</h2>
+<p>A und B stehen für beliebige Formeln. Nur die äusserste Struktur bestimmt die nächste Regel.</p>
+<div class="grid">
+<table id="alpha">
+<caption>α · Beide Formeln untereinander</caption>
+<thead><tr><th scope="col">Formel</th><th scope="col">Derselbe Ast</th></tr></thead>
+<tbody>
+<tr><td class="formula">A ∧ B</td><td class="formula"><span class="stack"><span>A</span><span>B</span></span></td></tr>
+<tr><td class="formula">¬(A ∨ B)</td><td class="formula"><span class="stack"><span>¬A</span><span>¬B</span></span></td></tr>
+<tr><td class="formula">¬(A → B)</td><td class="formula"><span class="stack"><span>A</span><span>¬B</span></span></td></tr>
+</tbody>
+</table>
+<table id="beta">
+<caption>β · Zwei alternative Äste</caption>
+<thead><tr><th scope="col">Formel</th><th scope="col">Linker Ast</th><th scope="col">Rechter Ast</th></tr></thead>
+<tbody>
+<tr><td class="formula">A ∨ B</td><td class="formula">A</td><td class="formula">B</td></tr>
+<tr><td class="formula">¬(A ∧ B)</td><td class="formula">¬A</td><td class="formula">¬B</td></tr>
+<tr><td class="formula">A → B</td><td class="formula">¬A</td><td class="formula">B</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><strong>Doppelnegation:</strong> Aus <span class="formula">¬¬A</span> folgt <span class="formula">A</span> auf demselben Ast. Keine Verzweigung.</p>
+<p>Falls ↔ als Abkürzung vorkommt: <span class="formula">A ↔ B</span> steht für <span class="formula">(A → B) ∧ (B → A)</span>. Abkürzung zuerst ausschreiben.</p>
+</section>
+<section aria-labelledby="schluss">
+<h2 id="schluss">3 · Schliessen, fertig werden, Gegenbewertung lesen</h2>
+<div class="grid">
+<div>
+<ul>
+<li><strong>Geschlossener Ast:</strong> A und ¬A stehen auf <em>demselben</em> Ast. Mit × und den beiden Zeilennummern markieren.</li>
+<li><strong>Geschlossener Baum:</strong> Jeder Ast ist geschlossen. Ein einzelner geschlossener Ast reicht nicht.</li>
+<li><strong>Fertiger AL-Ast:</strong> Bei jeder α-Formel stehen beide Komponenten auf dem Ast, bei jeder β-Formel mindestens eine; Doppelnegationen sind erledigt.</li>
+<li>Ein noch nicht fertig entwickelter offener Ast ist <strong>kein</strong> Gegenbeispiel.</li>
+</ul>
+</div>
+<div>
+<h3>Gegenbewertung aus einem fertigen offenen AL-Ast</h3>
+<p>p auf dem Ast ⇒ p = w; ¬p auf dem Ast ⇒ p = f. Nicht festgelegte Satzkonstanten frei wählen.</p>
+<p>Beim Folgerungstest müssen damit <strong>alle Prämissen wahr</strong> und die <strong>Konklusion falsch</strong> sein. Zur Kontrolle in die ursprünglichen Formeln einsetzen.</p>
+<p>Beim Start mit ¬A widerlegt der fertige offene Ast die logische Wahrheit von A; beim Start mit A zeigt er dessen Erfüllbarkeit.</p>
+</div>
+</div>
+<p class="note"><strong>Arbeitsfolge:</strong> Start nummerieren → α / Doppelnegation vor β → nach jedem Schritt auf Widerspruch prüfen. Jede neue Zeile mit Herkunft und Regel erläutern, z. B. „7: ¬B (3, α)“. Formeln oberhalb einer Gabelung gelten auf beiden Folgeästen; Formeln aus Geschwisterästen nie mischen.</p>
+</section>
+<section class="pl" aria-labelledby="pl">
+<h2 id="pl">4 · Prädikatenlogik: Quantoren</h2>
+<p><span class="formula">A[a/x]</span> bedeutet: Alle <em>freien</em> Vorkommnisse von x in A durch die Individuenkonstante a ersetzen. Innere Bindungen von x bleiben unberührt.</p>
+<table>
+<thead><tr><th scope="col">Formel</th><th scope="col">Neue Formel auf demselben Ast</th><th scope="col">Bedingung / Regel</th></tr></thead>
+<tbody>
+<tr><td class="formula">∀x A</td><td class="formula">A[a/x]</td><td><strong>AB · Allbeseitigung:</strong> a beliebig; auch bereits benutzte Konstanten. Wiederholbar!</td></tr>
+<tr><td class="formula">∃x A</td><td class="formula">A[a/x]</td><td><strong>EB · Existenzbeseitigung:</strong> a muss auf dem gesamten bisherigen Ast neu sein.</td></tr>
+<tr><td class="formula">¬∀x A</td><td class="formula">∃x ¬A</td><td>Quantorennegation; danach EB mit frischer Konstante.</td></tr>
+<tr><td class="formula">¬∃x A</td><td class="formula">∀x ¬A</td><td>Quantorennegation; danach AB, bei Bedarf mehrfach.</td></tr>
+</tbody>
+</table>
+<div class="grid">
+<div class="keep">
+<h3>AB: alle relevanten Konstanten bedenken</h3>
+<p>Aus <span class="formula">∀x Px</span> darfst du Pa, Pb, … gewinnen. Führt eine spätere EB-Anwendung b ein, kann eine neue AB-Anwendung mit b nötig sein.</p>
+<p>Ist noch keine Konstante vorhanden, darfst du für AB eine wählen. Eine Allformel nicht nach der ersten Instanz endgültig abhaken.</p>
+<p>Bei <span class="formula">∀x∃y Rxy</span>: zuerst AB, dann EB, z. B. <span class="formula">∃y Ray</span>, dann <span class="formula">Rab</span> mit frischem b.</p>
+</div>
+<div class="keep">
+<h3>EB: frischer Name, nicht neues Objekt</h3>
+<p>Aus <span class="formula">∃x Px</span> wird Pa mit neuem a. Für eine weitere Existenzformel auf demselben Ast nimm einen weiteren frischen Namen.</p>
+<p>Verschiedene Konstantenzeichen <strong>müssen nicht verschiedene Objekte</strong> bezeichnen. „a neu“ ist eine syntaktische Bedingung, keine Ungleichheitsaussage.</p>
+<p>Der Quantor selbst erzeugt keine Verzweigung. Erst eine β-Formel in seiner Instanz kann verzweigen.</p>
+</div>
+</div>
+<p class="note"><strong>Praktisch:</strong> Häufig zuerst EB, danach AB mit den eingeführten Namen. Quantorenreihenfolge innerhalb einer Formel trotzdem einhalten. PL-Bäume können unendlich weitergehen: „noch offen“ oder „alle bisherigen Namen einmal benutzt“ beweist allein keine Erfüllbarkeit. Ein Gegenmodell muss die ursprünglichen Formeln tatsächlich erfüllen.</p>
+</section>
+<section aria-labelledby="beispiel">
+<h2 id="beispiel">5 · Mini-Beweis mit Erläuterungen</h2>
+<p>Zeige: <span class="formula">{∀x(Px → Qx), ∃x Px} ⊨ ∃x Qx</span>.</p>
+<pre aria-label="Geschlossener PL-Beweis">1  ∀x(Px → Qx)       Prämisse
+2  ∃x Px             Prämisse
+3  ¬∃x Qx            negierte Konklusion
+4  ∀x ¬Qx            3, Quantorennegation
+5  Pa                2, EB; a neu auf dem Ast
+6  Pa → Qa           1, AB mit a
+7  ¬Qa               4, AB mit a
+                  /                   \
+8L  ¬Pa (6, β)                 8R  Qa (6, β)
+    × 5 / 8L                       × 7 / 8R</pre>
+<p>Beide Äste geschlossen ⇒ Prämissen zusammen mit negierter Konklusion unerfüllbar ⇒ Folgerung gültig.</p>
+</section>
+<section aria-labelledby="fallen">
+<h2 id="fallen">6 · Letzter Fehlercheck</h2>
+<ul>
+<li><span class="formula">¬(A → B)</span> gibt A und ¬B — nicht ¬A und B.</li>
+<li>Pa und ¬Pb schliessen keinen Ast. Benötigt wird dieselbe Formel und ihre Negation.</li>
+<li>Eine blosse Formelwiederholung ist kein Widerspruch. Geschlossene Äste müssen nicht weiterentwickelt werden.</li>
+<li>Beim Nachweis logischer Wahrheit wird die <strong>Negation</strong> der Zielformel angesetzt; bei einer Kontradiktion die Formel selbst.</li>
+</ul>
+<p><strong>Korrektheit:</strong> beweisbar ⇒ logisch wahr. <strong>Vollständigkeit:</strong> logisch wahr ⇒ beweisbar. Das ist nicht dasselbe wie ein „vollständiger Ast“.</p>
+</section>
+<footer>Eigene Zusammenfassung, keine offizielle Formelsammlung oder Aussage über erlaubte Prüfungshilfsmittel. Kursbezug: Übungsblatt 08 mit Begleitblatt zum Baumkalkül; PL-Konventionen und Beweiserläuterungen aus Blatt 10 A3 und Blatt 11 A14–15. Keine Original-PDFs zum Öffnen nötig.</footer>
+</main>
+</body>
+</html>

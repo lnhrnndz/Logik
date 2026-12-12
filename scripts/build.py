@@ -179,6 +179,12 @@ Tempo und werte deine Antworten direkt im Browser aus.</p>
 Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizielle Klausurnote.</p>
 </header>
 {''.join(sections)}
+<section aria-labelledby="reference">
+<h2 id="reference">Nachschlagen</h2>
+<p><a href="baumregeln.html">Baumregeln kompakt · AL &amp; PL</a> —
+Druckbare Lernhilfe mit Zerlegungsregeln, Quantoren, Beweisansätzen und Fehlercheck.
+Auch einzeln offline nutzbar.</p>
+</section>
 <footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.
 Jede Aufgabenseite funktioniert auch einzeln offline: HTML-Datei speichern und öffnen.
 Antworten bleiben im Browser und gehen beim Neuladen verloren.</footer>
@@ -196,11 +202,15 @@ def build(input_dir, output_dir):
     exams = [(p.stem, json.loads(p.read_text(encoding='utf-8'))) for p in paths]
     pages = [(slug, exam, render(exam)) for slug, exam in exams]
     index = render_index(exams)
+    reference = (ROOT / 'web/baumregeln.html').read_text(encoding='utf-8')
+    if any(slug == 'baumregeln' for slug, _ in exams):
+        raise ValueError('Exam filename baumregeln.json is reserved for the reference page')
     output_dir.mkdir(parents=True, exist_ok=True)
     for slug, exam, content in pages:
         (output_dir / f'{slug}.html').write_text(content, encoding='utf-8')
     (output_dir / 'index.html').write_text(index, encoding='utf-8')
-    print(f'Built {len(pages)} exam(s) and index in {output_dir}')
+    (output_dir / 'baumregeln.html').write_text(reference, encoding='utf-8')
+    print(f'Built {len(pages)} exam(s), index and Baumregeln reference in {output_dir}')
 
 
 def main():

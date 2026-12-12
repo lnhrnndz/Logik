@@ -89,7 +89,7 @@ class BuildTests(unittest.TestCase):
             links = list(dict.fromkeys(LinkParser(index).links))
             self.assertEqual(links, ['zukunft.html', 'mock-10.html', 'mock-2.html',
                                      'mock-1.html', 'sheet-2.html', 'sheet-10.html',
-                                     'template.html'])
+                                     'template.html', 'baumregeln.html'])
             self.assertLess(index.index('id="exams"'), index.index('id="sheets"'))
             self.assertLess(index.index('id="sheets"'), index.index('id="demo"'))
             self.assertEqual(index.count('<article class="exam-card">'), len(slugs))
@@ -170,8 +170,10 @@ class BuildTests(unittest.TestCase):
                 for href in LinkParser(index).links:
                     target = urlsplit(urljoin(base + 'index.html', href))
                     self.assertFalse(target.query or target.fragment)
+                    expected = ('baumregeln' if href == 'baumregeln.html' else slug)
                     self.assertEqual(unquote(target.path),
-                                     unquote(urlsplit(base).path) + slug + '.html')
+                                     unquote(urlsplit(base).path) + expected + '.html')
+                    self.assertTrue((output / (expected + '.html')).is_file())
                 self.assertEqual(LinkParser(page).links, ['index.html'])
                 self.assertEqual(urljoin(base + 'exam.html', 'index.html'),
                                  base + 'index.html')
