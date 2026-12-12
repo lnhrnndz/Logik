@@ -1,4 +1,4 @@
-# Prüfungsprofil: Aufgabenfamilien und Grundlage für Probeklausuren
+# Prüfungsprofil: Aufgabenfamilien und Grundlage für Mock Exams
 
 Stand: 12.12.2026. Kurs: Einführung in die formale Logik I, UZH, HS 2026.
 
@@ -177,7 +177,7 @@ sind getrennt: Kprim ist ein Format, keine eigene logische Fähigkeit.
 - Fallen: Erwähnung versus Verwendung; nicht jeder Satzoperator ist
   wahrheitsfunktional; Folgerungsbeziehung nicht als materiales Konditional lesen.
 - Sheffer-/Peirce-Zurückführungen sind engeres Vertiefungsmaterial, kein
-  belegter Schwerpunkt einer ganzen Probeklausur.
+  belegter Schwerpunkt eines ganzen Mock Exams.
 - Themen: `T-use-mention`, `T-meta-object`, `T-connective-reduction`.
 
 ### F12-puzzles — Ritter und Schurken sowie begründetes Rätseln
@@ -235,7 +235,7 @@ werden; EB verlangt eine auf dem Ast neue Konstante. Zeilenherkunft und
 Regelbezeichnungen (`α`, `β`, `AB`, `EB`) gehören zu verlangten Erläuterungen.
 Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
 
-## 4. Regeln für künftige Probeklausuren
+## 4. Regeln für künftige Mock Exams
 
 1. Für jede Frage Aufgabenfamilie, feinere Themen, Antwortformat, Quellenanker
    und geprüften Lösungsschlüssel festhalten. `task_families` und `topics`

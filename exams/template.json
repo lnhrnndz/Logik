@@ -1,7 +1,7 @@
 {
   "id": "template",
   "title": "Logik I · Template & Kurz-Demo",
-  "description": "Vier kurze Beispielaufgaben zum Ausprobieren der Website. Keine vollständige oder repräsentative Probeklausur; keine offizielle Prüfungsbewertung.",
+  "description": "Vier kurze Beispielaufgaben zum Ausprobieren der Website. Kein vollständiges oder repräsentatives Mock Exam; keine offizielle Prüfungsbewertung.",
   "questions": [
     {
       "id": "tautologie",

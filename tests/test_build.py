@@ -59,7 +59,7 @@ class BuildTests(unittest.TestCase):
             source.mkdir()
             output = Path(directory) / 'output'
             # Unsorted inputs; no hardcoded sheet-10/11 navigation.
-            slugs = ['template', 'sheet-10', 'zukunft', 'sheet-2']
+            slugs = ['template', 'mock-10', 'sheet-10', 'zukunft', 'sheet-2', 'mock-2']
             for slug in slugs:
                 exam = copy.deepcopy(self.exam)
                 exam['title'] = f'Titel {slug}'
@@ -68,13 +68,31 @@ class BuildTests(unittest.TestCase):
             index = (output / 'index.html').read_text()
             links = list(dict.fromkeys(LinkParser(index).links))
             self.assertEqual(links, ['sheet-2.html', 'sheet-10.html',
+                                     'mock-2.html', 'mock-10.html',
                                      'zukunft.html', 'template.html'])
             self.assertEqual(index.count('<article class="exam-card">'), len(slugs))
             self.assertLess(index.index('zukunft.html'), index.index('id="demo"'))
             self.assertLess(index.index('id="demo"'), index.index('template.html'))
-            self.assertIn('keine vollständige Probeklausur', index)
+            self.assertIn('kein vollständiges Mock Exam', index)
+            sheets = index.split('<section aria-labelledby="sheets">')[1].split('</section>')[0]
+            mocks = index.split('<section aria-labelledby="exams">')[1].split('</section>')[0]
+            self.assertIn('<h2 id="sheets">Übungsblätter</h2>', sheets)
+            self.assertIn('<h2 id="exams">Mock Exams</h2>', mocks)
+            self.assertNotIn('mock-2.html', sheets)
+            self.assertNotIn('sheet-2.html', mocks)
+            self.assertNotIn('Probeklausur', index)
             for slug in slugs:
                 self.assertTrue((output / f'{slug}.html').is_file())
+
+    def test_published_titles_use_consistent_scheme(self):
+        for path in (ROOT / 'exams').glob('*.json'):
+            exam = json.loads(path.read_text())
+            if path.stem == 'template':
+                continue
+            kind, number = path.stem.split('-')
+            label = {'sheet': 'Übungsblatt', 'mock': 'Mock Exam'}[kind]
+            self.assertEqual(exam['title'], f'Logik I · {label} {number}')
+            self.assertNotIn('Probeklausur', exam['description'])
 
     def test_index_counts_formats_and_only_automatic_points(self):
         exam = copy.deepcopy(self.exam)

@@ -123,16 +123,18 @@ def render_card(slug, exam):
 
 def render_index(exams):
     sections = []
-    for demo, heading, description in (
-        (False, 'Übungsblätter & Probeklausuren',
-         'Die Übungsblätter sind transkribierte Kursaufgaben, keine neu erstellten Klausuren.'),
-        (True, 'Website ausprobieren',
-         'Die Template-Demo zeigt die Fragetypen. Sie ist keine vollständige Probeklausur.'),
+    for section_id, heading, description in (
+        ('sheets', 'Übungsblätter',
+         'Transkribierte Kursaufgaben mit den offiziellen Lösungsschlüsseln.'),
+        ('exams', 'Mock Exams',
+         'Neu erstellte Übungsprüfungen, keine Abschriften und keine offiziellen Prüfungen.'),
+        ('demo', 'Website ausprobieren',
+         'Die Template-Demo zeigt die Fragetypen. Sie ist kein vollständiges Mock Exam.'),
     ):
         cards = [render_card(slug, exam) for slug, exam in exams
-                 if (slug == 'template') == demo]
+                 if ('demo' if slug == 'template' else
+                     'sheets' if slug.startswith('sheet-') else 'exams') == section_id]
         if cards:
-            section_id = 'demo' if demo else 'exams'
             sections.append(f'<section aria-labelledby="{section_id}">'
                             f'<h2 id="{section_id}">{html.escape(heading)}</h2>'
                             f'<p class="muted">{description}</p>'
@@ -144,7 +146,7 @@ def render_index(exams):
 <title>Logik I · Übungsübersicht</title><style>{css}</style></head>
 <body><main><header><p class="eyebrow">Logik I · Selbststudium</p>
 <h1>Logik üben. Schritt für Schritt.</h1>
-<p>Wähle ein Übungsblatt oder eine Probeklausur. Bearbeite die Aufgaben in deinem
+<p>Wähle ein Übungsblatt oder ein Mock Exam. Bearbeite die Aufgaben in deinem
 Tempo und werte deine Antworten direkt im Browser aus.</p>
 <p class="rules">Automatische Punkte zählen nur für Auswahlaufgaben.
 Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizielle Klausurnote.</p>

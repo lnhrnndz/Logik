@@ -1,6 +1,6 @@
 {
   "id": "sheet-10",
-  "title": "Einführung in die formale Logik I · Übungsblatt 10",
+  "title": "Logik I · Übungsblatt 10",
   "description": "Übungsblatt 10 (30.11.2026), Herbstsemester 2026. Aufgaben aus dem Übungsblatt; Antwortschlüssel und Formalisierungsvorschläge aus der offiziellen Musterlösung vom 08.12.2026. Die Musterlösung nennt nur Gesamtpunkte je Aufgabe: Aufgabe 1: 10, Aufgabe 2: 32, Aufgabe 3: 44, Aufgabe 4: 14 Punkte (insgesamt 100). Diese Gesamtpunkte werden hier nicht auf Teilaufgaben verteilt; die automatisch bewerteten Teilaufgaben verwenden je einen Übungspunkt, keine offizielle Gesamtbewertung. Kprim: vier richtige Urteile = voller Punkt, drei = halber Punkt, sonst null. Multiple und Single: nur die exakt richtige Auswahl erhält den Punkt. Offene Aufgaben werden nicht automatisch bewertet. Die Beth-Beweise zu Aufgabe 3 sind nicht als Lösung transkribiert.",
   "questions": [
     {

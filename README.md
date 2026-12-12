@@ -1,4 +1,4 @@
-# Logik I · Probeklausuren
+# Logik I · Übungsblätter & Mock Exams
 
 Small, German-language practice exam websites. Each generated exam is a **single
 self-contained HTML file**: open it offline, send it to someone, or publish it
@@ -51,8 +51,10 @@ python3 scripts/build.py
 
 Open `site/index.html` directly in a browser: the German overview automatically
 lists all `exams/*.json` files as cards, with question-type counts and automatic
-point totals. Course sheets and future exams appear first, in natural filename
-order; `template.json` is shown separately as a demo. Cards show only a short
+point totals. Course sheets (`sheet-*.json`) and mock exams appear in separate
+sections, each in natural filename order; `template.json` is shown separately
+as a demo. Titles follow `Logik I · Übungsblatt NN` or `Logik I · Mock Exam NN`,
+with dates and durations in the descriptions. Cards show only a short
 description excerpt; full scoring notes remain on the individual exam pages.
 
 Send any generated exam HTML file on its own; recipients do not need Python or
@@ -169,7 +171,7 @@ All content is **plain text**, not HTML or Markdown. Unicode logical symbols
 
 ```json
 {
-  "title": "Logik I · Probeklausur 01",
+  "title": "Logik I · Mock Exam 01",
   "description": "Themen und Hinweise zur Klausur.",
   "questions": [
     {
