@@ -34,11 +34,16 @@ class BuildTests(unittest.TestCase):
     def test_export_help_has_ai_walkthrough_and_privacy_guidance(self):
         page = builder.render(self.exam)
         export = page.index('id="download-results"')
-        help_start = page.index('<details class="export-help">', export)
+        trigger = page.index('popovertarget="export-help"', export)
         restart = page.index('id="restart"', export)
-        self.assertLess(help_start, restart)
-        help_text = page[help_start:page.index('</details>', help_start)]
-        self.assertIn('aria-label="Info: Ergebnisse mit einer KI besprechen"', help_text)
+        self.assertLess(trigger, restart)
+        self.assertIn('>Mit KI durchgehen</button>', page[export:restart])
+        toolbar_end = page.index('</div>', restart)
+        help_start = page.index('<aside id="export-help"', toolbar_end)
+        help_text = page[help_start:page.index('</aside>', help_start)]
+        self.assertIn('popover aria-labelledby="export-help-title"', help_text)
+        self.assertIn('popovertargetaction="hide" autofocus', help_text)
+        self.assertNotIn('<details class="export-help">', page)
         self.assertIn('JSON-Datei', help_text)
         self.assertIn('HTML-Datei', help_text)
         self.assertIn('nicht die Aufgabentexte und Lösungsschlüssel', help_text)

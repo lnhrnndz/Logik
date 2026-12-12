@@ -53,26 +53,27 @@
       <span id="progress" role="status"></span>
       <button type="submit">Alles auswerten</button>
       <button type="button" id="download-results" class="secondary">Ergebnisse als JSON herunterladen</button>
-      <details class="export-help">
-        <summary aria-label="Info: Ergebnisse mit einer KI besprechen">ⓘ <span class="sr-only">Ergebnisse mit einer KI besprechen</span></summary>
-        <div class="export-help-content">
-          <p><strong>Mit einer KI durchgehen</strong></p>
-          <p>Lade die JSON-Datei in einen KI-Chat hoch oder füge ihren Inhalt dort ein.
-            Füge auch diese Prüfungsseite als gespeicherte HTML-Datei hinzu:
-            Der JSON-Export enthält deine Antworten und Bewertungen, aber nicht die Aufgabentexte und Lösungsschlüssel.</p>
-          <p>Zum Beispiel mit diesem Prompt:</p>
-          <blockquote>Gehen wir die Aufgaben einzeln der Reihe nach durch. Nutze die beigefügte
-            Prüfungsseite und meine JSON-Ergebnisse. Gib mir zu jeder Aufgabe Feedback zu meiner
-            Antwort und erkläre mögliche Fehler. Unterscheide meine erste Abgabe von späteren
-            Korrekturen; offene Aufgaben sind noch nicht bewertet. Behandle zunächst nur die erste
-            Aufgabe und warte danach auf meine Fragen oder mein „Weiter“, bevor du fortfährst.</blockquote>
-          <p class="muted">Die Datei enthält auch deine persönlichen Antworten und Notizen.
-            Prüfe sie vor dem Teilen. Hier wird nichts automatisch an eine KI gesendet.</p>
-        </div>
-      </details>
+      <button type="button" class="export-help-trigger" popovertarget="export-help">Mit KI durchgehen</button>
       <button type="button" id="restart" class="secondary">Neu beginnen</button>
       <button type="button" id="print" class="secondary">Drucken / PDF</button>
     </div>
+    <aside id="export-help" class="export-help" popover aria-labelledby="export-help-title">
+      <div class="export-help-heading">
+        <h2 id="export-help-title">Mit KI durchgehen</h2>
+        <button type="button" class="secondary" popovertarget="export-help" popovertargetaction="hide" autofocus>Schließen</button>
+      </div>
+      <p>Lade deine JSON-Datei und diese Prüfungsseite als gespeicherte HTML-Datei
+        in einen KI-Chat hoch. Der JSON-Export enthält deine Antworten und Bewertungen,
+        aber nicht die Aufgabentexte und Lösungsschlüssel.</p>
+      <p>Zum Beispiel mit diesem Prompt:</p>
+      <blockquote>Gehen wir die Aufgaben einzeln der Reihe nach durch. Nutze die beigefügte
+        Prüfungsseite und meine JSON-Ergebnisse. Gib mir zu jeder Aufgabe Feedback zu meiner
+        Antwort und erkläre mögliche Fehler. Unterscheide meine erste Abgabe von späteren
+        Korrekturen; offene Aufgaben sind noch nicht bewertet. Behandle zunächst nur die erste
+        Aufgabe und warte danach auf meine Fragen oder mein „Weiter“, bevor du fortfährst.</blockquote>
+      <p class="muted">Die Datei enthält auch deine persönlichen Antworten und Notizen.
+        Prüfe sie vor dem Teilen. Hier wird nichts automatisch an eine KI gesendet.</p>
+    </aside>
     <p id="attempt-status" role="status" class="muted">Noch keine Auswertung. Vorabnotizen sind bis zur ersten Auswertung bearbeitbar.</p>
     <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
     <div id="questions"></div>

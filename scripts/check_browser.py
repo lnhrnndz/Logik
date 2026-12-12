@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Optional offline Firefox smoke test; stdlib only, Firefox on PATH.
 
-Run scripts/build.py first. Uses a disposable profile and inspects real JSON
+Builds disposable pages, uses a disposable profile and inspects real JSON
 file downloads. No HTTP server, npm packages or external browser driver needed.
 """
 import json
@@ -22,6 +22,9 @@ def check():
         raise SystemExit('Firefox is required for this optional browser check')
     with tempfile.TemporaryDirectory(prefix='.browser-check-', dir=ROOT) as directory:
         work = Path(directory)
+        site = work / 'site'
+        subprocess.run(['python3', str(ROOT / 'scripts/build.py'), '--output', str(site)],
+                       cwd=ROOT, check=True)
         profile = work / 'profile'
         profile.mkdir()
         downloads = work / 'downloads'
@@ -106,9 +109,51 @@ def check():
 
                 command('WebDriver:NewSession', {'capabilities': {'alwaysMatch': {
                     'acceptInsecureCerts': False}}})
-                command('WebDriver:Navigate', {'url': (ROOT / 'site/template.html').as_uri()})
+                command('WebDriver:Navigate', {'url': (site / 'template.html').as_uri()})
+                # Help is a top-layer popover: opening it must not reflow the exam.
+                for width in (1280, 375, 320):
+                    command('WebDriver:SetWindowRect', {'width': width, 'height': 850})
+                    before = js("""
+                      return [...document.querySelectorAll('.toolbar button, #questions')]
+                        .map(el => JSON.stringify(el.getBoundingClientRect()));
+                    """)
+                    js("""
+                      const trigger = document.querySelector('.export-help-trigger');
+                      trigger.focus({preventScroll: true});
+                      trigger.click();
+                    """)
+                    assert js("return document.getElementById('export-help').matches(':popover-open');")
+                    assert js("return document.activeElement.textContent;") == 'Schließen'
+                    assert js("""
+                      const panel = document.getElementById('export-help').getBoundingClientRect();
+                      return panel.left >= 0 && panel.right <= innerWidth &&
+                        panel.top >= 0 && panel.bottom <= innerHeight &&
+                        document.documentElement.scrollWidth <= innerWidth;
+                    """)
+                    assert js("""
+                      return [...document.querySelectorAll('.toolbar button, #questions')]
+                        .map(el => JSON.stringify(el.getBoundingClientRect()));
+                    """) == before
+                    command('WebDriver:PerformActions', {'actions': [{
+                        'type': 'key', 'id': 'keyboard', 'actions': [
+                            {'type': 'keyDown', 'value': '\ue00c'},
+                            {'type': 'keyUp', 'value': '\ue00c'}]}]})
+                    assert js("return !document.getElementById('export-help').matches(':popover-open');")
+                    assert js("return document.activeElement.classList.contains('export-help-trigger');")
+                    js("document.querySelector('.export-help-trigger').click();")
+                    js("document.querySelector('[popovertargetaction=hide]').click();")
+                    assert js("return !document.getElementById('export-help').matches(':popover-open');")
+                    js("document.querySelector('.export-help-trigger').click();")
+                    command('WebDriver:PerformActions', {'actions': [{
+                        'type': 'pointer', 'id': 'mouse', 'parameters': {'pointerType': 'mouse'},
+                        'actions': [{'type': 'pointerMove', 'x': 2, 'y': 2, 'duration': 0},
+                                    {'type': 'pointerDown', 'button': 0},
+                                    {'type': 'pointerUp', 'button': 0}]}]})
+                    assert js("return !document.getElementById('export-help').matches(':popover-open');")
+                command('WebDriver:SetWindowRect', {'width': 1280, 'height': 850})
                 assert js("return document.querySelectorAll('.question').length;") == 4
-                assert js("return document.querySelectorAll('textarea').length;") == 9
+                # Two note fields and one AI-copy fallback per exercise, plus one written answer.
+                assert js("return document.querySelectorAll('textarea').length;") == 13
                 assert js("return document.getElementById('notes-after-0').disabled;") is True
                 out = download()
                 assert out['attempt']['first_graded_submission'] is None
@@ -168,13 +213,14 @@ def check():
                 assert download()['attempt']['id'] != out['attempt']['id']
                 # Exercise the actual course sheets offline as well.
                 for slug, count in [('sheet-10', 21), ('sheet-11', 30)]:
-                    command('WebDriver:Navigate', {'url': (ROOT / f'site/{slug}.html').as_uri()})
+                    command('WebDriver:Navigate', {'url': (site / f'{slug}.html').as_uri()})
                     assert js("return document.querySelectorAll('.question').length;") == count
                     exported = download()
                     assert exported['exam']['id'] == slug
                     assert all(q['task_families'] and q['topics']
                                for q in exported['attempt']['current_draft']['questions'])
-                print('Firefox file://: notes, locking, feedback, first submission, corrections, '
+                print('Firefox file://: stable desktop/mobile popover, dismissal, focus, '
+                      'notes, locking, feedback, first submission, corrections, '
                       'real JSON downloads, reset, reload and both course sheets passed.')
             finally:
                 if connection:

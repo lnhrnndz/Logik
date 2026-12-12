@@ -94,8 +94,9 @@ the same text appears in a read-only box for manual copying. Editing an answer
 requires grading that exercise again before copying; editing notes does not
 invalidate grading, and the next copy includes the updated notes.
 
-The **ⓘ** control next to the JSON download explains how to discuss the whole
-attempt with an AI. It includes a suggested prompt to review one exercise at a
+The **Mit KI durchgehen** link next to the JSON download opens a floating help
+panel without moving the toolbar or exam. Close it with **Schließen**, Escape,
+or a click outside. It includes a suggested prompt to review one exercise at a
 time and pause for questions. Attach the saved exam HTML alongside the JSON:
 the result file contains answers and grading history, not question text or keys.
 
