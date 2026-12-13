@@ -84,6 +84,14 @@ builder validates the glossary before writing any output. Exam filenames
   Includes source-checked worked solutions; written work is assessed separately,
   not included in the automatic subtotal.
 
+- `exams/mock-06.json` → `site/mock-06.html`: a **45-minute** mock in
+  the style of Sheet 11, with **15 cards instead of 30**. Ten automatically
+  graded cards (22 points) cover knights/knaves, consequence, PL subformulas,
+  valuations, arguments and formula classification. Five written cards cover
+  subformula counting, two Polish-notation translations, symbol interpretation
+  and a combined formalization/tableau proof. Includes source-checked worked
+  solutions; written work is assessed separately, not in the automatic subtotal.
+
 ## Transcribed course sheets
 
 - `exams/sheet-10.json` → `site/sheet-10.html`: exercise sheet 10, including

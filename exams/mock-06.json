@@ -1,0 +1,205 @@
+{
+  "id": "mock-06",
+  "title": "Logik I · Mock Exam 06",
+  "description": "Neue Aufgaben im Stil von Übungsblatt 11 mit halbiertem Umfang: Kprim, Teilformeln, polnische Notation, Bewertungen, Interpretationen, Formelarten und ein Baumbeweis.",
+  "duration_minutes": 45,
+  "aids": "Keine Hilfsmittel (Übungssimulation).",
+  "conventions": "Inoffizieller Kurzmock mit 15 statt 30 Aufgabenkarten wie bei Übungsblatt 11. Dauer und Auswahl sind Entwurfsentscheidungen, keine Vorhersage der Prüfung.",
+  "questions": [
+    {
+      "id": "ritter-schurken",
+      "type": "kprim",
+      "points": 2,
+      "task_families": ["F12-puzzles"],
+      "topics": ["T-knights-knaves", "T-constraint-reasoning"],
+      "prompt": "Jeder Bewohner der Insel der Ritter und Schurken ist entweder ein Ritter oder ein Schurke. Alles, was Ritter sagen, ist wahr. Alles, was Schurken sagen, ist falsch. Sie begegnen Emma und Finn. Emma behauptet: «Wir sind beide Ritter.» Welche der nachstehenden Aussagen sind richtig (+), welche nicht (−)?",
+      "options": [
+        "(a) Emma kann kein Schurke sein, weil sie behauptet, ein Ritter zu sein.",
+        "(b) Finn muss ein Ritter sein.",
+        "(c) Emma und Finn können beide Schurken sein.",
+        "(d) Wenn Emma ein Ritter ist, ist auch Finn ein Ritter."
+      ],
+      "correct": [false, false, true, true],
+      "solution": "(a) −, (b) −, (c) +, (d) +. Die möglichen Paare (Emma, Finn) sind (Schurke, Schurke), (Schurke, Ritter) und (Ritter, Ritter). Ist Emma ein Schurke, ist die Konjunktion bereits deshalb falsch, weil Emma kein Ritter ist; über Finn ist dann nichts entschieden. Ist Emma ein Ritter, müssen beide Konjunkte wahr sein.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 1, A1; Wahrheitsbedingungen der Ritter-/Schurkenaussage geprüft gegen course-materials/official-solutions/solution-11.pdf S. 1, A1; alle vier Bewohnerpaare geprüft."
+    },
+    {
+      "id": "folgerung-mengen",
+      "type": "kprim",
+      "points": 2,
+      "task_families": ["F01-consequence", "F10-relations-sets"],
+      "topics": ["T-entailment", "T-consistency", "T-set-relations"],
+      "prompt": "Aus der Aussagenmenge M folgt A. M ist eine echte Teilmenge von N. Welche der nachstehenden Aussagen treffen dann zu (+), welche nicht (−)?",
+      "options": [
+        "(a) Jede Aussage, die aus A folgt, folgt auch aus N.",
+        "(b) Ist N inkonsistent, so ist auch M inkonsistent.",
+        "(c) Ist A eine Kontradiktion, so ist N inkonsistent.",
+        "(d) Ist A eine Tautologie, so enthält M nur Tautologien."
+      ],
+      "correct": [true, false, true, false],
+      "solution": "(a) +: Jedes Modell von N erfüllt M, damit A und damit jede Folgerung aus A. (b) −: M = {p}, N = {p, ¬p}, A = p ist ein Gegenbeispiel. (c) +: M kann kein Modell haben, wenn daraus eine Kontradiktion folgt. Dann hat auch die Obermenge N kein Modell. (d) −: Aus M = {p} folgt A = p ∨ ¬p, obwohl p keine Tautologie ist; etwa N = {p, q} ist eine echte Obermenge.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 1–2, A3 und A5; Folgerungs- und Konsistenzprinzipien geprüft gegen course-materials/official-solutions/solution-11.pdf S. 1–2, A3 und A5."
+    },
+    {
+      "id": "teilformeln-pl",
+      "type": "kprim",
+      "points": 2,
+      "task_families": ["F03-subformulas", "F02-syntax-classification"],
+      "topics": ["T-subformula", "T-immediate-subformula", "T-free-bound"],
+      "prompt": "P sei eine einstellige Prädikatkonstante und a eine Individuenkonstante. Welche der nachstehenden Aussagen sind richtig (+), welche nicht (−)?",
+      "options": [
+        "(a) ∃xPx hat unendlich viele verschiedene unmittelbare Teilformeln.",
+        "(b) ∃xPa hat unendlich viele verschiedene Teilformeln.",
+        "(c) Die offene Formel Px ist keine reine Formel.",
+        "(d) Die Formel ∀xPx ist eine Teilformel von sich selbst."
+      ],
+      "correct": [true, false, false, true],
+      "solution": "(a) +: Die Kursdefinition liefert Pa, Pb, Pc, … als unmittelbare Teilformeln. (b) −: Da x in Pa nicht vorkommt, ergibt jede Einsetzung dieselbe Formel Pa. Verschiedene Teilformeln sind nur ∃xPa und Pa. (c) −: Px enthält keine Individuenkonstante und ist daher rein, obwohl x frei vorkommt. (d) +: Jede Formel zählt zu ihren eigenen Teilformeln.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 2, A4; Lösungsmuster geprüft gegen course-materials/official-solutions/solution-11.pdf S. 1, A4; Definitionen: course-materials/lectures/lecture-09.pdf Folien 14–15."
+    },
+    {
+      "id": "teilformeln-zaehlen",
+      "type": "open",
+      "task_families": ["F03-subformulas"],
+      "topics": ["T-subformula", "T-precedence"],
+      "prompt": "Wie viele Teilformeln hat die nachstehende Formel?\np ∨ r → (q ∧ r → ¬p) ↔ p ∨ r ∧ s → ¬p",
+      "solution": "13. Vollständig geklammert: ((p ∨ r) → ((q ∧ r) → ¬p)) ↔ ((p ∨ (r ∧ s)) → ¬p).\nDie verschiedenen Teilformeln sind:\n1. p\n2. q\n3. r\n4. s\n5. p ∨ r\n6. q ∧ r\n7. ¬p\n8. (q ∧ r) → ¬p\n9. (p ∨ r) → ((q ∧ r) → ¬p)\n10. r ∧ s\n11. p ∨ (r ∧ s)\n12. (p ∨ (r ∧ s)) → ¬p\n13. die gesamte Formel.\n¬p wird trotz zweier Vorkommnisse nur einmal gezählt.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 2, A7; Zählverfahren und Klammerung geprüft gegen course-materials/official-solutions/solution-11.pdf S. 2, A7–8."
+    },
+    {
+      "id": "polnisch-a",
+      "type": "open",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
+      "prompt": "Geben Sie die Formel in polnischer Notation wieder. Verwenden Sie N, K, A, M und B für Negation, Konjunktion, Adjunktion, Konditional und Bikonditional sowie Kleinbuchstaben für Satzkonstanten.\n¬p ∨ q ↔ r → s ∧ ¬t",
+      "solution": "BANpqMrKsNt\nAufbau: B [A Np q] [M r [K s Nt]]. Hauptjunktor ist ↔; die Konjunktion gehört zum Nachsatz des Konditionals.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 3, A8(a); Präfixnotation und Bindungsstärken geprüft gegen course-materials/official-solutions/solution-11.pdf S. 2, A8(a)."
+    },
+    {
+      "id": "polnisch-b",
+      "type": "open",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
+      "prompt": "Geben Sie die Formel in polnischer Notation wieder. Verwenden Sie N, K, A, M und B für Negation, Konjunktion, Adjunktion, Konditional und Bikonditional sowie Kleinbuchstaben für Satzkonstanten.\n¬p ∨ (q ↔ r) → s ∧ ¬t",
+      "solution": "MANpBqrKsNt\nAufbau: M [A Np [B q r]] [K s Nt]. Hauptjunktor ist →; das Bikonditional gehört zum Vordersatz.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 3, A8(b); Präfixnotation und Klammerwirkung geprüft gegen course-materials/official-solutions/solution-11.pdf S. 2, A8(b)."
+    },
+    {
+      "id": "bewertungen-a",
+      "type": "kprim",
+      "points": 4,
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
+      "prompt": "Sei M = {¬(p ∧ q), p ∨ q, q → p, p ↔ q}. Welche der nachstehenden Bewertungen b über M können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden (+), welche nicht (−)?",
+      "options": [
+        "b(¬(p ∧ q)) = w\nb(p ∨ q) = w\nb(q → p) = w\nb(p ↔ q) = f",
+        "b(¬(p ∧ q)) = w\nb(p ∨ q) = w\nb(q → p) = w\nb(p ↔ q) = w",
+        "b(¬(p ∧ q)) = f\nb(p ∨ q) = w\nb(q → p) = w\nb(p ↔ q) = w",
+        "b(¬(p ∧ q)) = w\nb(p ∨ q) = f\nb(q → p) = f\nb(p ↔ q) = w"
+      ],
+      "correct": [true, false, true, false],
+      "solution": "(a) + durch p = w, q = f. (b) −: Das wahre Bikonditional verlangt gleiche atomare Werte. Wegen der wahren Adjunktion müssten beide wahr sein, entgegen der wahren negierten Konjunktion. (c) + durch p = q = w. (d) −: Die falsche Adjunktion erzwingt p = q = f und damit ein wahres Konditional.\nVollständige Tabelle in der angegebenen Formelreihenfolge:\np q | ¬(p ∧ q), p ∨ q, q → p, p ↔ q\nw w | f, w, w, w\nw f | w, w, w, f\nf w | w, w, f, f\nf f | w, f, w, w",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 3, A9; Bewertungsfortsetzung geprüft gegen course-materials/official-solutions/solution-11.pdf S. 3, A9, ergänzend vollständige Wahrheitstabelle."
+    },
+    {
+      "id": "bewertungen-b",
+      "type": "kprim",
+      "points": 4,
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
+      "prompt": "Sei M = {¬(p ∧ q), p ∨ q, q → p, p ↔ q}. Welche der nachstehenden Bewertungen b über M können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden (+), welche nicht (−)?",
+      "options": [
+        "b(¬(p ∧ q)) = f\nb(p ∨ q) = f\nb(q → p) = w\nb(p ↔ q) = w",
+        "b(¬(p ∧ q)) = w\nb(p ∨ q) = f\nb(q → p) = w\nb(p ↔ q) = w",
+        "b(¬(p ∧ q)) = w\nb(p ∨ q) = w\nb(q → p) = f\nb(p ↔ q) = f",
+        "b(¬(p ∧ q)) = w\nb(p ∨ q) = w\nb(q → p) = f\nb(p ↔ q) = w"
+      ],
+      "correct": [false, true, true, false],
+      "solution": "(a) −: Eine falsche negierte Konjunktion verlangt p = q = w; dann kann die Adjunktion nicht falsch sein. (b) + durch p = q = f. (c) + durch p = f, q = w. (d) −: Ein falsches Konditional q → p erzwingt q = w und p = f; dann ist das Bikonditional falsch.\nDie vier möglichen Wertetupel in der angegebenen Formelreihenfolge sind (f,w,w,w), (w,w,w,f), (w,w,f,f) und (w,f,w,w).",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 3, A9; Bewertungsfortsetzung geprüft gegen course-materials/official-solutions/solution-11.pdf S. 3, A9, ergänzend vollständige Wahrheitstabelle."
+    },
+    {
+      "id": "schlussbeurteilung",
+      "type": "kprim",
+      "points": 4,
+      "task_families": ["F07-arguments"],
+      "topics": ["T-valid-patterns", "T-fallacies", "T-counterexample"],
+      "prompt": "Welche der folgenden Überlegungen enthalten einen gültigen Schluss (+), welche einen Fehlschluss (−)?",
+      "options": [
+        "(a) Wenn die Bibliothek geöffnet ist, sind der Lesesaal und die Ausleihe zugänglich. Die Ausleihe ist nicht zugänglich. Also ist die Bibliothek nicht geöffnet.",
+        "(b) Ein Manuskript wird nur dann angenommen, wenn es vollständig und anonymisiert ist. Dieses Manuskript ist vollständig und anonymisiert. Also wird es angenommen.",
+        "(c) Alle Mitglieder der Expedition besitzen einen Pass. Einige Personen mit einem Pass sind Ärztinnen. Also sind einige Mitglieder der Expedition Ärztinnen.",
+        "(d) Wenn das Archiv nicht geordnet ist, fehlt ein Verzeichnis oder die Signaturen sind unvollständig. Ein Verzeichnis fehlt nicht und die Signaturen sind vollständig. Also ist das Archiv geordnet."
+      ],
+      "correct": [true, false, false, true],
+      "solution": "(a) +: Form B → (L ∧ A), ¬A ⇒ ¬B. Wäre B wahr, müsste A wahr sein. (b) −: Form A → (V ∧ N), V ∧ N ⇒ A; Gegenbewertung A = f, V = N = w. (c) −: Gegenbeispiel mit zwei Personen: u ist Expeditionsmitglied mit Pass und keine Ärztin; v ist Ärztin mit Pass und kein Expeditionsmitglied. Die Prämissen sind wahr, die Konklusion falsch. (d) +: Form ¬G → (F ∨ U), ¬F ∧ ¬U ⇒ G. Ein falsches G würde die Adjunktion erzwingen, deren beide Glieder nach der zweiten Prämisse falsch sind.",
+      "source": "Eigene Varianten nach course-materials/exercises/exercise-11.pdf S. 4 und S. 6, A10 und A13; Schlussbeurteilung und Kontraposition geprüft gegen course-materials/official-solutions/solution-11.pdf S. 3 und S. 5, A10 und A13; eigene Gegenbewertungen und Gegenmodelle."
+    },
+    {
+      "id": "symbolinterpretation",
+      "type": "open",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-symbol-interpretation", "T-quantifier-order"],
+      "prompt": "Wenn jeder Teilnehmer des Workshops LUMEN einen Roman oder ein Gedicht liest, ist der Workshop LUMEN abwechslungsreich. Die nachstehende Formel gibt die logische Struktur dieses Satzes an. Bitte geben Sie die korrekte Interpretation der Prädikat- und Individuenkonstanten an.\n∀x(Pxa → ∃y((Qy ∨ Ry) ∧ Sxy)) → Ta\nPxy:\nQx:\nRx:\nSxy:\nTx:\na:",
+      "solution": "Pxy: x ist ein Teilnehmer von y\nQx: x ist ein Roman\nRx: x ist ein Gedicht\nSxy: x liest y\nTx: x ist abwechslungsreich\na: der Workshop LUMEN\nFür jeden Teilnehmer wird ein gelesenes Objekt verlangt, das ein Roman oder ein Gedicht ist. Verschiedene Teilnehmer dürfen verschiedene Objekte lesen. Das Oder ist inklusiv; wer beides liest, erfüllt die Bedingung ebenfalls.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 4, A11(a); Interpretation, Argumentstellen und Detaillierungsgrad geprüft gegen course-materials/official-solutions/solution-11.pdf S. 4, A11(a)."
+    },
+    {
+      "id": "formelart-a",
+      "type": "single",
+      "points": 1,
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt.\n∃x(Px ∧ Qx) → ∀y(Ry → Say) ↔ Ta",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [6],
+      "solution": "Bikonditional. Wegen der Bindungsstärken ist die Gesamtformel (∃x(Px ∧ Qx) → ∀y(Ry → Say)) ↔ Ta. Der Existenzquantor hat nicht die Gesamtformel als Skopus.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 5, A12(c); Klassifikation und Bindungsstärke geprüft gegen course-materials/official-solutions/solution-11.pdf S. 5, A12(c)."
+    },
+    {
+      "id": "formelart-b",
+      "type": "single",
+      "points": 1,
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt.\n¬(∃x(Px ∧ Qx) → ∀y(Ry → Say))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [5],
+      "solution": "Negiertes Konditional. Die äussere Negation bezieht sich auf das gesamte geklammerte Konditional, nicht nur auf die Existenzaussage im Vordersatz.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 5, A12(e); Klassifikation geprüft gegen course-materials/official-solutions/solution-11.pdf S. 5, A12(e)."
+    },
+    {
+      "id": "formelart-c",
+      "type": "single",
+      "points": 1,
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt.\n¬∃x((Px ∨ Qx) ∧ ∀y(Ry → Sxy))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [8],
+      "solution": "Allaussage nach der Kursklassifikation: Eine negierte Existenzaussage ist ein Allsatz (γ-Formel). Die Konjunktion liegt innerhalb des Existenzquantorenskopus.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 5, A12(h); Klassifikation geprüft gegen course-materials/official-solutions/solution-11.pdf S. 5, A12(h), und course-materials/lectures/lecture-10.pdf Folie 4."
+    },
+    {
+      "id": "formelart-d",
+      "type": "single",
+      "points": 1,
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt.\n¬∀x((Px ∨ Qx) → ∃y(Ry ∧ Sxy))",
+      "options": ["Konjunktion", "negierte Konjunktion", "Adjunktion", "negierte Adjunktion", "Konditional", "negiertes Konditional", "Bikonditional", "negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [9],
+      "solution": "Existenzaussage nach der Kursklassifikation: Eine negierte Allaussage ist ein Existenzsatz (δ-Formel). Die Gesamtformel ist kein negiertes Konditional, weil das Konditional innerhalb des Allquantorenskopus liegt.",
+      "source": "Eigene Variante nach course-materials/exercises/exercise-11.pdf S. 5, A12; Klassifikationsverfahren geprüft gegen course-materials/official-solutions/solution-11.pdf S. 5, A12; ¬∀ als Existenzsatz: course-materials/lectures/lecture-10.pdf Folie 4."
+    },
+    {
+      "id": "formalisierung-baum",
+      "type": "open",
+      "task_families": ["F06-formalization", "F08-tableaux"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation", "T-quantifier-order", "T-pl-tableau", "T-proof-annotation"],
+      "prompt": "Wer eine Person berät, wird von ihr unterstützt. Jemand berät jede Person. Also unterstützt jede Person jemanden. Formalisieren Sie diesen Schluss (der Individuenbereich sei auf Personen beschränkt) und weisen Sie seine Gültigkeit mit Hilfe des Baumkalküls nach. Geben Sie die Interpretation aller verwendeten Konstanten an. Erläutern Sie Ihren Beweis, indem Sie für jede Zeile angeben, aus welcher Zeile sie durch die Anwendung welcher Regel gewonnen wurde (α-Regel, β-Regel, AB oder EB).",
+      "solution": "Interpretation:\nPxy: x berät y\nQxy: x unterstützt y\nIndividuenbereich: Personen. In der Formalisierung werden keine Individuenkonstanten verwendet. «Eine Person» schliesst hier die eigene Person nicht aus.\n\nFormalisierung:\n{∀x∀y(Pxy → Qyx), ∃x∀yPxy} ⇒ ∀y∃xQyx\nSchlussformel: (∀x∀y(Pxy → Qyx) ∧ ∃x∀yPxy) → ∀y∃xQyx\n\nBaumbeweis:\n1. ¬((∀x∀y(Pxy → Qyx) ∧ ∃x∀yPxy) → ∀y∃xQyx) (NdF)\n2. ∀x∀y(Pxy → Qyx) ∧ ∃x∀yPxy (1, α)\n3. ¬∀y∃xQyx (1, α)\n4. ∀x∀y(Pxy → Qyx) (2, α)\n5. ∃x∀yPxy (2, α)\n6. ∀yPay (5, EB; a neu)\n7. ¬∃xQbx (3, EB; b neu)\n8. Pab (6, AB; y durch b)\n9. ∀y(Pay → Qya) (4, AB; x durch a)\n10. Pab → Qba (9, AB; y durch b)\n11. ¬Qba (7, AB; x durch a)\n\nβ aus 10: zwei Äste; beide erben die Zeilen 1–11.\nLinker Ast:\n12. ¬Pab (10, β)\nGeschlossen mit 8 und 12.\nRechter Ast:\n13. Qba (10, β)\nGeschlossen mit 11 und 13.\n\nBeide Endäste sind geschlossen. Daher ist die negierte Schlussformel unerfüllbar und der Schluss gültig. Bei EB sind a und b jeweils neu auf dem Ast. Die negierte Allaussage in 3 wird direkt mit EB, die negierte Existenzaussage in 7 direkt mit AB entwickelt.",
+      "source": "Eigene kombinierte Kurzvariante nach course-materials/exercises/exercise-11.pdf S. 6, A14–15. Formalisierung, NdF-Beginn und Zeilenherkunft geprüft gegen course-materials/official-solutions/solution-11.pdf S. 6–7, A14–15; α/β: course-materials/lectures/lecture-08.pdf Folie 7; direkte AB/EB-Regeln: course-materials/lectures/lecture-10.pdf Folie 4."
+    }
+  ]
+}
