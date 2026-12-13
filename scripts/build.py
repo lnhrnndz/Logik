@@ -207,13 +207,15 @@ def render_card(slug, exam):
     total = len(exam['questions'])
     question_label = 'Aufgabe' if total == 1 else 'Aufgaben'
     points_label = f'{points:g}'.replace('.', ',')
+    duration = (f"Dauer: {exam['duration_minutes']} Minuten · "
+                if 'duration_minutes' in exam else '')
     formats = ' · '.join(f'{counts[kind]} {label}' for kind, label in (
         ('kprim', 'Kprim'), ('single', 'Einzelauswahl'),
         ('multiple', 'Mehrfachauswahl'), ('open', 'offen')))
     return f'''<li><article class="exam-card">
 <h3><a href="{href}">{title}</a></h3>
 <p>{html.escape(summary)}</p>
-<p class="exam-counts">{total} {question_label} · {points_label} automatisch erreichbare Punkte</p>
+<p class="exam-counts">{duration}{total} {question_label} · {points_label} automatisch erreichbare Punkte</p>
 <p class="muted">{formats}</p>
 <a class="exam-start" href="{href}">Aufgaben öffnen <span aria-hidden="true">→</span><span class="sr-only">: {title}</span></a>
 </article></li>'''

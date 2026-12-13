@@ -143,6 +143,18 @@ class BuildTests(unittest.TestCase):
         self.assertIn('1 Aufgabe · 0 automatisch erreichbare Punkte', index)
         self.assertIn('0 Kprim · 0 Einzelauswahl · 0 Mehrfachauswahl · 1 offen', index)
 
+    def test_index_shows_duration_when_provided(self):
+        self.exam['duration_minutes'] = 30
+        index = builder.render_index([('mock-test', self.exam)])
+        self.assertIn('<p class="exam-counts">Dauer: 30 Minuten · ', index)
+        self.exam['duration_minutes'] = 20
+        index = builder.render_index([('mock-test', self.exam)])
+        self.assertIn('<p class="exam-counts">Dauer: 20 Minuten · ', index)
+        del self.exam['duration_minutes']
+        index = builder.render_index([('sheet-test', self.exam)])
+        self.assertNotIn('Dauer:', index)
+        self.assertNotIn('<p class="exam-counts"> · ', index)
+
     def test_card_summary_is_short_and_escaped(self):
         self.exam['title'] = '<b>Titel & Test</b>'
         self.exam['description'] = '<script>kurz</script>. Lange Bewertungsnotizen. ' * 30
