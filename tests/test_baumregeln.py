@@ -17,7 +17,7 @@ class RuleParser(HTMLParser):
         super().__init__()
         self.table = None
         self.cell = None
-        self.rules = {kind: [] for kind in ('alpha', 'beta', 'gamma', 'delta')}
+        self.rules = {kind: [] for kind in ('alpha', 'beta', 'gamma', 'delta', 'quantifiers')}
         self.feed(page)
 
     def handle_starttag(self, tag, attrs):
@@ -79,6 +79,12 @@ class BaumregelnTests(unittest.TestCase):
                 [['Y ↔ Z'], ['Y', 'Z'], ['¬Y', '¬Z']],
                 [['¬(Y ↔ Z)'], ['¬Y', 'Z'], ['Y', '¬Z']],
             ],
+            'quantifiers': [
+                [['AB'], ['∀x Px'], ['Pa'], ['a beliebig']],
+                [['AB'], ['¬∃x Px'], ['¬Pa'], ['a beliebig']],
+                [['EB'], ['∃x Px'], ['Pb'], ['b auf diesem Ast neu']],
+                [['EB'], ['¬∀x Px'], ['¬Pb'], ['b auf diesem Ast neu']],
+            ],
             'gamma': [
                 [['∀x Φ'], ['Φ[a/x]']],
                 [['¬∃x Φ'], ['¬Φ[a/x]']],
@@ -105,6 +111,17 @@ class BaumregelnTests(unittest.TestCase):
                 self.assertIn(text, page)
             for external in ('<script', '<link ', 'src=', 'href="http'):
                 self.assertNotIn(external, page)
+
+    def test_simple_reference_precedes_muted_formal_rules(self):
+        page = (ROOT / 'web/baumregeln.html').read_text(encoding='utf-8')
+        simple = page.index('id="quantifiers"')
+        formal = page.index('<div class="formal"')
+        self.assertLess(simple, formal)
+        self.assertLess(formal, page.index('id="gamma"'))
+        self.assertLess(formal, page.index('Einsetzungsnotation:'))
+        self.assertIn('.formal { color: #666;', page)
+        self.assertIn('∀x(Px → Qx)', page)
+        self.assertIn('Pa → Qa', page)
 
     def test_reference_slug_collision_fails_before_writing(self):
         with tempfile.TemporaryDirectory() as directory:

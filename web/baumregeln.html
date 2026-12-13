@@ -22,18 +22,24 @@ th { background: #edf2f4; }
 td { font-family: "DejaVu Sans", sans-serif; white-space: nowrap; }
 .stack { display: inline-flex; flex-direction: column; }
 .legend, footer { font-size: .85rem; }
+.formal { color: #666; font-size: .85rem; margin-top: .8rem; }
+.formal h3 { font-size: .9rem; margin: .4rem 0; }
+.formal th { background: #f4f4f4; }
+#quantifiers td:last-child { font-family: inherit; white-space: normal; }
 footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
 @media (max-width: 650px) { main { margin: 0; padding: 1rem; } .grid { grid-template-columns: 1fr; gap: .5rem; } }
 @page { size: A4; margin: 12mm; }
 @media print {
   :root { background: white; color: black; }
-  body { font-size: 10pt; }
+  body { font-size: 9pt; }
   main { max-width: none; margin: 0; padding: 0; }
   nav, .print-hint { display: none; }
   .grid { grid-template-columns: 1fr 1fr; gap: 6mm; }
   table, section { break-inside: avoid; }
-  th, td { padding: 2mm; }
-  .legend, footer { font-size: 9pt; }
+  th, td { padding: 1.5mm; }
+  .legend, footer { font-size: 8.5pt; }
+  .formal, .formal .legend { font-size: 8pt; }
+  .formal th, .formal td { padding: 1mm; }
 }
 </style>
 </head>
@@ -79,6 +85,20 @@ footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
 </section>
 <section aria-labelledby="pl">
 <h2 id="pl">PL · Vorlesung 10, Folie 4</h2>
+<table id="quantifiers">
+<caption>AB / EB · Was darf ich dazuschreiben?</caption>
+<thead><tr><th scope="col">Regel</th><th scope="col">Auf dem Ast</th><th scope="col">Darunter schreiben</th><th scope="col">Konstante</th></tr></thead>
+<tbody>
+<tr><td>AB</td><td>∀x Px</td><td>Pa</td><td>a beliebig</td></tr>
+<tr><td>AB</td><td>¬∃x Px</td><td>¬Pa</td><td>a beliebig</td></tr>
+<tr><td>EB</td><td>∃x Px</td><td>Pb</td><td>b auf diesem Ast neu</td></tr>
+<tr><td>EB</td><td>¬∀x Px</td><td>¬Pb</td><td>b auf diesem Ast neu</td></tr>
+</tbody>
+</table>
+<p class="legend"><strong>AB:</strong> Mit verschiedenen Konstanten wiederholbar.<br><strong>EB:</strong> Die betreffende Formel auf diesem Ast nur einmal entwickeln.</p>
+<p class="legend">Bei komplexeren Formeln genauso einsetzen: <strong>∀x(Px → Qx)</strong> ergibt <strong>Pa → Qa</strong>.</p>
+<div class="formal" aria-labelledby="formal-title">
+<h3 id="formal-title">Formale Schreibweise der Slides</h3>
 <div class="grid">
 <div>
 <table id="gamma">
@@ -104,6 +124,7 @@ footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
 </div>
 </div>
 <p class="legend">Einsetzungsnotation: Φ[a/x] entspricht Φ mit hochgestelltem a und tiefgestelltem x auf den Slides (dort α und ω statt a und x). Die durch den beseitigten Quantor gebundenen Vorkommnisse von x werden durch dieselbe Konstante a ersetzt.</p>
+</div>
 </section>
 <p><strong>Astschluss:</strong> Eine Formel und ihre Negation auf demselben Ast ⇒ geschlossen.</p>
 <footer>Quellen: <strong>Vorlesung 08, Folie 7</strong> (α/β); Baumdiagramme auf Folien 5–6. <strong>Vorlesung 10, Folie 4</strong> (γ/δ); Erläuterungen auf Folien 11 und 15. Inoffizielle Lernhilfe.</footer>
