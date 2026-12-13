@@ -99,8 +99,9 @@ python3 scripts/build.py
 
 Open `site/index.html` directly in a browser: the German overview automatically
 lists all `exams/*.json` files as cards, with duration (when provided),
-question-type counts and automatic point totals. Course sheets (`sheet-*.json`) and mock exams appear in separate
-sections, each in natural filename order. Titles follow `Logik I · Übungsblatt NN`
+question-type counts and automatic point totals. Course sheets (`sheet-*.json`)
+and mock exams appear in separate sections, each in descending natural filename
+order (e.g. sheet 11 before sheet 10). Titles follow `Logik I · Übungsblatt NN`
 or `Logik I · Mock Exam NN`,
 with duration and allowed aids shown separately when provided. Cards show only
 a short description excerpt; detailed scoring and usage notes are collapsed on

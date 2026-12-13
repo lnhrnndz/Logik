@@ -229,7 +229,7 @@ def render_index(exams):
         ('sheets', 'Übungsblätter',
          'Transkribierte Kursaufgaben mit den offiziellen Lösungsschlüsseln.'),
     ):
-        section_exams = reversed(exams) if section_id == 'exams' else exams
+        section_exams = reversed(exams)
         cards = [render_card(slug, exam) for slug, exam in section_exams
                  if ('sheets' if slug.startswith('sheet-') else 'exams') == section_id]
         if cards:

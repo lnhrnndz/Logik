@@ -95,7 +95,7 @@ class BuildTests(unittest.TestCase):
             index = (output / 'index.html').read_text()
             links = list(dict.fromkeys(LinkParser(index).links))
             self.assertEqual(links, ['zukunft.html', 'mock-10.html', 'mock-2.html',
-                                     'mock-1.html', 'sheet-2.html', 'sheet-10.html',
+                                     'mock-1.html', 'sheet-10.html', 'sheet-2.html',
                                      'glossar.html', 'baumregeln.html'])
             self.assertLess(index.index('id="exams"'), index.index('id="sheets"'))
             self.assertNotIn('id="demo"', index)
@@ -110,6 +110,13 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn('Probeklausur', index)
             for slug in slugs:
                 self.assertTrue((output / f'{slug}.html').is_file())
+
+    def test_published_sheets_are_newest_first(self):
+        exams = [(path.stem, json.loads(path.read_text()))
+                 for path in sorted((ROOT / 'exams').glob('*.json'))]
+        index = builder.render_index(exams)
+        sheets = index.split('<section aria-labelledby="sheets">')[1].split('</section>')[0]
+        self.assertLess(sheets.index('sheet-11.html'), sheets.index('sheet-10.html'))
 
     def test_published_titles_use_consistent_scheme(self):
         for path in (ROOT / 'exams').glob('*.json'):
