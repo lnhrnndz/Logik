@@ -238,6 +238,32 @@ werden; EB verlangt eine auf dem Ast neue Konstante. Zeilenherkunft und
 Regelbezeichnungen (`α`, `β`, `AB`, `EB`) gehören zu verlangten Erläuterungen.
 Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
 
+Musterlösungen müssen den **Kurskalkül Schritt für Schritt** zeigen, nicht bloss
+semantisch äquivalente Formeln erzeugen. Massgeblich sind offizielle Lösungen,
+Korrekturvorgaben und Folien, nicht frühere Studentenabgaben. Insbesondere:
+
+- α/β direkt nach Vorlesung 08, Folie 7, anwenden, einschliesslich der direkten
+  Bikonditionalregeln. Doppelnegation ist ein α-Schritt (`¬¬Y` ergibt `Y`),
+  keine zusätzliche, frei eingeführte «Negationsregel».
+- AB/EB direkt nach Vorlesung 10, Folie 4, anwenden: `¬∃x Φ` ergibt mit AB
+  `¬Φ[a/x]`; `¬∀x Φ` ergibt mit EB `¬Φ[a/x]` mit neuer Konstante. Nicht zuvor
+  durch Quantorennegation in eine äquivalente quantifizierte Formel umschreiben.
+  Dabei bezeichnet `Φ[a/x]` die Einsetzung von `a` für die freien Vorkommnisse
+  von `x` in `Φ`. Vorlesung 10, Folien 11–13, zeigt die direkte AB-Anwendung.
+- Bei Folgerungsbeweisen die Startdarstellung der offiziellen Musterlösung
+  verwenden: die negierte Schlussformel `¬(P → K)` mit Prämissenkonjunktion `P`
+  und Konklusion `K` als `NdF` ansetzen, dann durch α entwickeln. So werden auch
+  die Prämissen und die negierte Konklusion mit Zeilenherkunft ausgewiesen.
+  Quellen: `official-solutions/solution-11.pdf`, S. 6–7, A14–15, visuell geprüft.
+- Jede neue Zeile mit Herkunft und Kursregel erläutern, Verzweigungen und
+  Widerspruchspaare ausweisen. Freie Äquivalenzumformungen sind kein Ersatz
+  für diese Schritte. Eine alternative Reihenfolge regelgerechter Entwicklungen
+  ist von einem Wechsel des Beweisverfahrens zu unterscheiden.
+
+Diese Vorgaben gelten für Musterlösungen und deren Kontrolle; sie sind keine
+zusätzlichen Lösungshinweise im Prüfungstext. Aus semantischer Richtigkeit allein
+folgt keine Anerkennung einer alternativen Beweisführung in der Kurskorrektur.
+
 ## 4. Regeln für künftige Mock Exams
 
 1. Für jede Frage Aufgabenfamilie, feinere Themen, Antwortformat, Quellenanker
@@ -257,9 +283,13 @@ Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
    Teilpunkte ausdrücklich als Entwurfsentscheidungen kennzeichnen.
 7. Automatische Punkte und nicht automatisch bewertete schriftliche Aufgaben
    getrennt ausweisen. Keine Bestehensprognose aus einem Teilscore ableiten.
-8. Neue Fragen und Schlüssel unabhängig gegenprüfen. Studentenabgaben sind
-   keine autoritativen Lösungen. Syntax, Stelligkeit, Skopus und Interpretationen
-   prüfen; absichtlich fehlerhafte Ausdrücke nur zur entsprechenden Aufgabenart.
+8. Neue Fragen, Schlüssel und vollständige Lösungswege unabhängig gegenprüfen.
+   Studentenabgaben sind keine autoritativen Lösungen. Verfahren, Notation,
+   Zwischenschritte und Regelangaben anhand passender offizieller Lösungen,
+   Korrekturvorgaben und Folien prüfen und die Quellen vermerken. Nicht nur das
+   Ergebnis kontrollieren oder ungeprüft ein alternatives Verfahren zulassen.
+   Syntax, Stelligkeit, Skopus und Interpretationen prüfen; absichtlich fehlerhafte
+   Ausdrücke nur zur entsprechenden Aufgabenart.
 9. Formeln, Tabellen und handschriftliche Hinweise nicht blind aus PDF-Text
    kopieren. Bei Symbol- oder Layoutzweifeln Seitenbilder prüfen.
 10. Öffentliche Dokumente enthalten keine persönlichen Noten, Namen oder

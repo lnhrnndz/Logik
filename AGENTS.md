@@ -7,6 +7,19 @@
 - Die Formulierungen an passenden Originalaufgaben aus den lokalen
   Kursunterlagen prüfen: sachlicher Sie-Stil, kursübliche Begriffe und
   vergleichbarer Umfang des Arbeitsauftrags.
+- Lösungen müssen nicht nur semantisch richtig sein, sondern auch hinsichtlich
+  Verfahren, Notation, Zwischenschritten und Regelangaben den offiziellen
+  Musterlösungen, Korrekturvorgaben und Vorlesungs-/Übungsfolien entsprechen.
+  Studentenabgaben sind dafür keine Vorlage. Vor Freigabe jede Lösung gegen
+  eine passende offizielle Quelle prüfen und den Quellenanker festhalten;
+  bei ungeklärten Abweichungen keine Prüfungszulässigkeit behaupten.
+- Im Baumkalkül ausschliesslich die Kursregeln direkt anwenden: α/β gemäss
+  Vorlesung 08, Folie 7, AB/EB gemäss Vorlesung 10, Folie 4. Keine freien
+  Äquivalenzumformungen als Ersatz für Regelschritte; insbesondere ¬∃ direkt
+  mit AB und ¬∀ direkt mit EB behandeln, Doppelnegation mit α. Beweisbeginn
+  und Zeilenherkunft an offiziellen Musterlösungen ausrichten (z. B. Lösung 11,
+  A14–15: negierte Schlussformel, NdF). Alternative Verfahren nicht allein
+  wegen eines richtigen Ergebnisses als gleichwertige Musterlösung anbieten.
 - Persönliche Lernbefunde dürfen die Auswahl und Schwierigkeit steuern, aber
   keine individuellen Fehlerwarnungen, Verbote oder zusätzlichen Lösungshinweise
   im Prüfungstext erzeugen. Feedback gehört in Lösungen oder Nachbesprechungen.

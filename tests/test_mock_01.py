@@ -88,6 +88,24 @@ class Mock01Tests(unittest.TestCase):
         self.assertTrue(every_student_gets_help)
         self.assertFalse(one_person_helps_all)
 
+    def test_pl_tableau_uses_direct_course_rules(self):
+        # Regression: AB applies directly to the negated existential; the
+        # former solution rewrote it as a universal and invented a rule label.
+        solution = self.questions['pl-baum-eb-frische']['solution']
+        for step in (
+            '3. ¬∃x ¬Px (1, α)',
+            '8. ¬Qa (5, EB; a neu auf dem Ast)',
+            '9. ¬¬Pa (3, AB mit a)',
+            '10. Pa (9, α)',
+            '11. Pa → Qa (6, AB mit a)',
+            '12L. ¬Pa (11, β), geschlossen durch 10/12L.',
+            '12R. Qa (11, β), geschlossen durch 8/12R.',
+        ):
+            self.assertIn(step, solution)
+        self.assertNotIn('∀x ¬¬Px', solution)
+        self.assertNotIn('Negation einer Existenzformel', solution)
+        self.assertNotIn('(8, Doppelnegation)', solution)
+
     def test_pl_tableau_entailment_in_small_models(self):
         # A finite-model regression check, not a substitute for the proof.
         for size in (1, 2, 3):

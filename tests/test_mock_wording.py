@@ -45,6 +45,28 @@ class MockWordingTests(unittest.TestCase):
                     self.assertIn('Baumkalkül', prompt)
                     self.assertIn('für jede Zeile', prompt)
                     self.assertIn('welcher Regel', prompt)
+                    self.assertNotIn('Negationsregel', prompt)
+
+    def test_tableau_solutions_follow_official_setup_and_cite_rules(self):
+        # The exact development order is not prescribed. These checks guard
+        # the official setup and sources, not the validity of arbitrary proofs.
+        for path in sorted((ROOT / 'exams').glob('mock-*.json')):
+            exam = json.loads(path.read_text(encoding='utf-8'))
+            for question in exam['questions']:
+                if (question['type'] != 'open'
+                        or 'F08-tableaux' not in question['task_families']):
+                    continue
+                with self.subTest(exam=path.stem, question=question['id']):
+                    solution = question['solution']
+                    self.assertIn('1. ¬(', solution)
+                    self.assertIn('(NdF)', solution)
+                    self.assertIn('(1, α)', solution)
+                    self.assertIn('lectures/lecture-08.pdf Folie 7',
+                                  question['source'])
+                    self.assertIn('official-solutions/solution-11.pdf S. 6–7',
+                                  question['source'])
+                    if 'T-pl-tableau' in question['topics']:
+                        self.assertIn('lectures/lecture-10.pdf', question['source'])
 
 
 if __name__ == '__main__':

@@ -202,6 +202,14 @@ and content version; keys are not copied into result files.
 2. Replace its title, description, and questions. Use original practice questions
    based on the course topics, verify each answer, and record source references.
    Student submissions may contain mistakes; use official solutions to check.
+   Verify the entire solution method, notation, intermediate steps and rule
+   annotations against official solutions, correction requirements and slides,
+   not just the final answer. In tableaux, apply the course's α/β and AB/EB
+   rules directly: no equivalence rewrites in place of rule applications,
+   including for negated quantifiers; double negation is an α step. Follow the
+   official proof setup (e.g. the negated conditional marked NdF in solution 11,
+   tasks 14–15) and record the relevant sources. See the
+   [proof conventions](docs/exam-blueprint.md#beweise).
    Match the course's wording, formal address and scope of instructions, not
    just its topics. Personal weaknesses may guide task selection, but must not
    appear as tailored warnings, prohibitions or hints in exam text. Keep such
