@@ -22,7 +22,7 @@ th { background: #edf2f4; }
 td { font-family: "DejaVu Sans", sans-serif; white-space: nowrap; }
 .stack { display: inline-flex; flex-direction: column; }
 .legend, footer { font-size: .85rem; }
-.formal { color: #666; font-size: .85rem; margin-top: .8rem; }
+.formal { color: #666; background: #eee; font-size: .85rem; margin-top: .8rem; padding: 1rem; border-radius: .4rem; }
 .formal h3 { font-size: .9rem; margin: .4rem 0; }
 .formal th { background: #f4f4f4; }
 #quantifiers td:last-child { font-family: inherit; white-space: normal; }
@@ -38,6 +38,7 @@ footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
   table, section { break-inside: avoid; }
   th, td { padding: 1.5mm; }
   .legend, footer { font-size: 8.5pt; }
+  .formal { break-before: page; margin-top: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .formal, .formal .legend { font-size: 8pt; }
   .formal th, .formal td { padding: 1mm; }
 }
@@ -49,7 +50,7 @@ footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
 <header>
 <h1>Baumregeln kompakt</h1>
 <p>Regelübersicht nach den Vorlesungsfolien · AL &amp; PL</p>
-<p class="print-hint">Drucken / PDF: Strg+P bzw. ⌘P · eine A4-Seite</p>
+<p class="print-hint">Drucken / PDF: Strg+P bzw. ⌘P · schnelle Referenz auf Seite 1, formale Schreibweise auf Seite 2</p>
 </header>
 <section aria-labelledby="al">
 <h2 id="al">AL · Vorlesung 08, Folie 7</h2>
@@ -97,6 +98,8 @@ footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
 </table>
 <p class="legend"><strong>AB:</strong> Mit verschiedenen Konstanten wiederholbar.<br><strong>EB:</strong> Die betreffende Formel auf diesem Ast nur einmal entwickeln.</p>
 <p class="legend">Bei komplexeren Formeln genauso einsetzen: <strong>∀x(Px → Qx)</strong> ergibt <strong>Pa → Qa</strong>.</p>
+</section>
+<p><strong>Astschluss:</strong> Eine Formel und ihre Negation auf demselben Ast ⇒ geschlossen.</p>
 <div class="formal" aria-labelledby="formal-title">
 <h3 id="formal-title">Formale Schreibweise der Slides</h3>
 <div class="grid">
@@ -125,8 +128,6 @@ footer { margin-top: 1rem; border-top: 1px solid #b7c6cc; padding-top: .5rem; }
 </div>
 <p class="legend">Einsetzungsnotation: Φ[a/x] entspricht Φ mit hochgestelltem a und tiefgestelltem x auf den Slides (dort α und ω statt a und x). Die durch den beseitigten Quantor gebundenen Vorkommnisse von x werden durch dieselbe Konstante a ersetzt.</p>
 </div>
-</section>
-<p><strong>Astschluss:</strong> Eine Formel und ihre Negation auf demselben Ast ⇒ geschlossen.</p>
 <footer>Quellen: <strong>Vorlesung 08, Folie 7</strong> (α/β); Baumdiagramme auf Folien 5–6. <strong>Vorlesung 10, Folie 4</strong> (γ/δ); Erläuterungen auf Folien 11 und 15. Inoffizielle Lernhilfe.</footer>
 </main>
 </body>

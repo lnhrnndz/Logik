@@ -14,8 +14,9 @@ The overview links to **Baumregeln kompakt**, a German, standalone reference:
 `web/baumregeln.html` → `site/baumregeln.html`. It contains only the AL α/β
 and PL γ/δ rule tables from lecture 08, slide 7, and lecture 10, slide 4,
 with direct biconditional rules, AB/EB conditions and source references.
-Open it offline or use Print / Save as PDF for a single A4 page. It is an
-unofficial study aid, not a statement about permitted exam materials.
+Open it offline or use Print / Save as PDF: the quick reference is on the
+first A4 page; the formal notation is a grey-background supplement on the
+second. It is an unofficial study aid, not a statement about permitted exam materials.
 Build it with the same command below; no course PDFs or external resources
 are needed.
 

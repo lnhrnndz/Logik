@@ -119,7 +119,11 @@ class BaumregelnTests(unittest.TestCase):
         self.assertLess(simple, formal)
         self.assertLess(formal, page.index('id="gamma"'))
         self.assertLess(formal, page.index('Einsetzungsnotation:'))
-        self.assertIn('.formal { color: #666;', page)
+        self.assertIn('.formal { color: #666; background: #eee;', page)
+        self.assertIn('.formal { break-before: page;', page)
+        self.assertIn('print-color-adjust: exact;', page)
+        self.assertLess(page.index('<p><strong>Astschluss:'), formal)
+        self.assertLess(page.index('</section>', page.index('id="quantifiers"')), formal)
         self.assertIn('∀x(Px → Qx)', page)
         self.assertIn('Pa → Qa', page)
 
