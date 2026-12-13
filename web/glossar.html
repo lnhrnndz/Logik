@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logik I · Glossar</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main class="glossary">
+<nav class="overview-nav" aria-label="Navigation"><a href="index.html">← Übersicht</a> · <a href="baumregeln.html">Baumregeln kompakt</a></nav>
+<header>
+<p class="eyebrow">Logik I · Nachschlagen</p>
+<h1>Glossar</h1>
+<p>Begriffe und Definitionen nach Themen, mit Quellen aus den Vorlesungsfolien.</p>
+<p class="muted">Umfang: Vorlesungen 01–11, einschliesslich nicht gezeigter PDF-Folien.
+Sinngemässe Lernzusammenfassungen, keine offiziellen Definitionen; einzelne Beispiele sind eigene Lernbeispiele.
+Quellen als Vorlesung:Folie; zum Lesen sind keine Original-PDFs nötig.</p>
+<p class="print-hint">Drucken / PDF: Strg+P bzw. ⌘P. Gedruckt wird immer das vollständige Glossar, unabhängig von den Filtern.</p>
+</header>
+<form id="glossary-controls" class="glossary-controls" role="search" aria-label="Glossar filtern" hidden>
+<div class="search-field"><label for="glossary-search">Begriff, Definition oder Quelle suchen</label>
+<input id="glossary-search" type="search" placeholder="Suchtext eingeben …" autocomplete="off" aria-controls="glossary-entries" aria-describedby="search-hint"></div>
+<div class="topic-field"><label for="glossary-topic">Thema</label>
+<select id="glossary-topic" aria-controls="glossary-entries"><option value="">Alle Themen (@@TOTAL@@)</option>@@OPTIONS@@</select></div>
+<div class="filter-actions"><button id="glossary-reset" type="reset" class="secondary">Filter zurücksetzen</button>
+<button id="glossary-print" type="button" class="secondary">Drucken / PDF</button></div>
+<p id="search-hint" class="muted">Mehrere Suchwörter werden kombiniert. Umlaute können auch als ae, oe, ue und ß als ss eingegeben werden.</p>
+</form>
+<noscript><p>Alle Begriffe sind ohne JavaScript lesbar und druckbar. Für Suche und Themenfilter aktivieren Sie JavaScript.</p></noscript>
+<p id="glossary-status" class="glossary-status" role="status" aria-live="polite" aria-atomic="true">@@TOTAL@@ von @@TOTAL@@ Begriffen · @@TOPICS@@ von @@TOPICS@@ Themen</p>
+<p id="glossary-empty" hidden>Keine passenden Begriffe. Ändern Sie den Suchtext oder setzen Sie die Filter zurück.</p>
+<div id="glossary-entries">@@SECTIONS@@</div>
+<footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität. Offline nutzbar, ohne externe Dienste.</footer>
+</main>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

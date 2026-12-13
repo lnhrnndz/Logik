@@ -1,0 +1,52 @@
+.glossary { width: min(1100px, 100%); }
+.glossary-controls { background: white; border: 1px solid #cbd4dd; border-radius: .65rem;
+  padding: 1rem; margin: 1.5rem 0 1rem; display: flex; flex-wrap: wrap; gap: .8rem 1rem; }
+.glossary-controls label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.search-field { flex: 2 1 19rem; min-width: 0; }
+.topic-field { flex: 1 1 16rem; min-width: 0; }
+.glossary-controls input, .glossary-controls select { width: 100%; min-width: 0; max-width: 100%;
+  font: inherit; color: inherit; background: white; border: 1px solid #8996a3;
+  border-radius: .4rem; padding: .55rem; }
+.filter-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+#search-hint { flex-basis: 100%; margin: 0; }
+.glossary-status { font-weight: 600; }
+.glossary-section { margin: 2rem 0; }
+.glossary-section h2 { font-size: 1.3rem; line-height: 1.4; overflow-wrap: anywhere; }
+.topic-count { color: #526171; font-size: .85em; font-weight: 400; }
+.glossary-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.glossary table { width: 100%; border-collapse: collapse; table-layout: fixed; background: white; }
+.term-column { width: 24%; }
+.definition-column { width: 58%; }
+.source-column { width: 18%; }
+.glossary th, .glossary td { text-align: left; vertical-align: top; border-bottom: 1px solid #cbd4dd;
+  padding: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.glossary thead th { background: #e3eef9; font-size: .85rem; }
+.glossary tbody th { font-weight: 600; }
+@media (max-width: 500px) {
+  .glossary { padding: 1.5rem .65rem; }
+  .glossary th, .glossary td { padding: .5rem .3rem; font-size: .82rem; }
+  .glossary thead th { font-size: .75rem; }
+  .term-column { width: 27%; }
+  .definition-column { width: 53%; }
+  .source-column { width: 20%; }
+}
+@page { size: A4; margin: 14mm; }
+@media print {
+  .glossary { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .glossary-controls, .glossary-status, #glossary-empty, .print-hint, noscript { display: none !important; }
+  .glossary-section[hidden] { display: block !important; }
+  .glossary-row[hidden] { display: table-row !important; }
+  .topic-count { display: none; }
+  .glossary-section { margin: 5mm 0; }
+  .glossary-section h2 { font-size: 12pt; break-after: avoid; margin-bottom: 2mm; }
+  .glossary-note { break-after: avoid; }
+  .glossary table { font-size: 9pt; overflow: visible; }
+  .glossary thead { display: table-header-group; }
+  .glossary tr { break-inside: avoid; }
+  .glossary th, .glossary td { padding: 2mm; font-size: 9pt; }
+  .glossary thead th { font-size: 8pt; background: white; }
+  .glossary .source { color: black; }
+  .term-column { width: 24%; }
+  .definition-column { width: 58%; }
+  .source-column { width: 18%; }
+}

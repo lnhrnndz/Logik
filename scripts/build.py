@@ -121,6 +121,78 @@ def render(exam):
                   lambda match: replacements[match[1]], template)
 
 
+def validate_glossary(sections):
+    """Validate the plain-text glossary without modifying its source data."""
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    if not isinstance(sections, list) or not sections:
+        raise ValueError('Glossary must be a nonempty array of sections')
+    ids = set()
+    for section in sections:
+        if not isinstance(section, dict):
+            raise ValueError('Each glossary section must be an object')
+        key = section.get('id')
+        if not isinstance(key, str) or not re.fullmatch(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)*', key):
+            raise ValueError('Glossary section id must be a kebab-case identifier')
+        if key in ids:
+            raise ValueError(f'Duplicate glossary section id: {key}')
+        ids.add(key)
+        if not text(section.get('title')):
+            raise ValueError(f'{key}: glossary section needs a title')
+        if 'note' in section and not text(section['note']):
+            raise ValueError(f'{key}: glossary note must be nonempty text')
+        entries = section.get('entries')
+        if not isinstance(entries, list) or not entries:
+            raise ValueError(f'{key}: glossary section needs entries')
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise ValueError(f'{key}: each glossary entry must be an object')
+            for field in ('term', 'definition', 'source'):
+                if not text(entry.get(field)):
+                    raise ValueError(f'{key}: glossary {field} must be nonempty text')
+    return sections
+
+
+def render_glossary(sections):
+    validate_glossary(sections)
+    total = sum(len(section['entries']) for section in sections)
+    options = []
+    rendered = []
+    for section in sections:
+        key = section['id']
+        title = html.escape(section['title'])
+        count = len(section['entries'])
+        options.append(f'<option value="{key}">{title} ({count})</option>')
+        note = ('<p class="glossary-note">' + html.escape(section['note']) + '</p>'
+                if 'note' in section else '')
+        rows = []
+        for entry in section['entries']:
+            rows.append('<tr class="glossary-row"><th scope="row" class="term">'
+                        + html.escape(entry['term']) + '</th><td class="definition">'
+                        + html.escape(entry['definition']) + '</td><td class="source">'
+                        + html.escape(entry['source']) + '</td></tr>')
+        rendered.append(f'''<section class="glossary-section" id="topic-{key}" aria-labelledby="heading-{key}">
+<h2 id="heading-{key}">{title} <span class="topic-count">({count})</span></h2>
+{note}
+<table><caption class="sr-only">{title} · Begriffe, Definitionen und Quellen</caption>
+<colgroup><col class="term-column"><col class="definition-column"><col class="source-column"></colgroup>
+<thead><tr><th scope="col">Begriff</th><th scope="col">Definition</th><th scope="col">Quelle (VL:Folie)</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></section>''')
+    replacements = {
+        'STYLE': (ROOT / 'web/style.css').read_text(encoding='utf-8') + '\n'
+                 + (ROOT / 'web/glossar.css').read_text(encoding='utf-8'),
+        'SCRIPT': (ROOT / 'web/glossar.js').read_text(encoding='utf-8'),
+        'OPTIONS': ''.join(options),
+        'SECTIONS': '\n'.join(rendered),
+        'TOTAL': str(total),
+        'TOPICS': str(len(sections)),
+    }
+    template = (ROOT / 'web/glossar.html').read_text(encoding='utf-8')
+    return re.sub(r'@@(STYLE|SCRIPT|OPTIONS|SECTIONS|TOTAL|TOPICS)@@',
+                  lambda match: replacements[match[1]], template)
+
+
 def render_card(slug, exam):
     counts = Counter(q.get('type', 'kprim') for q in exam['questions'])
     points = sum(q.get('points', 1) for q in exam['questions']
@@ -184,6 +256,9 @@ Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizie
 <p><a href="baumregeln.html">Baumregeln kompakt · AL &amp; PL</a> —
 Kompakte Regeltabellen: α/β und AB/EB auf Seite 1, formale Schreibweise auf Seite 2.
 Auch einzeln offline nutzbar.</p>
+<p><a href="glossar.html">Glossar · Logik I</a> —
+Begriffe und Definitionen mit Vorlesungsquellen, durchsuchbar und nach Themen filterbar.
+Offline lesbar; beim Drucken wird immer das vollständige Glossar ausgegeben.</p>
 </section>
 <footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.
 Jede Aufgabenseite funktioniert auch einzeln offline: HTML-Datei speichern und öffnen.
@@ -198,19 +273,24 @@ def build(input_dir, output_dir):
         for part in re.split(r'(\d+)', p.name)])
     if not paths:
         raise ValueError(f'No exam JSON files in {input_dir}')
+    # Reference filenames must never be overwritten by an exam.
+    for path in paths:
+        if path.stem.casefold() in ('index', 'baumregeln', 'glossar'):
+            raise ValueError(f'Exam filename {path.name} is reserved for a reference or index page')
     # Validate/render everything before writing output.
     exams = [(p.stem, json.loads(p.read_text(encoding='utf-8'))) for p in paths]
     pages = [(slug, exam, render(exam)) for slug, exam in exams]
     index = render_index(exams)
     reference = (ROOT / 'web/baumregeln.html').read_text(encoding='utf-8')
-    if any(slug == 'baumregeln' for slug, _ in exams):
-        raise ValueError('Exam filename baumregeln.json is reserved for the reference page')
+    glossary = render_glossary(json.loads(
+        (ROOT / 'web/glossar.json').read_text(encoding='utf-8')))
     output_dir.mkdir(parents=True, exist_ok=True)
     for slug, exam, content in pages:
         (output_dir / f'{slug}.html').write_text(content, encoding='utf-8')
     (output_dir / 'index.html').write_text(index, encoding='utf-8')
     (output_dir / 'baumregeln.html').write_text(reference, encoding='utf-8')
-    print(f'Built {len(pages)} exam(s), index and Baumregeln reference in {output_dir}')
+    (output_dir / 'glossar.html').write_text(glossary, encoding='utf-8')
+    print(f'Built {len(pages)} exam(s), index, Baumregeln and glossary in {output_dir}')
 
 
 def main():

@@ -20,6 +20,28 @@ second. It is an unofficial study aid, not a statement about permitted exam mate
 Build it with the same command below; no course PDFs or external resources
 are needed.
 
+## Glossary
+
+The overview also links to **Glossar · Logik I** (`site/glossar.html`), a
+standalone German reference built from `web/glossar.json`. All terms,
+definitions, notes and lecture/slide sources are rendered as escaped plain
+text and remain readable without JavaScript. It covers lectures 01–11,
+including PDF slides not shown in class: paraphrased study summaries rather
+than official definitions, with some original pedagogical examples. No
+original PDFs are required. Source lists such as `03:15, 17, 19; 10:19` remain
+plain text, never links to private course files. Optional offline search covers
+terms, definitions and sources, including German umlaut spellings (ä/ae,
+ö/oe, ü/ue, ß/ss). Combine it with the topic selector; counts, an empty state
+and a reset button make active filters visible. Print / PDF always includes
+**all entries**, even with active filters, with repeated table headers on A4.
+The page links back to the overview and Baumregeln; no external assets are needed.
+
+The source is an array of sections with unique kebab-case `id`, `title`, an
+optional nonempty `note`, and a nonempty `entries` array. Each entry requires
+nonempty `term`, `definition` and `source` strings (e.g. `09:15–16`). The
+builder validates the glossary before writing any output. Exam filenames
+`glossar.json`, `baumregeln.json` and `index.json` are reserved.
+
 ## Original mock exams
 
 - `exams/mock-01.json` → `site/mock-01.html`: a **30-minute** German short mock
@@ -330,6 +352,9 @@ protocol (no Selenium or driver install), a disposable profile, synthetic
 answers/notes and actual file downloads. It removes its temporary files and
 never uses the private learning log. It checks both course sheets, note locking,
 first submissions/corrections, reset/reload, and export before/after grading.
+It also checks glossary search, umlaut spellings, clearing, topics, empty state,
+reset, desktop/mobile overflow and A4 printing with active filters (including
+computed print CSS that restores every glossary row).
 The builder validates question data before writing pages and escapes embedded
 JSON so question text cannot break out of its script element.
 

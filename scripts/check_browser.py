@@ -14,8 +14,132 @@ import socket
 import subprocess
 import tempfile
 import time
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def check_glossary(command, js, site):
+    """Exercise the published glossary, including print rules with active filters."""
+    sections = json.loads((ROOT / 'web/glossar.json').read_text(encoding='utf-8'))
+    entries = [entry for section in sections for entry in section['entries']]
+    total = len(entries)
+
+    def fold(text):
+        text = ''.join(char for char in unicodedata.normalize('NFD', text.lower())
+                       if not unicodedata.combining(char))
+        for original, replacement in [('ae', 'a'), ('oe', 'o'), ('ue', 'u'), ('ß', 'ss')]:
+            text = text.replace(original, replacement)
+        return text
+
+    def matching(query, candidates=entries):
+        words = fold(query).split()
+        return sum(all(word in fold(' '.join(entry[field] for field in
+                                              ('term', 'definition', 'source')))
+                       for word in words) for entry in candidates)
+
+    def search(query):
+        js('const input = document.getElementById("glossary-search");'
+           f'input.value = {json.dumps(query)};'
+           'input.dispatchEvent(new Event("input", {bubbles: true}));')
+
+    def visible():
+        return js('return [...document.querySelectorAll(".glossary-row")].filter('
+                  'row => !row.hidden && !row.closest("section").hidden).length;')
+
+    glossary_url = js('return document.querySelector("a[href=\\"glossar.html\\"]").href;')
+    assert glossary_url == (site / 'glossar.html').as_uri()
+    command('WebDriver:Navigate', {'url': glossary_url})
+    assert js('return document.title;') == 'Logik I · Glossar'
+    assert js('return !document.getElementById("glossary-controls").hidden;')
+    assert visible() == total
+    assert js('return document.querySelectorAll(".glossary-section").length;') == len(sections)
+    for width in (1280, 375, 320):
+        command('WebDriver:SetWindowRect', {'width': width, 'height': 850})
+        assert js('return document.documentElement.scrollWidth <= innerWidth;')
+        assert js('return [...document.querySelectorAll("input, select, button")].every(el => {'
+                  'const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });')
+    queries = [entries[0][field] for field in ('term', 'definition', 'source')]
+    queries += [entries[0]['term'].upper(), '  ' + entries[0]['term'] + '  ',
+                entries[0]['term'] + ' ' + entries[0]['source']]
+    # Test ASCII umlaut/ß spellings on real data rather than assuming a fixed term.
+    for pattern in ('[\\w]*[äöüÄÖÜ][\\w]*', '[\\w]*ß[\\w]*'):
+        word = re.search(pattern, ' '.join(' '.join(entry.values()) for entry in entries))
+        if word:
+            transliterated = word[0].lower()
+            for original, replacement in [('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')]:
+                transliterated = transliterated.replace(original, replacement)
+            queries.extend([transliterated.upper(), fold(word[0])])
+    for query in queries:
+        # Search inputs are single-line; use the text a user can actually enter.
+        query = ' '.join(query.split())
+        search(query)
+        assert visible() == matching(query), f'Glossary search failed for {query!r}'
+        assert visible() > 0
+    # Clearing the native search field must restore all entries without resetting topics.
+    search('')
+    assert visible() == total
+    for section in sections:
+        js('const topic = document.getElementById("glossary-topic");'
+           f'topic.value = {json.dumps(section["id"])};'
+           'topic.dispatchEvent(new Event("change", {bubbles: true}));')
+        assert visible() == len(section['entries'])
+        assert js('return document.getElementById("glossary-status").textContent;').startswith(
+            f'{len(section["entries"])} von {total} Begriffen')
+        search(entries[0]['source'])
+        assert visible() == matching(entries[0]['source'], section['entries'])
+        search('')
+    search('__keine_glossar_treffer_769241__')
+    assert visible() == 0
+    assert js('return !document.getElementById("glossary-empty").hidden;')
+    assert js('return document.getElementById("glossary-status").textContent;').startswith('0 von ')
+    assert js('return [...document.getElementById("glossary-topic").options].every('
+              'option => option.textContent.endsWith("(0)"));')
+    # Apply the real print declarations to the DOM to inspect their computed effect.
+    # Firefox WebDriver Print below separately exercises actual paginated A4 output.
+    command('WebDriver:SetWindowRect', {'width': 1280, 'height': 850})
+    js('''
+      const printRules = [...document.styleSheets].flatMap(sheet => [...sheet.cssRules])
+        .filter(rule => rule.type === CSSRule.MEDIA_RULE && rule.conditionText === 'print')
+        .flatMap(rule => [...rule.cssRules].map(child => child.cssText)).join('\\n');
+      const style = document.createElement('style');
+      style.id = 'smoke-print-style'; style.textContent = printRules;
+      document.head.append(style);
+    ''')
+    assert js('return [...document.querySelectorAll(".glossary-row")].filter('
+              'row => row.getClientRects().length > 0).length;') == total
+    assert js('return [...document.querySelectorAll(".glossary-section")].filter('
+              'section => section.getClientRects().length > 0).length;') == len(sections)
+    assert js('''
+      return [...document.querySelectorAll('.glossary-row, .glossary-section')]
+        .every(el => getComputedStyle(el).display !== 'none') &&
+        [...document.querySelectorAll('.glossary-row')].every(el => el.getClientRects().length > 0) &&
+        [...document.querySelectorAll('.glossary-controls, .overview-nav, #glossary-status, #glossary-empty')]
+          .every(el => getComputedStyle(el).display === 'none') &&
+        [...document.querySelectorAll('thead')]
+          .every(el => getComputedStyle(el).display === 'table-header-group') &&
+        document.documentElement.scrollWidth <= innerWidth;
+    ''')
+    js('document.getElementById("smoke-print-style").remove();')
+    assert visible() == 0  # Print must not clear the user's filters.
+    printed = command('WebDriver:Print', {
+        'page': {'width': 21, 'height': 29.7},
+        'margin': {'top': 1.4, 'bottom': 1.4, 'left': 1.4, 'right': 1.4},
+        'shrinkToFit': False})
+    pdf = base64.b64decode(printed['value'])
+    assert pdf.startswith(b'%PDF-')
+    assert len(re.findall(rb'/Type\s*/Page\b', pdf)) >= 1
+    assert visible() == 0
+    js('document.getElementById("glossary-reset").click();')
+    assert visible() == total
+    assert js('return document.getElementById("glossary-empty").hidden;')
+    assert js('return document.getElementById("glossary-search").value;') == ''
+    assert js('return document.getElementById("glossary-topic").value;') == ''
+    assert js('return document.activeElement.id;') == 'glossary-search'
+    assert js('return document.querySelector("a[href=\\"baumregeln.html\\"]").href;') == (
+        site / 'baumregeln.html').as_uri()
+    command('WebDriver:Navigate', {'url': js('return document.querySelector("nav a").href;')})
+    assert js('return document.title;') == 'Logik I · Übungsübersicht'
 
 
 def check():
@@ -130,6 +254,7 @@ def check():
                 overview_url = js("return document.querySelector('nav a').href;")
                 command('WebDriver:Navigate', {'url': overview_url})
                 assert js("return document.title;") == 'Logik I · Übungsübersicht'
+                check_glossary(command, js, site)
                 command('WebDriver:Navigate', {'url': (site / 'template.html').as_uri()})
                 # Help is a top-layer popover: opening it must not reflow the exam.
                 for width in (1280, 375, 320):
@@ -240,7 +365,9 @@ def check():
                     assert exported['exam']['id'] == slug
                     assert all(q['task_families'] and q['topics']
                                for q in exported['attempt']['current_draft']['questions'])
-                print('Firefox file://: responsive Baumregeln and two-page A4 print, '
+                print('Firefox file://: glossary search, umlauts, clear, topics, empty state, '
+                      'reset, mobile layout and complete filtered-page A4 print; '
+                      'responsive Baumregeln and two-page A4 print, '
                       'stable desktop/mobile popover, dismissal, focus, '
                       'notes, locking, feedback, first submission, corrections, '
                       'real JSON downloads, reset, reload and both course sheets passed.')
