@@ -33,6 +33,11 @@
   Ungültigkeit vorwegnehmen, wenn dies selbst zu erkennen ist.
 - Aufgabeninhalt, Antwortoptionen und Schlüssel bei reinen Sprachänderungen
   unverändert lassen. Kursblatt-Transkriptionen nicht stilistisch umschreiben.
+- Vorhandene Tests wiederverwenden und die Testsuite klein halten. Neue Tests
+  nur ergänzen, wenn sie ausdrücklich verlangt werden oder eine konkrete,
+  bisher ungeprüfte Regression abfangen. Für Mock Exams die gemeinsame Datei
+  `tests/test_mock_content.py` nutzen. Wortlaut, genaue Quellenangaben und
+  Beweisformat bei der Quellenprüfung kontrollieren.
 - Prüfen: `python3 -m unittest discover -s tests -v`,
   `node --test tests/grading.test.cjs`, `python3 scripts/build.py`.
   `site/` wird generiert und bleibt ignoriert; keine PDFs oder privaten
