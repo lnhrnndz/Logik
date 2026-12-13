@@ -241,7 +241,7 @@ def render_index(exams):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logik I · Übungsübersicht</title><style>{css}</style></head>
 <body><main><header><p class="eyebrow">Logik I · Selbststudium</p>
-<h1>Logik üben. Schritt für Schritt.</h1>
+<h1>Logik üben. </h1>
 <p>Wähle ein Übungsblatt oder ein Mock Exam. Bearbeite die Aufgaben in deinem
 Tempo und werte deine Antworten direkt im Browser aus.</p>
 <p class="rules">Automatische Punkte zählen nur für Auswahlaufgaben.
@@ -252,7 +252,7 @@ Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizie
 <h2 id="reference">Nachschlagen</h2>
 <p><a href="glossar.html">Glossar · Logik I</a> —
 Begriffe und Definitionen mit Vorlesungsquellen, durchsuchbar und nach Themen filterbar.
-Offline lesbar; beim Drucken wird immer das vollständige Glossar ausgegeben.</p>
+Offline lesbar. </p>
 <p><a href="baumregeln.html">Baumregeln kompakt · AL &amp; PL</a> —
 Kompakte Regeltabellen: α/β und AB/EB auf Seite 1, formale Schreibweise auf Seite 2.
 Auch einzeln offline nutzbar.</p>
