@@ -31,6 +31,16 @@ class Mock01Tests(unittest.TestCase):
         for q in written:
             self.assertFalse({'points', 'correct', 'options'} & q.keys())
 
+    def test_mock_exams_use_course_consequence_notation(self):
+        for path in sorted((ROOT / 'exams').glob('mock-*.json')):
+            with self.subTest(exam=path.name):
+                text = path.read_text(encoding='utf-8')
+                exam = json.loads(text)
+                self.assertNotIn('⊨', json.dumps(exam, ensure_ascii=False))
+                self.assertTrue(any('⇒' in option
+                                    for q in exam['questions']
+                                    for option in q.get('options', [])))
+
     def test_consequence_key_by_exhaustion(self):
         cases = [
             (lambda p, q: p and not p, lambda p, q: q),

@@ -14,10 +14,10 @@
       "points": 2,
       "prompt": "Welche der nachstehenden Aussagen sind richtig, welche nicht?",
       "options": [
-        "{p, ¬p} ⊨ q.",
-        "Wenn Γ ⊨ q, dann ist Γ erfüllbar.",
-        "{p → q, ¬q} ⊨ ¬p.",
-        "{p → q, ¬p} ⊨ ¬q."
+        "{p, ¬p} ⇒ q.",
+        "Wenn Γ ⇒ q, dann ist Γ erfüllbar.",
+        "{p → q, ¬q} ⇒ ¬p.",
+        "{p → q, ¬p} ⇒ ¬q."
       ],
       "correct": [true, false, true, false],
       "solution": "1: Wahr, es gibt keine Bewertung, die beide widersprüchlichen Prämissen wahr macht; also keine Gegenbewertung. 2: Falsch, etwa Γ = {p, ¬p}. 3: Wahr (modus tollens): Bei q = f kann p → q nur wahr sein, wenn p = f. 4: Falsch: p = f, q = w macht beide Prämissen wahr und ¬q falsch.",

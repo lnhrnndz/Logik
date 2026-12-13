@@ -14,9 +14,9 @@
       "points": 2,
       "prompt": "Welche der nachstehenden Aussagen sind richtig, welche nicht?",
       "options": [
-        "Ist Γ konsistent und Γ ⊨ p, dann ist Γ ∪ {¬p} konsistent.",
-        "Für jede Formelmenge Γ gilt Γ ⊨ (p ∨ ¬p).",
-        "Aus Γ ⊨ p folgt Γ ∪ {q} ⊨ p.",
+        "Ist Γ konsistent und Γ ⇒ p, dann ist Γ ∪ {¬p} konsistent.",
+        "Für jede Formelmenge Γ gilt Γ ⇒ (p ∨ ¬p).",
+        "Aus Γ ⇒ p folgt Γ ∪ {q} ⇒ p.",
         "Jede Teilmenge einer konsistenten Formelmenge ist konsistent."
       ],
       "correct": [false, true, true, true],

@@ -194,6 +194,9 @@ sind getrennt: Kprim ist ein Format, keine eigene logische Fähigkeit.
 
 ### Syntax und Formelklassifikation
 
+- Folgerungsbeziehungen mit `⇒` statt `⊨` schreiben, wie auf Blatt 08,
+  S. 1, A3 (Originalseite visuell geprüft). `Γ ⇒ A` bezeichnet die logische
+  Folgerung; `→` bleibt der Junktor innerhalb einer AL-/PL-Formel.
 - Bindungsstärke in AL: **¬, ∧, ∨, →, ↔**, von stark nach schwach.
   Quelle: Vorlesung 05, S. 8, visuell geprüft.
 - Quantoren binden stärker als alle Junktoren. Offene, geschlossene und reine
