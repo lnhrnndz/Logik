@@ -108,8 +108,13 @@ invalidate grading, and the next copy includes the updated notes.
 
 The **Mit KI durchgehen** link next to the JSON download opens a floating help
 panel without moving the toolbar or exam. Close it with **Schließen**, Escape,
-or a click outside. It includes a suggested prompt to review one exercise at a
-time and pause for questions. Attach the saved exam HTML alongside the JSON:
+or a click outside. **Prompt kopieren** copies the suggested review instructions;
+if clipboard access fails, a read-only text box allows manual copying. The prompt
+asks the AI to proceed in order and pause after each subtask with an incorrect
+initial answer or correction, or any before/after note, until you ask questions
+or say “Weiter”. Subtasks without errors or notes can be reviewed consecutively.
+Initial answers remain distinct from corrections, and written work stays
+unassessed. Attach the saved exam HTML alongside the JSON:
 the result file contains answers and grading history, not question text or keys.
 
 ## Results → private learning log → next exam (manual)

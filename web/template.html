@@ -66,11 +66,19 @@
         in einen KI-Chat hoch. Der JSON-Export enthält deine Antworten und Bewertungen,
         aber nicht die Aufgabentexte und Lösungsschlüssel.</p>
       <p>Zum Beispiel mit diesem Prompt:</p>
-      <blockquote>Gehen wir die Aufgaben einzeln der Reihe nach durch. Nutze die beigefügte
-        Prüfungsseite und meine JSON-Ergebnisse. Gib mir zu jeder Aufgabe Feedback zu meiner
-        Antwort und erkläre mögliche Fehler. Unterscheide meine erste Abgabe von späteren
-        Korrekturen; offene Aufgaben sind noch nicht bewertet. Behandle zunächst nur die erste
-        Aufgabe und warte danach auf meine Fragen oder mein „Weiter“, bevor du fortfährst.</blockquote>
+      <blockquote id="export-help-prompt">Gehen wir die Aufgaben und ihre Teilaufgaben einzeln
+        der Reihe nach durch. Nutze die beigefügte Prüfungsseite und meine JSON-Ergebnisse.
+        Gib mir zu jeder Teilaufgabe Feedback zu meiner Antwort und erkläre mögliche Fehler.
+        Unterscheide meine erste Abgabe von späteren Korrekturen; offene Aufgaben sind noch
+        nicht bewertet. Beginne mit der ersten Aufgabe. Halte nach jeder Teilaufgabe an,
+        bei der meine erste Abgabe oder eine spätere Korrektur falsch war oder zu der ich
+        eine Vorab- oder Nachher-Notiz hinterlegt habe. Warte dann auf meine Fragen oder
+        mein „Weiter“, bevor du die nächste Teilaufgabe behandelst. Teilaufgaben ohne Fehler
+        und ohne Notizen darfst du direkt nacheinander besprechen.</blockquote>
+      <button type="button" id="copy-export-prompt" class="secondary">Prompt kopieren</button>
+      <p id="copy-export-prompt-status" class="muted" role="status"></p>
+      <textarea id="copy-export-prompt-fallback" rows="8" readonly hidden
+        aria-label="Prompt zum manuellen Kopieren"></textarea>
       <p class="muted">Die Datei enthält auch deine persönlichen Antworten und Notizen.
         Prüfe sie vor dem Teilen. Hier wird nichts automatisch an eine KI gesendet.</p>
     </aside>

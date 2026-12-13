@@ -165,6 +165,24 @@
   document.getElementById('title').textContent = exam.title;
   document.getElementById('description').textContent = exam.description || '';
 
+  const promptCopyButton = document.getElementById('copy-export-prompt');
+  const promptCopyStatus = document.getElementById('copy-export-prompt-status');
+  const promptCopyFallback = document.getElementById('copy-export-prompt-fallback');
+  promptCopyButton.addEventListener('click', async () => {
+    const text = document.getElementById('export-help-prompt').textContent.replace(/\s+/g, ' ').trim();
+    promptCopyFallback.value = text;
+    promptCopyFallback.hidden = false;
+    promptCopyStatus.textContent = 'Bitte den Prompt im Textfeld auswählen und kopieren.';
+    try {
+      await navigator.clipboard.writeText(text);
+      promptCopyStatus.textContent = 'Prompt kopiert! In deinen KI-Chat einfügen.';
+      promptCopyFallback.hidden = true;
+    } catch {
+      promptCopyFallback.focus();
+      promptCopyFallback.select();
+    }
+  });
+
   exam.questions.forEach((question, index) => {
     const q = { ...question, type: question.type ?? 'kprim' };
     const card = element('fieldset', undefined, 'question');

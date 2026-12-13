@@ -228,7 +228,9 @@ test('UI grades independently, copies one exercise, supports whole grading and r
     return n;
   }
   const ids = Object.fromEntries(['exam-data', 'exam', 'result', 'questions', 'title',
-    'description', 'progress', 'attempt-status', 'restart', 'download-results', 'print']
+    'description', 'progress', 'attempt-status', 'restart', 'download-results', 'print',
+    'copy-export-prompt', 'copy-export-prompt-status', 'copy-export-prompt-fallback',
+    'export-help-prompt']
     .map(id => [id, node('div')]));
   ids['exam-data'].textContent = JSON.stringify({ ...exam, questions: [
     { id: 'a', type: 'single', prompt: 'A?', options: ['Yes', 'No'], correct: [0], solution: 'A' },
@@ -244,6 +246,28 @@ test('UI grades independently, copies one exercise, supports whole grading and r
     crypto: require('node:crypto').webcrypto, window: { confirm: () => true },
     navigator: { clipboard }
   });
+  const prompt = require('node:fs').readFileSync(
+    require.resolve('../web/template.html'), 'utf8').match(
+    /<blockquote id="export-help-prompt">([\s\S]*?)<\/blockquote>/)[1];
+  assert.match(prompt, /nach jeder Teilaufgabe an/);
+  assert.match(prompt, /erste Abgabe oder eine spätere Korrektur falsch/);
+  assert.match(prompt, /Vorab- oder Nachher-Notiz/);
+  assert.match(prompt, /offene Aufgaben sind noch\s+nicht bewertet/);
+  ids['export-help-prompt'].textContent = prompt;
+  await ids['copy-export-prompt'].fire('click');
+  assert.equal(copied.pop(), prompt.replace(/\s+/g, ' ').trim());
+  assert.match(ids['copy-export-prompt-status'].textContent, /kopiert/);
+  assert.equal(ids['copy-export-prompt-fallback'].hidden, true);
+  const writeText = clipboard.writeText;
+  for (const unavailable of [async () => { throw new Error('Clipboard blocked'); }, undefined]) {
+    clipboard.writeText = unavailable;
+    await ids['copy-export-prompt'].fire('click');
+    assert.equal(ids['copy-export-prompt-fallback'].hidden, false);
+    assert.equal(ids['copy-export-prompt-fallback'].selected, true);
+    assert.equal(ids['copy-export-prompt-fallback'].value, prompt.replace(/\s+/g, ' ').trim());
+    assert.match(ids['copy-export-prompt-status'].textContent, /auswählen und kopieren/);
+  }
+  clipboard.writeText = writeText;
   const [a, b, w] = ids.questions.children;
   const feedback = card => card.children.find(n => n.className === 'feedback');
   const solution = card => card.children.find(n => n.tag === 'details');
