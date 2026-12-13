@@ -262,6 +262,38 @@ Quellen: Blatt 08 mit Begleitblatt; Blatt 10 A3; Blatt 11 A14–15.
 10. Öffentliche Dokumente enthalten keine persönlichen Noten, Namen oder
     Lernbefunde. PDFs und Lernprofil bleiben lokal und ausserhalb des Website-Builds.
 
+### Kursnahe Aufgabenformulierungen
+
+- Nicht nur Thema und Aufgabenformat, sondern auch Wortwahl, Anrede und Umfang
+  des Arbeitsauftrags an den Kursunterlagen ausrichten. Vor dem Schreiben oder
+  Überarbeiten eine passende Originalaufgabe prüfen; bevorzugt deren sachlichen
+  Sie-Stil und etablierte Wendungen verwenden. Eigene Varianten nicht als
+  Originalprüfungsaufgaben ausgeben.
+- Das private Lernprofil steuert Auswahl und Schwierigkeit, nicht den Wortlaut
+  persönlicher Ermahnungen. Keine auf frühere individuelle Fehler zugeschnittenen
+  Warnungen oder Verbote in Aufgaben, Antwortoptionen oder Konventionen einbauen.
+  Solche Rückmeldungen gehören in Lösungen, Nachbesprechungen oder das Lernprofil.
+- Keine Lösungsschritte, Definitionen oder Erinnerungen ergänzen, die der Kurs
+  bei dieser Aufgabenart voraussetzt. Beispielsweise nicht die EB-Frische
+  vorsagen, die richtige Startmenge anmahnen oder einen offenen Ast ankündigen,
+  bevor die Gültigkeit geprüft wurde. Nötige Angaben wie Individuenbereich,
+  Symbolinterpretation, Stelligkeit und Antwortformat bleiben erhalten.
+- Fachliche Arbeitsaufträge sind keine persönlichen Fehlerhinweise: Wenn wie
+  auf Blatt 11 A14–15 ein Baumbeweis mit Zeilenherkunft und Regelangaben verlangt
+  wird, bleibt diese Anforderung ausdrücklich im Aufgabentext. Statt
+  «Verwenden Sie keine freien Äquivalenzumformungen anstelle von Baumregeln»
+  genügt ein kursüblicher Auftrag wie «Beweisen Sie im Baumkalkül …» mit der
+  verlangten Erläuterung.
+- Richtzeiten, Übungsstrategie und Entwurfsbegründungen gehören nicht in einzelne
+  Aufgaben. Vor Freigabe jede Aufgabe einschliesslich Optionen und Konventionen
+  darauf prüfen: Könnte dieser Wortlaut unabhängig vom persönlichen Lernverlauf
+  so oder ähnlich auf einem Kursblatt stehen? Lösungen separat gegenprüfen;
+  die sprachliche Straffung darf Aufgabeninhalt und Lösungsschlüssel nicht ändern.
+
+Formulierungsvorlagen: `exercises/exercise-11.pdf`, S. 1–2 (Kprim), S. 3
+(polnische Notation und Bewertungen), S. 5 (Formelarten), S. 6 (Baumkalkül).
+Diese Vorlagen belegen den Kursstil, nicht den Wortlaut einer künftigen Prüfung.
+
 ### Kurze Einleitungen auf Aufgabenseiten
 
 - Die Aufgaben stehen im Vordergrund; die Einleitung ist kein Handbuch.

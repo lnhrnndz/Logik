@@ -190,6 +190,12 @@ and content version; keys are not copied into result files.
 2. Replace its title, description, and questions. Use original practice questions
    based on the course topics, verify each answer, and record source references.
    Student submissions may contain mistakes; use official solutions to check.
+   Match the course's wording, formal address and scope of instructions, not
+   just its topics. Personal weaknesses may guide task selection, but must not
+   appear as tailored warnings, prohibitions or hints in exam text. Keep such
+   feedback in solutions or review notes; retain genuine course requirements
+   such as explaining tableau lines and rules. Check every prompt against a
+   comparable original task; see the [wording policy](docs/exam-blueprint.md#kursnahe-aufgabenformulierungen).
 3. Run the tests and builder. Share `site/mock-01.html`.
 
 Keep introductions short: at most two sentences / 40 words in `description`,

@@ -3,8 +3,8 @@
   "title": "Logik I · Mock Exam 02",
   "duration_minutes": 30,
   "aids": "Ohne Hilfsmittel",
-  "conventions": "Klassische Aussagenlogik (AL). Bindungsstärke von stark nach schwach: ¬, ∧, ∨, →, ↔. Adjunktion (∨) ist inklusiv; ausschliessendes Oder wird ausdrücklich benannt. Keine allgemeine Assoziativitätsregel für gleich starke Junktoren voraussetzen. w = wahr, f = falsch. Γ ⊨ A heisst: Jede Bewertung, die alle Formeln aus Γ wahr macht, macht auch A wahr. Teilformeln werden als verschiedene Formeln, nicht nach Vorkommnissen gezählt; die Gesamtformel zählt mit.",
-  "description": "Neues 30-Minuten-Mock zu Grundlagen und Aussagenlogik (AL), ohne Prädikatenlogik oder Quantoren. Eigene kursnahe Aufgaben, keine Blattabschrift und keine offizielle Prüfung. Richtzeit: 14 Minuten für Aufgaben 1–9, 16 Minuten für Aufgaben 10–12. Automatisch maximal 18 Punkte: Kprim mit vier richtigen Urteilen volle, mit drei halbe, sonst null Punkte; SC/MC nur bei exakt richtiger Auswahl volle Punkte (Übungsregel). Schriftliche Aufgaben werden separat manuell beurteilt und zählen nicht zum automatischen Total. Keine 100-Punkte-Simulation oder Bestehensprognose. Lösungen erst nach dem eigenen Versuch öffnen; Richtzeiten und Aufgabenverteilung sind Entwurfsentscheidungen.",
+  "conventions": "Klassische Aussagenlogik (AL). Bindungsstärke von stark nach schwach: ¬, ∧, ∨, →, ↔. w = wahr, f = falsch.",
+  "description": "Schwerpunkt: Grundlagen und Aussagenlogik (AL), ohne Prädikatenlogik oder Quantoren.",
   "questions": [
     {
       "id": "folgerung-grundlagen",
@@ -12,7 +12,7 @@
       "task_families": ["F01-consequence"],
       "topics": ["T-entailment", "T-consistency"],
       "points": 2,
-      "prompt": "Beurteile die Aussagen über klassische AL. Eine Formelmenge ist konsistent, wenn eine Bewertung alle ihre Formeln wahr macht.",
+      "prompt": "Welche der nachstehenden Aussagen sind richtig, welche nicht?",
       "options": [
         "Ist Γ konsistent und Γ ⊨ p, dann ist Γ ∪ {¬p} konsistent.",
         "Für jede Formelmenge Γ gilt Γ ⊨ (p ∨ ¬p).",
@@ -29,7 +29,7 @@
       "task_families": ["F02-syntax-classification", "F03-subformulas"],
       "topics": ["T-wellformedness", "T-main-operator", "T-precedence"],
       "points": 2,
-      "prompt": "p, q und r sind Satzbuchstaben. Beurteile die Aussagen unter den angegebenen Klammerkonventionen.",
+      "prompt": "p, q und r sind Satzkonstanten. Welche der nachstehenden Aussagen sind richtig, welche nicht?",
       "options": [
         "Der Hauptjunktor von ¬p ∨ q → r ist →.",
         "Der Hauptjunktor von ¬(p ∨ q) ist ∨.",
@@ -46,7 +46,7 @@
       "task_families": ["F03-subformulas"],
       "topics": ["T-subformula", "T-immediate-subformula"],
       "points": 2,
-      "prompt": "MC: Wähle alle richtigen Aussagen zu F = (p ∧ q) ↔ ¬(p ∧ q).",
+      "prompt": "MC: Welche der nachstehenden Aussagen über die Formel F = (p ∧ q) ↔ ¬(p ∧ q) sind richtig? Kreuzen Sie alle richtigen Aussagen an.",
       "options": [
         "F hat genau fünf verschiedene Teilformeln.",
         "p und q sind die unmittelbaren Teilformeln von F.",
@@ -63,7 +63,7 @@
       "task_families": ["F04-polish"],
       "topics": ["T-prefix-notation", "T-parsing"],
       "points": 2,
-      "prompt": "SC: Welche Präfixfolge entspricht ¬(p → q) ∨ (r ∧ p)? N = ¬, K = ∧, A = ∨, M = →; N hat ein Argument, die übrigen Operatoren je zwei.",
+      "prompt": "SC: Welche der nachstehenden Formeln gibt ¬(p → q) ∨ (r ∧ p) in polnischer Notation wieder? N, K, A und M stehen für Negation, Konjunktion, Adjunktion und materiales Konditional.",
       "options": ["NAMpqKrp", "AMNpqKrp", "ANMpqKrp", "ANMpKqrp"],
       "correct": [2],
       "solution": "Der Hauptoperator ist A. Sein erstes Argument ¬(p → q) wird zu NMpq, sein zweites (r ∧ p) zu Krp. Zusammen: ANMpqKrp. NAMpqKrp negiert dagegen die ganze Adjunktion; AMNpqKrp negiert nur p im Konditional. ANMpKqrp steht für ¬(p → (q ∧ r)) ∨ p.",
@@ -75,7 +75,7 @@
       "task_families": ["F05-valuations"],
       "topics": ["T-boolean-extension", "T-truth-functions"],
       "points": 2,
-      "prompt": "Jede Zeile ist ein eigener Fall: Lassen sich die beiden Wertvorgaben gemeinsam zu einer booleschen Bewertung erweitern?",
+      "prompt": "Welche der nachstehenden Bewertungen b können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden, welche nicht? Jede Antwortoption gibt eine Bewertung vor.",
       "options": [
         "b(p ↔ q) = w und b(p ∨ q) = f.",
         "b(p → q) = f und b(q) = w.",
@@ -92,7 +92,7 @@
       "task_families": ["F01-consequence"],
       "topics": ["T-equivalence"],
       "points": 2,
-      "prompt": "MC: Welche Formeln sind logisch äquivalent zu ¬(p → q)?",
+      "prompt": "MC: Welche der nachstehenden Formeln sind logisch äquivalent zu ¬(p → q)? Kreuzen Sie alle zutreffenden Formeln an.",
       "options": ["p ∧ ¬q", "¬p ∨ q", "¬(¬p ∨ q)", "q → p"],
       "correct": [0, 2],
       "solution": "¬(p → q) ist genau bei p = w und q = f wahr. Genau dieselbe Wahrheitsbedingung haben p ∧ ¬q und ¬(¬p ∨ q). ¬p ∨ q ist dagegen zum unnegierten Konditional äquivalent. q → p ist etwa bei p = q = w wahr, die Zielformel dort falsch.",
@@ -104,7 +104,7 @@
       "task_families": ["F06-formalization"],
       "topics": ["T-al-translation"],
       "points": 2,
-      "prompt": "MC: p: Der Server ist erreichbar. q: Das Netzwerk funktioniert. Welche Formeln geben genau wieder: ‚Der Server ist nur dann erreichbar, wenn das Netzwerk funktioniert‘?",
+      "prompt": "MC: Welche der nachstehenden Formeln geben die logische Struktur des Satzes ‚Der Server ist nur dann erreichbar, wenn das Netzwerk funktioniert‘ wieder? p: Der Server ist erreichbar. q: Das Netzwerk funktioniert. Kreuzen Sie alle zutreffenden Formeln an.",
       "options": ["q → p", "p → q", "¬q → ¬p", "p ↔ q"],
       "correct": [1, 2],
       "solution": "Das funktionierende Netzwerk ist eine notwendige Bedingung für die Erreichbarkeit: p → q. Die Kontraposition ¬q → ¬p ist äquivalent. q → p behauptet umgekehrt eine hinreichende Bedingung. Das Bikonditional ist stärker: Es schliesst den mit dem Satz verträglichen Fall p = f, q = w aus.",
@@ -116,7 +116,7 @@
       "task_families": ["F07-arguments"],
       "topics": ["T-valid-patterns", "T-fallacies", "T-counterexample"],
       "points": 2,
-      "prompt": "Ist der jeweilige Schluss logisch gültig? Jede Zeile ist ein eigener Fall.",
+      "prompt": "Welche der nachstehenden Schlüsse sind gültig, welche nicht?",
       "options": [
         "p ∨ q; ¬p; also q.",
         "p → q; q; also p.",
@@ -133,7 +133,7 @@
       "task_families": ["F12-puzzles"],
       "topics": ["T-knights-knaves", "T-constraint-reasoning"],
       "points": 2,
-      "prompt": "Auf einer Insel ist jede Person entweder Ritter (alle ihre Aussagen sind wahr) oder Schurke (alle ihre Aussagen sind falsch). A sagt genau einen Satz: ‚Ich bin ein Schurke, oder B ist ein Ritter.‘ Das Oder ist inklusiv. B sagt nichts. Welche Aussagen folgen aus diesen Angaben?",
+      "prompt": "Jeder Bewohner einer Insel ist entweder ein Ritter oder ein Schurke. Alles, was Ritter sagen, ist wahr. Alles, was Schurken sagen, ist falsch. A behauptet: ‚Ich bin ein Schurke, oder B ist ein Ritter.‘ B sagt nichts. Welche der nachstehenden Aussagen folgen aus diesen Angaben, welche nicht?",
       "options": [
         "A ist ein Schurke.",
         "B ist ein Ritter.",
@@ -149,7 +149,7 @@
       "type": "open",
       "task_families": ["F06-formalization", "F07-arguments"],
       "topics": ["T-al-translation", "T-symbol-interpretation", "T-counterexample"],
-      "prompt": "Richtzeit: 5 Minuten. Formalisiere das Argument in AL, gib die Interpretation aller Satzbuchstaben an und prüfe seine Gültigkeit. Bei Ungültigkeit: Gib eine Gegenbewertung an und erkläre sie in Worten.\n‚Wenn ich die Prüfung bestehe, feiere ich. Wenn ich feiere, bleibe ich lange wach. Ich bleibe lange wach. Also bestehe ich die Prüfung.‘",
+      "prompt": "Formalisieren Sie den nachstehenden Schluss in AL und geben Sie die Interpretation aller verwendeten Satzkonstanten an. Prüfen Sie, ob der Schluss gültig ist. Falls nicht, geben Sie eine Gegenbewertung an und erläutern Sie diese in Worten.\n‚Wenn ich die Prüfung bestehe, feiere ich. Wenn ich feiere, bleibe ich lange wach. Ich bleibe lange wach. Also bestehe ich die Prüfung.‘",
       "solution": "p: Ich bestehe die Prüfung. q: Ich feiere. r: Ich bleibe lange wach. Prämissen: p → q, q → r, r. Konklusion: p. Der Schluss ist ungültig. Gegenbewertung: p = f, q = f, r = w. Beide Konditionale sind wegen falscher Vorderglieder wahr; r ist ebenfalls wahr, p aber falsch. In Worten: Ich bestehe nicht und feiere nicht, bleibe aber aus einem anderen Grund lange wach. Die Prämissen behaupten nicht, dass Bestehen die einzige mögliche Ursache langen Wachbleibens ist.\nManuelle Kontrolle (keine automatischen Punkte): vollständige Symbolinterpretationen, alle drei Prämissen, richtige Konklusion und eine Bewertung, die jede Prämisse wahr und die Konklusion falsch macht. Andere passende Gegenbewertungen sind zulässig.",
       "source": "Eigene Variation; Blueprint F06/F07; exercises/exercise-06.pdf A5, exercises/exercise-07.pdf A2–5 (relativ zu course-materials/)."
     },
@@ -158,7 +158,7 @@
       "type": "open",
       "task_families": ["F05-valuations", "F01-consequence"],
       "topics": ["T-truth-functions", "T-equivalence"],
-      "prompt": "Richtzeit: 5 Minuten. Erstelle eine vollständige Wahrheitstabelle für A = (p ∨ q) ∧ ¬(p ∧ q) und B = ¬(p ↔ q), mit sinnvollen Zwischenspalten. Sind A und B logisch äquivalent? Ist A eine Tautologie, eine Kontradiktion oder weder noch? Begründe aus der Tabelle.",
+      "prompt": "Erstellen Sie eine Wahrheitstabelle für die Formeln A = (p ∨ q) ∧ ¬(p ∧ q) und B = ¬(p ↔ q). Sind A und B logisch äquivalent? Ist A eine Tautologie, eine Kontradiktion oder weder noch? Begründen Sie Ihre Antworten anhand der Wahrheitstabelle.",
       "solution": "Spalten: p | q | p ∨ q | p ∧ q | ¬(p ∧ q) | A | p ↔ q | B\nw | w | w | w | f | f | w | f\nw | f | w | f | w | w | f | w\nf | w | w | f | w | w | f | w\nf | f | f | f | w | f | w | f\nA und B sind äquivalent, weil ihre Spalten in jeder Zeile übereinstimmen. Beide drücken ausschliessendes Oder aus. A ist weder Tautologie noch Kontradiktion: Es ist bei verschiedenen Werten von p und q wahr und bei gleichen Werten falsch.\nManuelle Kontrolle (keine automatischen Punkte): alle vier atomaren Bewertungen, korrekte Zwischenspalten, Vergleich der gesamten Ergebnisspalten und begründete Klassifikation. Andere Zeilenreihenfolgen sind zulässig.",
       "source": "Eigene Variation; Blueprint F05/F01; exercises/exercise-05.pdf A7, exercises/exercise-06.pdf A3 (relativ zu course-materials/)."
     },
@@ -167,7 +167,7 @@
       "type": "open",
       "task_families": ["F08-tableaux"],
       "topics": ["T-al-tableau", "T-proof-annotation"],
-      "prompt": "Richtzeit: 6 Minuten. Zeige mit einem vollständig erläuterten AL-Baum:\n{p ∨ q, p → r, q → r} ⊨ r.\nNummeriere die Zeilen, nenne Herkunft und Regel (α/β bzw. Negationsregel), und schliesse jeden Ast mit einem expliziten Widerspruchspaar. Setze die richtige Startmenge an; keine freien Äquivalenzumformungen statt Baumregeln.",
+      "prompt": "Beweisen Sie im Baumkalkül, dass r aus {p ∨ q, p → r, q → r} folgt. Erläutern Sie Ihren Beweis, indem Sie für jede Zeile angeben, aus welcher Zeile sie durch Anwendung welcher Regel gewonnen wird (α-Regel, β-Regel oder Negationsregel).",
       "solution": "Gemeinsamer Stamm:\n1. p ∨ q (Prämisse)\n2. p → r (Prämisse)\n3. q → r (Prämisse)\n4. ¬r (negierte Konklusion)\nβ-Entwicklung von 1:\nLinker Ast: 5L. p (1, β).\n  β-Entwicklung von 2 auf diesem Ast:\n  6LL. ¬p (2, β), geschlossen durch 5L/6LL.\n  6LR. r (2, β), geschlossen durch 4/6LR.\nRechter Ast: 5R. q (1, β).\n  β-Entwicklung von 3 auf diesem Ast:\n  6RL. ¬q (3, β), geschlossen durch 5R/6RL.\n  6RR. r (3, β), geschlossen durch 4/6RR.\nAlle vier Endäste sind geschlossen. Es gibt keine Bewertung, die alle Prämissen und die Negation der Konklusion wahr macht; die Folgerung gilt. Geschlossene Äste brauchen nicht weiterentwickelt zu werden.\nManuelle Kontrolle (keine automatischen Punkte): drei Prämissen und negierte Konklusion, korrekte Verzweigungen, vererbte Stammformeln, Regel-/Herkunftsangaben und tatsächliche Widerspruchspaare auf allen Endästen. Andere regelgerechte Entwicklungsreihenfolgen sind zulässig.",
       "source": "Eigene Variation; Blueprint F08; exercises/exercise-08.pdf A1–3 und AL-Baumkalkül-Begleitblatt S. 2–4 (relativ zu course-materials/)."
     }
