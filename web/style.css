@@ -64,7 +64,10 @@ footer { margin-top: 2.5rem; border-top: 1px solid #cbd4dd; padding-top: 1rem; }
 .exam-list { list-style: none; padding: 0; }
 .exam-card { background: white; border: 1px solid #cbd4dd; border-radius: .6rem;
   margin: 1rem 0; padding: 1.2rem; overflow-wrap: anywhere; }
-.exam-card h3 { font-size: 1.15rem; line-height: 1.4; margin: 0 0 .75rem; }
+.exam-card-heading { display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; margin-bottom: .75rem; }
+.exam-card h3 { min-width: 0; font-size: 1.15rem; line-height: 1.4; margin: 0; }
+.exam-duration { flex-shrink: 0; white-space: nowrap; color: #52606d; }
 .exam-counts { font-weight: 600; margin-bottom: .3rem; }
 .exam-start { display: inline-block; font-weight: 700; padding: .35rem 0; }
 .overview-nav { margin-bottom: 1.5rem; }

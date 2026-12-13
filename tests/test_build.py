@@ -146,13 +146,15 @@ class BuildTests(unittest.TestCase):
     def test_index_shows_duration_when_provided(self):
         self.exam['duration_minutes'] = 30
         index = builder.render_index([('mock-test', self.exam)])
-        self.assertIn('<p class="exam-counts">Dauer: 30 Minuten · ', index)
+        self.assertIn('</h3><span class="exam-duration">30 Min.</span></div>', index)
+        self.assertNotIn('<p class="exam-counts">30', index)
+        self.assertNotIn('Dauer:', index)
         self.exam['duration_minutes'] = 20
         index = builder.render_index([('mock-test', self.exam)])
-        self.assertIn('<p class="exam-counts">Dauer: 20 Minuten · ', index)
+        self.assertIn('</h3><span class="exam-duration">20 Min.</span></div>', index)
         del self.exam['duration_minutes']
         index = builder.render_index([('sheet-test', self.exam)])
-        self.assertNotIn('Dauer:', index)
+        self.assertNotIn('<span class="exam-duration">', index)
         self.assertNotIn('<p class="exam-counts"> · ', index)
 
     def test_card_summary_is_short_and_escaped(self):
