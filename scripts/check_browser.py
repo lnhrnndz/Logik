@@ -299,7 +299,7 @@ def check():
                 command('WebDriver:SetWindowRect', {'width': 1280, 'height': 850})
                 assert js("return document.querySelectorAll('.question').length;") == 4
                 # Two note fields and one AI-copy fallback per exercise, plus one written answer.
-                assert js("return document.querySelectorAll('textarea').length;") == 13
+                assert js("return document.querySelectorAll('#questions textarea').length;") == 13
                 assert js("return document.getElementById('notes-after-0').disabled;") is True
                 out = download()
                 assert out['attempt']['first_graded_submission'] is None
