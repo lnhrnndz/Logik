@@ -250,12 +250,12 @@ Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizie
 {''.join(sections)}
 <section aria-labelledby="reference">
 <h2 id="reference">Nachschlagen</h2>
-<p><a href="baumregeln.html">Baumregeln kompakt · AL &amp; PL</a> —
-Kompakte Regeltabellen: α/β und AB/EB auf Seite 1, formale Schreibweise auf Seite 2.
-Auch einzeln offline nutzbar.</p>
 <p><a href="glossar.html">Glossar · Logik I</a> —
 Begriffe und Definitionen mit Vorlesungsquellen, durchsuchbar und nach Themen filterbar.
 Offline lesbar; beim Drucken wird immer das vollständige Glossar ausgegeben.</p>
+<p><a href="baumregeln.html">Baumregeln kompakt · AL &amp; PL</a> —
+Kompakte Regeltabellen: α/β und AB/EB auf Seite 1, formale Schreibweise auf Seite 2.
+Auch einzeln offline nutzbar.</p>
 </section>
 <footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.
 Jede Aufgabenseite funktioniert auch einzeln offline: HTML-Datei speichern und öffnen.

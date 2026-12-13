@@ -107,6 +107,7 @@ class GlossaryTests(unittest.TestCase):
         self.assertIn('keine offiziellen Definitionen', page)
         self.assertIn('eigene Lernbeispiele', page)
         self.assertEqual(parsed.links, ['index.html', 'baumregeln.html'])
+        self.assertIn('href="baumregeln.html">Zu den Baumregeln →</a>', page)
         self.assertFalse(parsed.external)
         self.assertEqual(parsed.scripts, 1)
         self.assertNotIn('@@', page)
@@ -193,6 +194,7 @@ class GlossaryTests(unittest.TestCase):
             self.assertIn('href="glossar.html"', index)
             reference = (output / 'baumregeln.html').read_text()
             self.assertEqual(GlossaryParser(reference).links, ['index.html', 'glossar.html'])
+            self.assertIn('href="glossar.html">Zum Glossar →</a>', reference)
             for filename, page in [('index.html', index), ('glossar.html', glossary),
                                    ('baumregeln.html', reference)]:
                 parsed = GlossaryParser(page)

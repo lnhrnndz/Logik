@@ -96,7 +96,7 @@ class BuildTests(unittest.TestCase):
             links = list(dict.fromkeys(LinkParser(index).links))
             self.assertEqual(links, ['zukunft.html', 'mock-10.html', 'mock-2.html',
                                      'mock-1.html', 'sheet-2.html', 'sheet-10.html',
-                                     'baumregeln.html', 'glossar.html'])
+                                     'glossar.html', 'baumregeln.html'])
             self.assertLess(index.index('id="exams"'), index.index('id="sheets"'))
             self.assertNotIn('id="demo"', index)
             self.assertNotIn('template.html', index)
