@@ -1,0 +1,117 @@
+{
+  "id": "mock-03",
+  "title": "Logik I · Mock Exam 03",
+  "description": "Neue Kurzprüfung zu PL-Syntax, Quantoren, Formalisierung und Baumkalkül mit kurzen AL-Wiederholungen. Inoffizielle Übungsaufgaben mit Musterlösungen.",
+  "duration_minutes": 20,
+  "aids": "ohne Hilfsmittel",
+  "conventions": "Klassische AL/PL mit nichtleerem Individuenbereich. Bindungsstärke: Quantoren, ¬, ∧, ∨, →, ↔.",
+  "questions": [
+    {
+      "id": "pl-syntax",
+      "type": "kprim",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-wellformedness", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "P ist eine einstellige, R eine zweistellige Prädikatkonstante, a eine Individuenkonstante; x und y sind Variablen. Welche der nachstehenden Ausdrücke sind PL-Formeln, welche nicht?",
+      "options": [
+        "∃x∀x(Rxa ∧ Px)",
+        "∀x(Rxy → ∃a Pa)",
+        "∃y(Py ∧ Rya)",
+        "∀x(Px → Rax) ∧ Ra"
+      ],
+      "correct": [true, false, true, false],
+      "solution": "1: PL-Formel. Das innere ∀x bindet die x-Vorkommnisse; ∃x darf ohne gebundenes Vorkommnis bleiben. 2: Keine PL-Formel, denn a ist eine Individuenkonstante und darf nicht quantifiziert werden. 3: PL-Formel; P und R werden mit der vorgegebenen Stelligkeit verwendet. 4: Keine PL-Formel: Im rechten Konjunkt Ra fehlt das zweite Argument von R.",
+      "source": "Eigene Variation. Aufgabenstil: exercises/exercise-09.pdf S. 1, A1–2. Syntax und Lösung geprüft gegen lectures/lecture-09.pdf Folien 12–13 (F0–F3) und official-solutions/solution-09.pdf S. 1, A2. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "skopus-freie-variablen",
+      "type": "kprim",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-free-bound", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "Gegeben sei F = ∃x(Px ∧ ∀y Rxy) ∧ Ryx. P ist einstellig, R zweistellig. Welche der nachstehenden Aussagen sind richtig, welche nicht?",
+      "options": [
+        "Das x im linken Rxy ist frei.",
+        "Das y im rechten Ryx ist durch ∀y gebunden.",
+        "F ist eine offene Formel.",
+        "F ist eine reine Formel."
+      ],
+      "correct": [false, false, true, true],
+      "solution": "Im linken Rxy ist x durch ∃x und y durch ∀y gebunden. Beide Quantoren haben das rechte Konjunkt Ryx nicht im Skopus; dort sind y und x frei. F ist daher offen, aber rein: Sie enthält keine Individuenkonstanten. Reinheit und Geschlossenheit sind unterschiedliche Eigenschaften.",
+      "source": "Eigene Variation. Aufgabenstil: exercises/exercise-09.pdf S. 1, A3–4; exercises/exercise-11.pdf S. 2, A4. Lösung geprüft gegen lectures/lecture-09.pdf Folie 15 und official-solutions/solution-09.pdf S. 1, A3–4. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "negierte-existenzaussage",
+      "type": "single",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt: ¬∃x(Px ∧ ∀y(Rxy → Qy)). P und Q sind einstellig, R zweistellig.",
+      "options": ["Negierte Konjunktion", "Allaussage", "Existenzaussage", "Konditional"],
+      "correct": [1],
+      "solution": "Allaussage. Negierte Existenzaussagen werden im Kurs als Allaussagen klassifiziert. Die Konjunktion liegt innerhalb des Quantorenskopus und bestimmt nicht die Formelart des Ganzen. Semantisch besagt die Formel, dass kein Individuum die in der Klammer angegebene Eigenschaft hat.",
+      "source": "Eigene Variation. Aufgabenstil und Kursklassifikation geprüft gegen exercises/exercise-11.pdf S. 5, A12 und official-solutions/solution-11.pdf S. 5, A12(h); Allsatzregel für ¬∃ zusätzlich lectures/lecture-10.pdf Folie 4. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "folgerung-und-erfuellbarkeit",
+      "type": "kprim",
+      "task_families": ["F01-consequence", "F07-arguments"],
+      "topics": ["T-entailment", "T-consistency", "T-counterexample"],
+      "points": 2,
+      "prompt": "Welche der nachstehenden Aussagen sind richtig, welche nicht?",
+      "options": [
+        "Wenn Γ ⇒ (p ∧ ¬p), dann ist Γ unerfüllbar.",
+        "Wenn Γ unerfüllbar ist, dann ist jede Obermenge von Γ unerfüllbar.",
+        "Wenn eine Formel A aus einer Formel B folgt, dann folgt auch B aus A.",
+        "Wenn Γ ⇒ (p ∨ ¬p), dann ist Γ erfüllbar."
+      ],
+      "correct": [true, true, false, false],
+      "solution": "1: Wahr. Ein Modell von Γ müsste eine Kontradiktion erfüllen; ein solches Modell gibt es nicht. 2: Wahr. Ein Modell einer Obermenge wäre zugleich ein Modell von Γ. 3: Falsch. Setzen Sie A = p ∨ q und B = p. A folgt aus B, aber p = f, q = w zeigt, dass B nicht aus A folgt. 4: Falsch. Die Tautologie p ∨ ¬p folgt auch aus der unerfüllbaren Menge Γ = {q, ¬q}.",
+      "source": "Eigene Variation. Aufgabenstil: exercises/exercise-11.pdf S. 1–2, A3 und A5. Semantische Begründungen geprüft gegen official-solutions/solution-11.pdf S. 1–2, A3, A5 und A6. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "gemeinsame-bewertung",
+      "type": "kprim",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
+      "points": 2,
+      "prompt": "Welche der nachstehenden Bewertungen b können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden, welche nicht? Jede Antwortoption gibt eine Bewertung vor. w = wahr, f = falsch.",
+      "options": [
+        "b(p → q) = f und b(p ∨ q) = f.",
+        "b(p ↔ q) = f und b(p ∧ q) = f.",
+        "b(¬(p ∨ q)) = w und b(p → q) = w.",
+        "b(p ∧ q) = f und b(p ∨ q) = f und b(p ↔ q) = f."
+      ],
+      "correct": [false, true, true, false],
+      "solution": "1: Nein. Das falsche Konditional erzwingt p = w und q = f, also eine wahre Adjunktion. 2: Ja, etwa p = w, q = f. 3: Ja, p = q = f macht die negierte Adjunktion und das Konditional wahr. 4: Nein. Die falsche Adjunktion erzwingt p = q = f; dann ist das Bikonditional wahr. Pro Antwortoption ist eine gemeinsame atomare Bewertung erforderlich.",
+      "source": "Eigene Variation. Aufgabenstil und Lösungsschema geprüft gegen exercises/exercise-11.pdf S. 3, A9 und official-solutions/solution-11.pdf S. 3, A9 (gemeinsame boolesche Erweiterung). Schlüssel zusätzlich durch vollständige Aufzählung der vier atomaren Bewertungen geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "praefix-schreiben",
+      "type": "open",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
+      "prompt": "Geben Sie die Formel (p → ¬q) ∨ (r ∧ p) in polnischer Notation wieder. Verwenden Sie N, K, A und M als Junktorensymbole für Negation, Konjunktion, Adjunktion und materiales Konditional.",
+      "solution": "AMpNqKrp. Der Hauptjunktor ist A mit den Argumenten MpNq und Krp. MpNq steht für p → ¬q, Krp für r ∧ p. Die Reihenfolge der Argumente bleibt erhalten.",
+      "source": "Eigene Variation. Aufgabenstil und Notation geprüft gegen exercises/exercise-11.pdf S. 3, A8 und official-solutions/solution-11.pdf S. 2, A8. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "beratung-formalisieren",
+      "type": "open",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation", "T-quantifier-order"],
+      "prompt": "Geben Sie die prädikatenlogische Struktur der folgenden Sätze so detailliert wie möglich an. Der Individuenbereich sei auf Personen beschränkt. Geben Sie die Interpretation aller verwendeten Prädikat- und Individuenkonstanten an.\n(a) Jede forschende Person berät mindestens eine Person.\n(b) Es gibt eine Person, die nur forschende Personen berät.",
+      "solution": "Individuenbereich: Personen. Px: x forscht. Rxy: x berät y. Individuenkonstanten werden nicht benötigt.\n(a) ∀x(Px → ∃y Rxy).\n(b) ∃x∀y(Rxy → Py).\nIn (a) darf die beratene Person von der forschenden Person abhängen. In (b) steht die beratende Person unter einem Existenzquantor; jede von ihr beratene Person muss forschen. (b) verlangt nicht, dass überhaupt jemand beraten wird. Zum Beispiel erfüllt eine Person ohne Beratungskontakte die Bedingung. Äquivalente Formalisierungen mit vollständig angegebener Interpretation sind möglich. Die schriftliche Arbeit wird nicht automatisch bewertet.",
+      "source": "Eigene Variation. Aufgabenstil: exercises/exercise-09.pdf S. 3, A6. Lösungsnotation geprüft gegen official-solutions/solution-09.pdf S. 3–4, A6; geschachtelte All-/Existenzquantoren und notwendige Bedingung bei ‚nur‘ gegen official-solutions/solution-10.pdf S. 2–3, A2(b,d); Argumentreihenfolge gegen lectures/lecture-09.pdf Folie 12. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "pl-folgerungsbaum",
+      "type": "open",
+      "task_families": ["F08-tableaux"],
+      "topics": ["T-pl-tableau", "T-proof-annotation"],
+      "prompt": "Beweisen Sie im Baumkalkül, dass ∀x Qx aus {∀x(Px → Qx), ¬∃x ¬Px} folgt. P und Q sind einstellig. Erläutern Sie Ihren Beweis, indem Sie für jede Zeile angeben, aus welcher Zeile sie durch Anwendung welcher Regel gewonnen wird (α-Regel, β-Regel, AB oder EB).",
+      "solution": "1. ¬(((∀x(Px → Qx)) ∧ ¬∃x ¬Px) → ∀x Qx) (NdF)\n2. (∀x(Px → Qx)) ∧ ¬∃x ¬Px (1, α)\n3. ¬∀x Qx (1, α)\n4. ∀x(Px → Qx) (2, α)\n5. ¬∃x ¬Px (2, α)\n6. ¬Qa (3, EB; a neu auf dem Ast)\n7. ¬¬Pa (5, AB mit a)\n8. Pa (7, α)\n9. Pa → Qa (4, AB mit a)\nβ-Entwicklung von 9:\n10L. ¬Pa (9, β), linker Ast geschlossen durch 8/10L.\n10R. Qa (9, β), rechter Ast geschlossen durch 6/10R.\nBeide Äste sind geschlossen; die Folgerung gilt. Die negierte Allaussage in Zeile 3 wird direkt durch EB, die negierte Existenzaussage in Zeile 5 direkt durch AB entwickelt. Aus Zeile 7 wird die Doppelnegation durch α beseitigt. Andere Reihenfolgen dieser regelgerechten Entwicklungen sind möglich. Die schriftliche Arbeit wird nicht automatisch bewertet.",
+      "source": "Eigene Variation. Aufgabenstil: exercises/exercise-11.pdf S. 6, A14. Vollständiger Lösungsweg geprüft gegen lectures/lecture-08.pdf Folie 7 (α/β), lectures/lecture-10.pdf Folie 4 (direkte AB/EB-Regeln für negierte Quantoren) und official-solutions/solution-11.pdf S. 6–7, A14–15 (NdF, Zeilenherkunft, direkte Quantorenregeln). Die explizite α-Zeile zur Doppelnegation folgt Folie 7. Alle PDF-Pfade relativ zu course-materials/."
+    }
+  ]
+}

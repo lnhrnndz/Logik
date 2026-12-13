@@ -52,6 +52,13 @@ builder validates the glossary before writing any output. Exam filenames
   Newly authored practice, not a sheet transcription or a full 90-minute exam;
   the automatic subtotal is not an official grade.
 
+- `exams/mock-03.json` → `site/mock-03.html`: a new **20-minute** short
+  mock with five automatically graded questions (10 points) and three written
+  tasks. Covers PL syntax, scope, formula classification, consequence and
+  valuations, plus written Polish notation, formalization and a PL tableau.
+  Includes source-checked worked solutions; written work is assessed separately.
+  The retired Mock Exam 02 identifier is not reused.
+
 ## Transcribed course sheets
 
 - `exams/sheet-10.json` → `site/sheet-10.html`: exercise sheet 10, including
@@ -236,7 +243,7 @@ and content version; keys are not copied into result files.
    feedback in solutions or review notes; retain genuine course requirements
    such as explaining tableau lines and rules. Check every prompt against a
    comparable original task; see the [wording policy](docs/exam-blueprint.md#kursnahe-aufgabenformulierungen).
-3. Run the tests and builder. Share `site/mock-01.html`.
+3. Run the tests and builder. Share the matching `site/mock-NN.html`.
 
 Keep introductions short: at most two sentences / 40 words in `description`,
 and under 100 words in the expanded introduction (excluding title and controls).
