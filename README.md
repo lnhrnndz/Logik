@@ -66,6 +66,16 @@ builder validates the glossary before writing any output. Exam filenames
   valuations, plus written Polish notation, formalization and a PL tableau.
   Includes source-checked worked solutions; written work is assessed separately.
 
+- `exams/mock-04.json` → `site/mock-04.html`: a **90-minute** full mock
+  closely following all **15 exercise groups of Sheet 11**, with newly authored
+  variants rather than a transcription. Its 30 cards retain the same formats:
+  Kprim, subformula counting, four Polish-notation translations, four valuation
+  groups, three symbol interpretations, eight formula classifications and two
+  annotated PL tableau proofs. Includes source-checked worked solutions.
+  The 100-point practice design separates **50 automatic points** from
+  **50 written points for manual self-assessment**; the automatic subtotal is
+  not a full exam grade, and the timing and weights are not an exam prediction.
+
 ## Transcribed course sheets
 
 - `exams/sheet-10.json` → `site/sheet-10.html`: exercise sheet 10, including

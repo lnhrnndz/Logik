@@ -267,5 +267,59 @@ class Mock03Tests(unittest.TestCase):
 
 
 
+class Mock04Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.exam = json.loads((ROOT / 'exams/mock-04.json').read_text(encoding='utf-8'))
+        cls.questions = {q['id']: q for q in cls.exam['questions']}
+
+    def test_full_sheet_structure_and_scoring(self):
+        sheet = json.loads((ROOT / 'exams/sheet-11.json').read_text(encoding='utf-8'))
+        self.assertEqual(self.exam['duration_minutes'], 90)
+        self.assertEqual(
+            [(q['id'].removeprefix('04-'), q['type']) for q in self.exam['questions']],
+            [(q['id'].removeprefix('11-'), q['type']) for q in sheet['questions']],
+        )
+        self.assertEqual(sum(q.get('points', 0) for q in self.questions.values()), 50)
+        written = [q for q in self.questions.values() if q['type'] == 'open']
+        self.assertEqual(len(written), 10)
+        self.assertEqual(sum(int(re.search(r'\((\d+) schriftliche', q['prompt'])[1])
+                             for q in written), 50)
+
+    def test_knights_and_knaves_by_exhaustion(self):
+        # C iff (not D and true arithmetic).
+        models = [(c, d) for c, d in itertools.product((False, True), repeat=2)
+                  if c == (not d and 8 + 4 == 12)]
+        actual = [all(not c or not d for c, d in models),
+                  all(c for c, d in models),
+                  all(c or d for c, d in models),
+                  any(not c and not d for c, d in models)]
+        self.assertEqual(self.questions['04-1']['correct'], actual)
+
+    def test_subformula_count_and_prefix_keys(self):
+        question = self.questions['04-7']
+        tree = parse_formula(question['prompt'].splitlines()[-1])
+        answer = re.search(r'\d+', question['solution'])
+        self.assertIsNotNone(answer)
+        self.assertEqual(int(answer[0]), len(subformulas(tree)))
+        for letter in 'abcd':
+            q = self.questions[f'04-8{letter}']
+            tree = parse_formula(q['prompt'].splitlines()[-1])
+            self.assertEqual(prefix(tree), q['solution'].splitlines()[0])
+
+    def test_all_sixteen_extension_options(self):
+        possible = {(not (p or q), p and q, not p or q, p == q)
+                    for p, q in itertools.product((False, True), repeat=2)}
+        seen = set()
+        for letter in 'abcd':
+            question = self.questions[f'04-9{letter}']
+            vectors = [tuple(value == 'w' for value in re.findall(r'= ([wf])', option))
+                       for option in question['options']]
+            self.assertTrue(all(len(vector) == 4 for vector in vectors))
+            self.assertEqual(question['correct'], [v in possible for v in vectors])
+            seen.update(vectors)
+        self.assertEqual(seen, set(itertools.product((False, True), repeat=4)))
+
+
 if __name__ == '__main__':
     unittest.main()
