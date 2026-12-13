@@ -76,6 +76,13 @@ builder validates the glossary before writing any output. Exam filenames
   **50 written points for manual self-assessment**; the automatic subtotal is
   not a full exam grade, and the timing and weights are not an exam prediction.
 
+- `exams/mock-05.json` → `site/mock-05.html`: a **30-minute** short
+  mock with two automatically graded questions (4 points) and six written tasks.
+  Focuses on truth versus logical truth, symbol interpretations, quantified
+  formalization and a relational PL tableau, with valuation justifications and
+  Polish notation in both directions. Includes source-checked worked solutions;
+  written work is assessed separately, not included in the automatic subtotal.
+
 ## Transcribed course sheets
 
 - `exams/sheet-10.json` → `site/sheet-10.html`: exercise sheet 10, including

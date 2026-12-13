@@ -1,0 +1,93 @@
+{
+  "id": "mock-05",
+  "title": "Logik I · Mock Exam 05",
+  "description": "Kurzprüfung zu Folgerung, PL-Interpretationen, Quantoren und einem relationalen Baumbeweis. Inoffizielle Übungsaufgaben mit Musterlösungen und kurzen AL-Wiederholungen.",
+  "duration_minutes": 30,
+  "aids": "ohne Hilfsmittel",
+  "conventions": "Klassische AL/PL mit nichtleerem Individuenbereich. Bindungsstärke: Quantoren, ¬, ∧, ∨, →, ↔.",
+  "questions": [
+    {
+      "id": "wahrheit-folgerung",
+      "type": "kprim",
+      "task_families": ["F01-consequence"],
+      "topics": ["T-entailment", "T-equivalence"],
+      "points": 2,
+      "prompt": "Welche der nachstehenden Aussagen sind richtig, welche nicht?",
+      "options": [
+        "Wenn A und B beide wahr sind, dann sind A und B logisch äquivalent.",
+        "Wenn B logisch wahr ist, dann folgt B aus jeder Aussagenmenge.",
+        "Ein Schluss mit tatsächlich wahren Prämissen und tatsächlich wahrer Konklusion kann ungültig sein.",
+        "Wenn B aus A folgt und A tatsächlich wahr ist, dann ist B logisch wahr."
+      ],
+      "correct": [false, true, true, false],
+      "solution": "1: Falsch. Bei p = q = w sind p und q beide wahr, aber nicht logisch äquivalent: Bei p = w, q = f haben sie verschiedene Wahrheitswerte. 2: Wahr. Eine logische Wahrheit ist unter jeder Interpretation wahr, insbesondere unter jeder, die die Prämissen wahr macht. 3: Wahr. p ⇒ q ist ungültig, auch wenn tatsächlich p = q = w gilt; p = w, q = f ist eine Gegenbewertung. 4: Falsch. Aus p folgt p; p kann tatsächlich wahr sein, ohne unter jeder Bewertung wahr zu sein. Tatsächliche Wahrheit ist von Wahrheit unter allen Interpretationen zu unterscheiden.",
+      "source": "Eigene Variation. Aufgabenstil und Begriffe geprüft gegen exercises/exercise-11.pdf S. 1–2, A2–3 und A6; official-solutions/solution-11.pdf S. 1–2, A2–3 und A6. Gegenbewertungen zusätzlich direkt geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "formelart",
+      "type": "single",
+      "task_families": ["F02-syntax-classification"],
+      "topics": ["T-main-operator", "T-quantifier-scope"],
+      "points": 2,
+      "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt. P und Q sind einstellig, R ist zweistellig.\n¬∃x(Px ∧ ∀y(Rxy → Qy)) → ∃z Qz",
+      "options": ["Allaussage", "Existenzaussage", "Konditional", "Negiertes Konditional"],
+      "correct": [2],
+      "solution": "Konditional. Die Formel hat die Form A → B mit A = ¬∃x(Px ∧ ∀y(Rxy → Qy)) und B = ∃z Qz. Der negierte Existenzquantor gehört nur zum Antezedens; er bestimmt nicht die Art der Gesamtformel.",
+      "source": "Eigene Variation. Aufgabenstil und Klassifikation geprüft gegen exercises/exercise-11.pdf S. 5, A12; official-solutions/solution-11.pdf S. 5, A12(b,d,e). Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "gegenbeispiel-wahre-konklusion",
+      "type": "open",
+      "task_families": ["F01-consequence", "F07-arguments"],
+      "topics": ["T-entailment", "T-counterexample"],
+      "prompt": "Geben Sie ein eigenes Beispiel für einen ungültigen Schluss mit tatsächlich wahren Prämissen und tatsächlich wahrer Konklusion an. Begründen Sie die Ungültigkeit anhand seiner logischen Form.",
+      "solution": "Beispiel: Zürich liegt in der Schweiz. Also liegt Bern in der Schweiz. Prämisse und Konklusion sind tatsächlich wahr. Mit p: Zürich liegt in der Schweiz; q: Bern liegt in der Schweiz lautet die AL-Form p ⇒ q. Sie ist ungültig: p = w, q = f macht die Prämisse wahr und die Konklusion falsch. Die tatsächliche geografische Wahrheit beider Sätze schliesst diese Gegenbewertung ihrer logischen Form nicht aus. Andere Beispiele sind möglich, sofern ihre tatsächlichen Wahrheiten geklärt und eine Gegenbewertung ihrer Form angegeben sind.",
+      "source": "Eigene Variation. Beispiele und Gegenbeispiele als Aufgabenform: exercises/exercise-02.pdf A3 und exercises/exercise-07.pdf A1–3. Wahrheits-/Gültigkeitsunterscheidung und Lösungskriterium geprüft gegen official-solutions/solution-11.pdf S. 1–2, A2–3 und A6. Die angegebene Gegenbewertung wurde direkt geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "bewertungen-begruenden",
+      "type": "open",
+      "task_families": ["F05-valuations"],
+      "topics": ["T-boolean-extension", "T-truth-functions"],
+      "prompt": "Welche der folgenden Bewertungen können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden? Begründen Sie Ihre Antworten. w = wahr, f = falsch.\n(a) b(p ∨ q) = w, b(p → q) = w, b(p ↔ q) = f.\n(b) b(p ∧ q) = f, b(p → q) = f, b(q → p) = f.",
+      "solution": "(a) Erweiterbar: p = f, q = w liefert p ∨ q = w, p → q = w und p ↔ q = f.\n(b) Nicht erweiterbar: p → q = f erzwingt p = w und q = f. Dann ist q → p = w, im Widerspruch zur Vorgabe. Es gibt keine gemeinsame atomare Bewertung mit allen verlangten Werten.",
+      "source": "Eigene Variation mit schriftlicher Begründung. Bewertungsformat und Lösungskriterium geprüft gegen exercises/exercise-11.pdf S. 3, A9 und official-solutions/solution-11.pdf S. 3, A9. Beide Fälle zusätzlich über alle vier atomaren Bewertungen geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "praefix-beide-richtungen",
+      "type": "open",
+      "task_families": ["F04-polish"],
+      "topics": ["T-prefix-notation", "T-parsing"],
+      "prompt": "(a) Geben Sie die Formel (p ∨ ¬q) → (¬r ∧ q) in polnischer Notation wieder. Verwenden Sie N, K, A und M für Negation, Konjunktion, Adjunktion und materiales Konditional.\n(b) Geben Sie die Formel ANKpqMrp in gewöhnlicher Notation wieder.",
+      "solution": "(a) MApNqKNrq. Der Hauptjunktor M hat die Argumente ApNq und KNrq. Die rechte Konjunktion hat die Argumente Nr und q.\n(b) ¬(p ∧ q) ∨ (r → p). Der Hauptjunktor A hat die Argumente NKpq und Mrp. N negiert die ganze Konjunktion Kpq.",
+      "source": "Eigene Variation. Aufgabenstil und Präfixnotation geprüft gegen exercises/exercise-11.pdf S. 3, A8 und official-solutions/solution-11.pdf S. 2, A8. Beide Zeichenfolgen zusätzlich durch Zerlegung nach Argumentanzahl geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "symbolinterpretationen",
+      "type": "open",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-symbol-interpretation", "T-pl-translation"],
+      "prompt": "Wenn jeder Teilnehmer des Seminars ORION einen Aufsatz verfasst und einen Vortrag hält, ist das Seminar ORION erfolgreich. Die nachstehenden Formeln geben die logische Struktur dieses Satzes unterschiedlich detailliert an. Geben Sie für jede Formel die Interpretation aller Prädikat- und Individuenkonstanten an.\n(a) ¬∃x(Pxa ∧ Qx) → Ra\n(b) ∀xPx → Qa",
+      "solution": "(a) Pxy: x ist Teilnehmer von y. Qx: x verfasst keinen Aufsatz oder x hält keinen Vortrag. Rx: x ist erfolgreich. a: das Seminar ORION. Das Oder ist inklusiv: Qx beschreibt das Fehlen mindestens einer der beiden verlangten Leistungen. ¬∃x(Pxa ∧ Qx) schliesst solche Teilnehmer aus.\n(b) Px: x ist kein Teilnehmer des Seminars ORION oder x verfasst einen Aufsatz und hält einen Vortrag. Qx: x ist erfolgreich. a: das Seminar ORION. Die gesamte bedingte Aussage für ein Individuum ist in Px zusammengefasst; ∀xPx behauptet nicht, dass alle Individuen am Seminar teilnehmen.\nDie Interpretationen gelten jeweils für die betreffende Teilaufgabe; die Prädikatbuchstaben werden dort neu interpretiert.",
+      "source": "Eigene Variation. Aufgabenstil und Interpretationsverfahren geprüft gegen exercises/exercise-11.pdf S. 4–5, A11 und official-solutions/solution-11.pdf S. 4, A11(b,c). Die Variante mit Konjunktion statt Adjunktion wurde gesondert geprüft: Ihr Gegenfall ist das inklusive Oder der beiden negierten Leistungen. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "quantoren-formalisieren",
+      "type": "open",
+      "task_families": ["F06-formalization"],
+      "topics": ["T-pl-translation", "T-symbol-interpretation", "T-quantifier-order"],
+      "prompt": "Geben Sie die prädikatenlogische Struktur der folgenden Sätze so detailliert wie möglich an. Der Individuenbereich sei auf Personen beschränkt. Geben Sie die Interpretation aller verwendeten Prädikat- und Individuenkonstanten an.\n(a) Es gibt eine Person, die nur Musikerinnen und Musiker einlädt.\n(b) Jede Musikerin und jeder Musiker wird von mindestens einer Person eingeladen.",
+      "solution": "Individuenbereich: Personen. Px: x ist Musikerin oder Musiker. Qxy: x lädt y ein. Individuenkonstanten werden nicht benötigt.\n(a) ∃x∀y(Qxy → Py). Die existierende Person darf auch niemanden einladen; der Satz fordert keine Einladung. Alle y-Vorkommnisse sind durch ∀y gebunden.\n(b) ∀x(Px → ∃y Qyx). Die einladende Person darf von der eingeladenen Person abhängen. Qyx hat die zur Interpretation passende Argumentreihenfolge.\nDie Quantoren in (a) und (b) dürfen nicht beliebig vertauscht werden. Gleichwertige Formulierungen mit passender vollständiger Interpretation sind möglich.",
+      "source": "Eigene Variation. Formalisierungsauftrag und ausgeschriebene Interpretationen geprüft gegen official-solutions/solution-10.pdf S. 2–3, A2(b,d); notwendige Bedingung bei ‚nur‘ und geschachtelte Quantoren auf die neue Personenrelation übertragen. Argumentreihenfolge zusätzlich gegen official-solutions/solution-11.pdf S. 7, A15 geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    },
+    {
+      "id": "relationsbaum",
+      "type": "open",
+      "task_families": ["F08-tableaux", "F10-relations-sets"],
+      "topics": ["T-pl-tableau", "T-proof-annotation", "T-relation-properties"],
+      "prompt": "Beweisen Sie im Baumkalkül, dass ∀x∀y(Pxy → Pxx) aus {∀x∀y(Pxy → Pyx), ∀x∀y∀z((Pxy ∧ Pyz) → Pxz)} folgt. P ist zweistellig. Erläutern Sie Ihren Beweis, indem Sie für jede Zeile angeben, aus welcher Zeile sie durch Anwendung welcher Regel gewonnen wird (α-Regel, β-Regel, AB oder EB).",
+      "solution": "1. ¬(((∀x∀y(Pxy → Pyx)) ∧ ∀x∀y∀z((Pxy ∧ Pyz) → Pxz)) → ∀x∀y(Pxy → Pxx)) (NdF)\n2. (∀x∀y(Pxy → Pyx)) ∧ ∀x∀y∀z((Pxy ∧ Pyz) → Pxz) (1, α)\n3. ¬∀x∀y(Pxy → Pxx) (1, α)\n4. ∀x∀y(Pxy → Pyx) (2, α)\n5. ∀x∀y∀z((Pxy ∧ Pyz) → Pxz) (2, α)\n6. ¬∀y(Pay → Paa) (3, EB; a neu)\n7. ¬(Pab → Paa) (6, EB; b neu)\n8. Pab (7, α)\n9. ¬Paa (7, α)\n10. ∀y(Pay → Pya) (4, AB mit a)\n11. Pab → Pba (10, AB mit b)\nβ-Entwicklung von 11:\n12L. ¬Pab (11, β); linker Ast geschlossen durch 8/12L.\n12R. Pba (11, β); auf diesem rechten Ast weiter:\n13. ∀y∀z((Pay ∧ Pyz) → Paz) (5, AB mit a)\n14. ∀z((Pab ∧ Pbz) → Paz) (13, AB mit b)\n15. (Pab ∧ Pba) → Paa (14, AB mit a)\nβ-Entwicklung von 15 auf dem Ast mit 12R:\n16L. ¬(Pab ∧ Pba) (15, β).\n16R. Paa (15, β); dieser Ast ist durch 9/16R geschlossen.\nUnter dem Ast mit 16L: β-Entwicklung von 16L:\n17L. ¬Pab (16L, β); geschlossen durch 8/17L.\n17R. ¬Pba (16L, β); geschlossen durch 12R/17R.\nAlle vier Endäste sind geschlossen; die Folgerung gilt. Jede AB-Zeile beseitigt genau einen Quantor. Insbesondere wird die Transitivitätsprämisse mit x = a, y = b, z = a instanziiert. Die Verzweigungen stammen jeweils aus β, nicht aus AB. Andere Reihenfolgen derselben regelgerechten Entwicklungen sind möglich.",
+      "source": "Eigene Variation. Aufgabenstil und relationaler Beweisaufbau geprüft gegen exercises/exercise-11.pdf S. 6, A14 und official-solutions/solution-11.pdf S. 6, A14 (NdF, einzelne AB-Schritte, Aststruktur und Zeilenherkunft). Jede Entwicklung zusätzlich gegen lectures/lecture-08.pdf Folie 7 (α/β) und lectures/lecture-10.pdf Folie 4 (direkte AB/EB-Regeln, Wiederholbarkeit und Frische) geprüft. Alle PDF-Pfade relativ zu course-materials/."
+    }
+  ]
+}

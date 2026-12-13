@@ -321,5 +321,60 @@ class Mock04Tests(unittest.TestCase):
         self.assertEqual(seen, set(itertools.product((False, True), repeat=4)))
 
 
+class Mock05Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.exam = json.loads((ROOT / 'exams/mock-05.json').read_text(encoding='utf-8'))
+        cls.questions = {q['id']: q for q in cls.exam['questions']}
+
+    def test_written_prefix_translations(self):
+        question = self.questions['praefix-beide-richtungen']
+        formula = re.search(r'die Formel (.+?) in polnischer', question['prompt'])[1]
+        self.assertIn(prefix(parse_formula(formula)), question['solution'])
+        polish = re.search(r'die Formel ([NKAMpqr]+) in gewöhnlicher',
+                           question['prompt'])[1]
+        ordinary = re.search(r'\(b\) (.+?)\.', question['solution'])[1]
+        self.assertEqual(prefix(parse_formula(ordinary)), polish)
+
+    def test_interpretations_preserve_the_conjunction(self):
+        # Unlike the original sheet's disjunction, this mock requires BOTH
+        # achievements. Its countercase must negate at least one achievement.
+        question = self.questions['symbolinterpretationen']
+        self.assertIn('einen Aufsatz verfasst und einen Vortrag hält', question['prompt'])
+        self.assertIn('keinen Aufsatz oder x hält keinen Vortrag', question['solution'])
+        self.assertIn('kein Teilnehmer des Seminars ORION oder', question['solution'])
+        for participant, essay, talk in itertools.product((False, True), repeat=3):
+            countercase = not essay or not talk
+            target = implies(participant, essay and talk)
+            self.assertEqual(not (participant and countercase), target)
+            self.assertEqual(not participant or (essay and talk), target)
+
+    def test_relational_consequence_on_all_three_element_relations(self):
+        # Exhaustive small-model check supplements, not replaces, the
+        # source-checked annotated proof. Both premises matter.
+        domain = range(3)
+        pairs = list(itertools.product(domain, repeat=2))
+        missing_symmetry = missing_transitivity = False
+        for bits in itertools.product((False, True), repeat=len(pairs)):
+            relation = {pair for pair, present in zip(pairs, bits) if present}
+            symmetric = all((y, x) in relation for x, y in relation)
+            transitive = all((x, z) in relation for x, y in relation
+                             for v, z in relation if y == v)
+            conclusion = all((x, x) in relation for x, y in relation)
+            if symmetric and transitive:
+                self.assertTrue(conclusion)
+            missing_symmetry |= transitive and not conclusion
+            missing_transitivity |= symmetric and not conclusion
+        self.assertTrue(missing_symmetry)
+        self.assertTrue(missing_transitivity)
+        proof = self.questions['relationsbaum']['solution']
+        for instance in [
+            '∀y∀z((Pay ∧ Pyz) → Paz) (5, AB mit a)',
+            '∀z((Pab ∧ Pbz) → Paz) (13, AB mit b)',
+            '(Pab ∧ Pba) → Paa (14, AB mit a)',
+        ]:
+            self.assertIn(instance, proof)
+
+
 if __name__ == '__main__':
     unittest.main()
