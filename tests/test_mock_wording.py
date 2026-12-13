@@ -33,7 +33,6 @@ class MockWordingTests(unittest.TestCase):
     def test_tableau_tasks_still_require_rule_annotations(self):
         tasks = {
             'mock-01': ('al-baum-gegenmodell', 'pl-baum-eb-frische'),
-            'mock-02': ('al-baum-beweis',),
         }
         for exam_id, ids in tasks.items():
             exam = json.loads((ROOT / 'exams' / f'{exam_id}.json').read_text(

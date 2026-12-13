@@ -51,13 +51,6 @@ builder validates the glossary before writing any output. Exam filenames
   Includes worked solutions and source anchors for the course task patterns.
   Newly authored practice, not a sheet transcription or a full 90-minute exam;
   the automatic subtotal is not an official grade.
-- `exams/mock-02.json` → `site/mock-02.html`: a **30-minute** mock covering
-  foundations through **Aussagenlogik (AL) only**, with no predicate logic or
-  quantifiers. Nine automatically graded questions (18 points) cover consequence,
-  syntax, subformulas, Polish notation, valuations, equivalence, formalization,
-  argument forms and knights/knaves. Three separately assessed written tasks
-  practise a countervaluation, a truth table and an annotated AL tableau.
-  Includes worked solutions; the automatic subtotal is not an official grade.
 
 ## Transcribed course sheets
 
