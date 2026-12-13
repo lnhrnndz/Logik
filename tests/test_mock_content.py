@@ -328,13 +328,39 @@ class Mock05Tests(unittest.TestCase):
         cls.questions = {q['id']: q for q in cls.exam['questions']}
 
     def test_written_prefix_translations(self):
-        question = self.questions['praefix-beide-richtungen']
-        formula = re.search(r'die Formel (.+?) in polnischer', question['prompt'])[1]
-        self.assertIn(prefix(parse_formula(formula)), question['solution'])
-        polish = re.search(r'die Formel ([NKAMpqr]+) in gewöhnlicher',
-                           question['prompt'])[1]
-        ordinary = re.search(r'\(b\) (.+?)\.', question['solution'])[1]
-        self.assertEqual(prefix(parse_formula(ordinary)), polish)
+        question = self.questions['praefix-uebersetzen']
+        for letter in 'ab':
+            formula = re.search(rf'\({letter}\) (.+)', question['prompt'])[1]
+            answer = re.search(rf'\({letter}\) ([NKAMBpqr]+)\.', question['solution'])[1]
+            self.assertEqual(prefix(parse_formula(formula)), answer)
+
+    def test_course_selection_formats_and_keys(self):
+        # Regression: course selection tasks must not become additional
+        # written diagnostic explanations in this short mock.
+        self.assertEqual(self.exam['duration_minutes'], 30)
+        self.assertEqual(sum(q['type'] == 'open' for q in self.questions.values()), 4)
+        for question_id in ('wahrheit-folgerung', 'schlussbeurteilungen',
+                            'bewertungen-erweitern'):
+            self.assertEqual(self.questions[question_id]['type'], 'kprim')
+        self.assertNotIn('gegenbeispiel-wahre-konklusion', self.questions)
+        self.assertNotIn('bewertungen-begruenden', self.questions)
+        possible = {(not (p or q), p and q, implies(p, q), p == q)
+                    for p, q in itertools.product((False, True), repeat=2)}
+        question = self.questions['bewertungen-erweitern']
+        vectors = [tuple(value == 'w' for value in re.findall(r'= ([wf])', option))
+                   for option in question['options']]
+        self.assertTrue(all(len(vector) == 4 for vector in vectors))
+        self.assertEqual(question['correct'], [v in possible for v in vectors])
+        pairs = list(itertools.product((False, True), repeat=2))
+        cases = [
+            (lambda p, q: implies(p, q) and not q, lambda p, q: not p),
+            (lambda p, q: implies(p, q) and not p, lambda p, q: not q),
+            (lambda p, q: implies(p, q) and p, lambda p, q: q),
+            (lambda p, q: implies(p, q) and q, lambda p, q: p),
+        ]
+        self.assertEqual(self.questions['schlussbeurteilungen']['correct'],
+                         [all(implies(prem(p, q), conclusion(p, q)) for p, q in pairs)
+                          for prem, conclusion in cases])
 
     def test_interpretations_preserve_the_conjunction(self):
         # Unlike the original sheet's disjunction, this mock requires BOTH

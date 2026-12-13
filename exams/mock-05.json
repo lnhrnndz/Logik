@@ -30,36 +30,52 @@
       "topics": ["T-main-operator", "T-quantifier-scope"],
       "points": 2,
       "prompt": "Kreuzen Sie an, um welche Art von Formel es sich handelt. P und Q sind einstellig, R ist zweistellig.\n¬∃x(Px ∧ ∀y(Rxy → Qy)) → ∃z Qz",
-      "options": ["Allaussage", "Existenzaussage", "Konditional", "Negiertes Konditional"],
-      "correct": [2],
+      "options": ["Konjunktion", "Negierte Konjunktion", "Adjunktion", "Negierte Adjunktion", "Konditional", "Negiertes Konditional", "Bikonditional", "Negiertes Bikonditional", "Allaussage", "Existenzaussage"],
+      "correct": [4],
       "solution": "Konditional. Die Formel hat die Form A → B mit A = ¬∃x(Px ∧ ∀y(Rxy → Qy)) und B = ∃z Qz. Der negierte Existenzquantor gehört nur zum Antezedens; er bestimmt nicht die Art der Gesamtformel.",
       "source": "Eigene Variation. Aufgabenstil und Klassifikation geprüft gegen exercises/exercise-11.pdf S. 5, A12; official-solutions/solution-11.pdf S. 5, A12(b,d,e). Alle PDF-Pfade relativ zu course-materials/."
     },
     {
-      "id": "gegenbeispiel-wahre-konklusion",
-      "type": "open",
-      "task_families": ["F01-consequence", "F07-arguments"],
-      "topics": ["T-entailment", "T-counterexample"],
-      "prompt": "Geben Sie ein eigenes Beispiel für einen ungültigen Schluss mit tatsächlich wahren Prämissen und tatsächlich wahrer Konklusion an. Begründen Sie die Ungültigkeit anhand seiner logischen Form.",
-      "solution": "Beispiel: Zürich liegt in der Schweiz. Also liegt Bern in der Schweiz. Prämisse und Konklusion sind tatsächlich wahr. Mit p: Zürich liegt in der Schweiz; q: Bern liegt in der Schweiz lautet die AL-Form p ⇒ q. Sie ist ungültig: p = w, q = f macht die Prämisse wahr und die Konklusion falsch. Die tatsächliche geografische Wahrheit beider Sätze schliesst diese Gegenbewertung ihrer logischen Form nicht aus. Andere Beispiele sind möglich, sofern ihre tatsächlichen Wahrheiten geklärt und eine Gegenbewertung ihrer Form angegeben sind.",
-      "source": "Eigene Variation. Beispiele und Gegenbeispiele als Aufgabenform: exercises/exercise-02.pdf A3 und exercises/exercise-07.pdf A1–3. Wahrheits-/Gültigkeitsunterscheidung und Lösungskriterium geprüft gegen official-solutions/solution-11.pdf S. 1–2, A2–3 und A6. Die angegebene Gegenbewertung wurde direkt geprüft. Alle PDF-Pfade relativ zu course-materials/."
+      "id": "schlussbeurteilungen",
+      "type": "kprim",
+      "task_families": ["F07-arguments"],
+      "topics": ["T-valid-patterns", "T-fallacies"],
+      "points": 2,
+      "prompt": "Welche der folgenden Überlegungen enthalten einen gültigen Schluss, welche einen Fehlschluss?",
+      "options": [
+        "Wenn das Archiv geöffnet ist, ist der Lesesaal zugänglich. Der Lesesaal ist nicht zugänglich. Also ist das Archiv nicht geöffnet.",
+        "Wenn das Archiv geöffnet ist, ist der Lesesaal zugänglich. Das Archiv ist nicht geöffnet. Also ist der Lesesaal nicht zugänglich.",
+        "Nur wer angemeldet ist, erhält einen Schlüssel. Lea erhält einen Schlüssel. Also ist Lea angemeldet.",
+        "Jede Person, die einen Schlüssel erhält, ist angemeldet. Lea ist angemeldet. Also erhält Lea einen Schlüssel."
+      ],
+      "correct": [true, false, true, false],
+      "solution": "1: Gültig (modus tollens): p → q, ¬q ⇒ ¬p. 2: Fehlschluss (fallacia antecedentis): p = f, q = w macht die Prämissen wahr und die Konklusion falsch. 3: Gültig. Die notwendige Bedingung lautet ∀x(Px → Qx), mit Px: x erhält einen Schlüssel; Qx: x ist angemeldet; a: Lea. Aus Pa folgt mit der Allinstanz Pa → Qa die Konklusion Qa. 4: Fehlschluss (fallacia consequentis). Ein Modell mit Lea als einziger Person, Q = {Lea} und P = ∅ erfüllt die Prämissen, aber nicht die Konklusion. Angemeldet zu sein genügt nicht für den Erhalt eines Schlüssels.",
+      "source": "Eigene Variation. Aufgabenstil und Schlussbeurteilungen geprüft gegen exercises/exercise-11.pdf S. 4 und S. 6, A10 und A13; official-solutions/solution-11.pdf S. 3 und S. 5, A10 und A13. Notwendige Bedingung bei ‚nur‘ zusätzlich gegen official-solutions/solution-10.pdf S. 2, A2(b) geprüft. Gegenbewertungen und Gegenmodell direkt geprüft. Alle PDF-Pfade relativ zu course-materials/."
     },
     {
-      "id": "bewertungen-begruenden",
-      "type": "open",
+      "id": "bewertungen-erweitern",
+      "type": "kprim",
       "task_families": ["F05-valuations"],
       "topics": ["T-boolean-extension", "T-truth-functions"],
-      "prompt": "Welche der folgenden Bewertungen können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden? Begründen Sie Ihre Antworten. w = wahr, f = falsch.\n(a) b(p ∨ q) = w, b(p → q) = w, b(p ↔ q) = f.\n(b) b(p ∧ q) = f, b(p → q) = f, b(q → p) = f.",
-      "solution": "(a) Erweiterbar: p = f, q = w liefert p ∨ q = w, p → q = w und p ↔ q = f.\n(b) Nicht erweiterbar: p → q = f erzwingt p = w und q = f. Dann ist q → p = w, im Widerspruch zur Vorgabe. Es gibt keine gemeinsame atomare Bewertung mit allen verlangten Werten.",
-      "source": "Eigene Variation mit schriftlicher Begründung. Bewertungsformat und Lösungskriterium geprüft gegen exercises/exercise-11.pdf S. 3, A9 und official-solutions/solution-11.pdf S. 3, A9. Beide Fälle zusätzlich über alle vier atomaren Bewertungen geprüft. Alle PDF-Pfade relativ zu course-materials/."
+      "points": 2,
+      "prompt": "Sei M = {¬(p ∨ q), p ∧ q, p → q, p ↔ q}. Welche der nachstehenden Bewertungen b über M können zu einer booleschen Bewertung über der Menge aller AL-Formeln erweitert werden, welche nicht? w = wahr, f = falsch.",
+      "options": [
+        "b(¬(p ∨ q)) = w\nb(p ∧ q) = f\nb(p → q) = w\nb(p ↔ q) = w",
+        "b(¬(p ∨ q)) = f\nb(p ∧ q) = f\nb(p → q) = f\nb(p ↔ q) = w",
+        "b(¬(p ∨ q)) = f\nb(p ∧ q) = f\nb(p → q) = w\nb(p ↔ q) = f",
+        "b(¬(p ∨ q)) = w\nb(p ∧ q) = f\nb(p → q) = f\nb(p ↔ q) = f"
+      ],
+      "correct": [true, false, true, false],
+      "solution": "1: Erweiterbar durch p = q = f. 2: Nicht erweiterbar: Das falsche Konditional erzwingt p = w und q = f; dann ist das Bikonditional falsch statt wahr. 3: Erweiterbar durch p = f, q = w. 4: Nicht erweiterbar: Die wahre negierte Adjunktion erzwingt p = q = f; dann sind Konditional und Bikonditional beide wahr. Jede Antwortoption verlangt eine gemeinsame atomare Bewertung für alle vier Vorgaben.",
+      "source": "Eigene Variation. Aufgabenstil, Kprim-Format und Lösungskriterium geprüft gegen exercises/exercise-11.pdf S. 3, A9 und official-solutions/solution-11.pdf S. 3, A9. Alle vier Optionen zusätzlich über die vier atomaren Bewertungen geprüft. Alle PDF-Pfade relativ zu course-materials/."
     },
     {
-      "id": "praefix-beide-richtungen",
+      "id": "praefix-uebersetzen",
       "type": "open",
       "task_families": ["F04-polish"],
       "topics": ["T-prefix-notation", "T-parsing"],
-      "prompt": "(a) Geben Sie die Formel (p ∨ ¬q) → (¬r ∧ q) in polnischer Notation wieder. Verwenden Sie N, K, A und M für Negation, Konjunktion, Adjunktion und materiales Konditional.\n(b) Geben Sie die Formel ANKpqMrp in gewöhnlicher Notation wieder.",
-      "solution": "(a) MApNqKNrq. Der Hauptjunktor M hat die Argumente ApNq und KNrq. Die rechte Konjunktion hat die Argumente Nr und q.\n(b) ¬(p ∧ q) ∨ (r → p). Der Hauptjunktor A hat die Argumente NKpq und Mrp. N negiert die ganze Konjunktion Kpq.",
+      "prompt": "Geben Sie die folgenden Formeln in polnischer Notation wieder. Verwenden Sie die Grossbuchstaben N, K, A, M und B als Junktorensymbole für Negation, Konjunktion, Adjunktion, materiales Konditional und Bikonditional.\n(a) (p ∨ ¬q) → (¬r ∧ q)\n(b) p ∨ (¬q → (¬r ∧ q))",
+      "solution": "(a) MApNqKNrq. Der Hauptjunktor M hat die Argumente ApNq und KNrq. Die rechte Konjunktion hat die Argumente Nr und q.\n(b) ApMNqKNrq. Der Hauptjunktor A hat die Argumente p und MNqKNrq; das Konditional hat die Argumente Nq und KNrq. Die geänderte Klammerung verändert den Hauptjunktor, nicht die Reihenfolge der atomaren Bestandteile.",
       "source": "Eigene Variation. Aufgabenstil und Präfixnotation geprüft gegen exercises/exercise-11.pdf S. 3, A8 und official-solutions/solution-11.pdf S. 2, A8. Beide Zeichenfolgen zusätzlich durch Zerlegung nach Argumentanzahl geprüft. Alle PDF-Pfade relativ zu course-materials/."
     },
     {

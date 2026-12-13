@@ -77,11 +77,12 @@ builder validates the glossary before writing any output. Exam filenames
   not a full exam grade, and the timing and weights are not an exam prediction.
 
 - `exams/mock-05.json` → `site/mock-05.html`: a **30-minute** short
-  mock with two automatically graded questions (4 points) and six written tasks.
-  Focuses on truth versus logical truth, symbol interpretations, quantified
-  formalization and a relational PL tableau, with valuation justifications and
-  Polish notation in both directions. Includes source-checked worked solutions;
-  written work is assessed separately, not included in the automatic subtotal.
+  mock following course-sheet task formats, with four automatically graded
+  questions (8 points) and four written tasks. Kprim covers truth, consequence,
+  argument forms and valuations; written work covers Polish notation, symbol
+  interpretations, quantified formalization and a relational PL tableau.
+  Includes source-checked worked solutions; written work is assessed separately,
+  not included in the automatic subtotal.
 
 ## Transcribed course sheets
 
