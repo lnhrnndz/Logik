@@ -255,7 +255,11 @@ def check():
                 command('WebDriver:Navigate', {'url': overview_url})
                 assert js("return document.title;") == 'Logik I · Übungsübersicht'
                 check_glossary(command, js, site)
-                command('WebDriver:Navigate', {'url': (site / 'template.html').as_uri()})
+                fixture_site = work / 'fixture'
+                subprocess.run(['python3', str(ROOT / 'scripts/build.py'),
+                                '--input', str(ROOT / 'examples'),
+                                '--output', str(fixture_site)], check=True)
+                command('WebDriver:Navigate', {'url': (fixture_site / 'template.html').as_uri()})
                 # Help is a top-layer popover: opening it must not reflow the exam.
                 for width in (1280, 375, 320):
                     command('WebDriver:SetWindowRect', {'width': width, 'height': 850})

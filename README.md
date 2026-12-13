@@ -4,8 +4,8 @@ Small, German-language practice exam websites. Each generated exam is a **single
 self-contained HTML file**: open it offline, send it to someone, or publish it
 on GitHub Pages. No server, npm install, CDN, tracking, or runtime dependencies.
 
-The included `exams/template.json` is a four-question **framework demo**, not the
-first complete mock exam. New exams can be authored one at a time in JSON
+The four-question authoring template lives in `examples/template.json` and is
+not published on the website. New exams can be authored one at a time in JSON
 without changing the website code.
 
 ## Baumregeln cheat sheet
@@ -93,8 +93,8 @@ python3 scripts/build.py
 Open `site/index.html` directly in a browser: the German overview automatically
 lists all `exams/*.json` files as cards, with question-type counts and automatic
 point totals. Course sheets (`sheet-*.json`) and mock exams appear in separate
-sections, each in natural filename order; `template.json` is shown separately
-as a demo. Titles follow `Logik I · Übungsblatt NN` or `Logik I · Mock Exam NN`,
+sections, each in natural filename order. Titles follow `Logik I · Übungsblatt NN`
+or `Logik I · Mock Exam NN`,
 with duration and allowed aids shown separately when provided. Cards show only
 a short description excerpt; detailed scoring and usage notes are collapsed on
 the individual exam pages.
@@ -225,7 +225,7 @@ and content version; keys are not copied into result files.
 
 ## Create the next exam
 
-1. Copy `exams/template.json` to e.g. `exams/mock-01.json`.
+1. Copy `examples/template.json` to e.g. `exams/mock-03.json`.
 2. Replace its title, description, and questions. Use original practice questions
    based on the course topics, verify each answer, and record source references.
    Student submissions may contain mistakes; use official solutions to check.
@@ -376,6 +376,6 @@ intentionally not implemented.
 
 Keep PDFs, students' names/grades, and private submissions out of question data
 and Git. The original course materials are not licensed here for redistribution;
-check permissions before publishing copied course content. The demo questions
+check permissions before publishing copied course content. The template questions
 are newly written examples, not copied exercise sheets. No PDF is needed to
 build or use the site.

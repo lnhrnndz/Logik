@@ -14,6 +14,8 @@ class MetadataTests(unittest.TestCase):
             path.stem: json.loads(path.read_text(encoding='utf-8'))
             for path in sorted((ROOT / 'exams').glob('*.json'))
         }
+        cls.exams['template'] = json.loads(
+            (ROOT / 'examples/template.json').read_text(encoding='utf-8'))
         blueprint = (ROOT / 'docs/exam-blueprint.md').read_text(encoding='utf-8')
         # Read the catalogue, not incidental mentions elsewhere in the document.
         sections = re.finditer(

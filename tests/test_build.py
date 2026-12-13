@@ -26,7 +26,7 @@ class LinkParser(HTMLParser):
 
 class BuildTests(unittest.TestCase):
     def setUp(self):
-        self.exam = json.loads((ROOT / 'exams/template.json').read_text())
+        self.exam = json.loads((ROOT / 'examples/template.json').read_text())
         # Legacy choice fixture; real template exercises default to Kprim.
         self.exam['questions'][0]['type'] = 'single'
         self.exam['questions'][0]['correct'] = [1]
@@ -65,8 +65,9 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             builder.build(ROOT / 'exams', output)
-            page = (output / 'template.html').read_text()
-            self.assertIn('Logik I · Template', page)
+            page = (output / 'mock-01.html').read_text()
+            self.assertIn('Logik I · Mock Exam 01', page)
+            self.assertFalse((output / 'template.html').exists())
             self.assertIn('function scoreQuestion', page)
             self.assertNotIn('@@', page)
             self.assertNotIn('<script src=', page)
@@ -79,13 +80,13 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn('<link ', index)
             self.assertFalse(list(output.rglob('*.pdf')))
 
-    def test_index_discovers_future_exams_and_separates_demo(self):
+    def test_index_discovers_future_exams_and_separates_sheets(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / 'input'
             source.mkdir()
             output = Path(directory) / 'output'
             # Unsorted inputs; no hardcoded sheet-10/11 navigation.
-            slugs = ['template', 'mock-10', 'sheet-10', 'zukunft', 'sheet-2', 'mock-2', 'mock-1']
+            slugs = ['mock-10', 'sheet-10', 'zukunft', 'sheet-2', 'mock-2', 'mock-1']
             for slug in slugs:
                 exam = copy.deepcopy(self.exam)
                 exam['title'] = f'Titel {slug}'
@@ -95,13 +96,11 @@ class BuildTests(unittest.TestCase):
             links = list(dict.fromkeys(LinkParser(index).links))
             self.assertEqual(links, ['zukunft.html', 'mock-10.html', 'mock-2.html',
                                      'mock-1.html', 'sheet-2.html', 'sheet-10.html',
-                                     'template.html', 'baumregeln.html', 'glossar.html'])
+                                     'baumregeln.html', 'glossar.html'])
             self.assertLess(index.index('id="exams"'), index.index('id="sheets"'))
-            self.assertLess(index.index('id="sheets"'), index.index('id="demo"'))
+            self.assertNotIn('id="demo"', index)
+            self.assertNotIn('template.html', index)
             self.assertEqual(index.count('<article class="exam-card">'), len(slugs))
-            self.assertLess(index.index('zukunft.html'), index.index('id="demo"'))
-            self.assertLess(index.index('id="demo"'), index.index('template.html'))
-            self.assertIn('kein vollständiges Mock Exam', index)
             sheets = index.split('<section aria-labelledby="sheets">')[1].split('</section>')[0]
             mocks = index.split('<section aria-labelledby="exams">')[1].split('</section>')[0]
             self.assertIn('<h2 id="sheets">Übungsblätter</h2>', sheets)
@@ -115,8 +114,6 @@ class BuildTests(unittest.TestCase):
     def test_published_titles_use_consistent_scheme(self):
         for path in (ROOT / 'exams').glob('*.json'):
             exam = json.loads(path.read_text())
-            if path.stem == 'template':
-                continue
             kind, number = path.stem.split('-')
             label = {'sheet': 'Übungsblatt', 'mock': 'Mock Exam'}[kind]
             self.assertEqual(exam['title'], f'Logik I · {label} {number}')

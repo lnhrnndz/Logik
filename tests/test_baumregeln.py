@@ -132,7 +132,7 @@ class BaumregelnTests(unittest.TestCase):
             source = Path(directory) / 'input'
             source.mkdir()
             (source / 'baumregeln.json').write_text(
-                (ROOT / 'exams/template.json').read_text())
+                (ROOT / 'examples/template.json').read_text())
             output = Path(directory) / 'output'
             with self.assertRaisesRegex(ValueError, 'reserved'):
                 builder.build(source, output)

@@ -226,13 +226,10 @@ def render_index(exams):
          'Neu erstellte Übungsprüfungen, keine Abschriften und keine offiziellen Prüfungen.'),
         ('sheets', 'Übungsblätter',
          'Transkribierte Kursaufgaben mit den offiziellen Lösungsschlüsseln.'),
-        ('demo', 'Website ausprobieren',
-         'Die Template-Demo zeigt die Fragetypen. Sie ist kein vollständiges Mock Exam.'),
     ):
         section_exams = reversed(exams) if section_id == 'exams' else exams
         cards = [render_card(slug, exam) for slug, exam in section_exams
-                 if ('demo' if slug == 'template' else
-                     'sheets' if slug.startswith('sheet-') else 'exams') == section_id]
+                 if ('sheets' if slug.startswith('sheet-') else 'exams') == section_id]
         if cards:
             sections.append(f'<section aria-labelledby="{section_id}">'
                             f'<h2 id="{section_id}">{html.escape(heading)}</h2>'
