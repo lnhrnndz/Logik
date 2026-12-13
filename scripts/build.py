@@ -182,7 +182,7 @@ Offene Aufgaben dienen der Selbstkontrolle. Die Übungspunkte sind keine offizie
 <section aria-labelledby="reference">
 <h2 id="reference">Nachschlagen</h2>
 <p><a href="baumregeln.html">Baumregeln kompakt · AL &amp; PL</a> —
-Druckbare Lernhilfe mit Zerlegungsregeln, Quantoren, Beweisansätzen und Fehlercheck.
+Kompakte Regeltabellen nach den Vorlesungsfolien: α/β und AB/EB, auf einer Druckseite.
 Auch einzeln offline nutzbar.</p>
 </section>
 <footer>Inoffizielles Lernangebot · Keine Verbindung zur Universität.

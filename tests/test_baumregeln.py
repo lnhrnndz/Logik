@@ -17,7 +17,7 @@ class RuleParser(HTMLParser):
         super().__init__()
         self.table = None
         self.cell = None
-        self.rules = {'alpha': [], 'beta': []}
+        self.rules = {kind: [] for kind in ('alpha', 'beta', 'gamma', 'delta')}
         self.feed(page)
 
     def handle_starttag(self, tag, attrs):
@@ -46,21 +46,48 @@ class BaumregelnTests(unittest.TestCase):
     def test_displayed_al_rules_preserve_truth(self):
         page = (ROOT / 'web/baumregeln.html').read_text(encoding='utf-8')
         rules = RuleParser(page).rules
-        self.assertEqual([len(rules[k]) for k in ('alpha', 'beta')], [3, 3])
+        self.assertEqual([len(rules[k]) for k in ('alpha', 'beta')], [4, 5])
         for a, b in itertools.product((False, True), repeat=2):
             values = {
-                'A': a, 'B': b, '¬A': not a, '¬B': not b,
-                'A ∧ B': a and b, 'A ∨ B': a or b, 'A → B': not a or b,
-                '¬(A ∧ B)': not (a and b), '¬(A ∨ B)': not (a or b),
-                '¬(A → B)': not (not a or b),
+                'Y': a, 'Z': b, '¬Y': not a, '¬Z': not b,
+                'Y ∧ Z': a and b, 'Y ∨ Z': a or b, 'Y → Z': not a or b,
+                '¬(Y ∧ Z)': not (a and b), '¬(Y ∨ Z)': not (a or b),
+                '¬(Y → Z)': not (not a or b), '¬¬Y': a,
+                'Y ↔ Z': a == b, '¬(Y ↔ Z)': a != b,
             }
-            for kind, rows in rules.items():
-                for row in rows:
+            for kind in ('alpha', 'beta'):
+                for row in rules[kind]:
                     with self.subTest(kind=kind, rule=row, a=a, b=b):
                         source = values[row[0][0]]
-                        components = [values[text] for cell in row[1:] for text in cell]
-                        self.assertEqual(len(components), 2)
-                        self.assertEqual(source, (all if kind == 'alpha' else any)(components))
+                        branches = [all(values[text] for text in cell) for cell in row[1:]]
+                        self.assertEqual(len(branches), 2)
+                        self.assertEqual(source, (all if kind == 'alpha' else any)(branches))
+
+    def test_displayed_rules_match_slide_tables(self):
+        page = (ROOT / 'web/baumregeln.html').read_text(encoding='utf-8')
+        self.assertEqual(RuleParser(page).rules, {
+            'alpha': [
+                [['Y ∧ Z'], ['Y'], ['Z']],
+                [['¬(Y ∨ Z)'], ['¬Y'], ['¬Z']],
+                [['¬(Y → Z)'], ['Y'], ['¬Z']],
+                [['¬¬Y'], ['Y'], ['Y']],
+            ],
+            'beta': [
+                [['¬(Y ∧ Z)'], ['¬Y'], ['¬Z']],
+                [['Y ∨ Z'], ['Y'], ['Z']],
+                [['Y → Z'], ['¬Y'], ['Z']],
+                [['Y ↔ Z'], ['Y', 'Z'], ['¬Y', '¬Z']],
+                [['¬(Y ↔ Z)'], ['¬Y', 'Z'], ['Y', '¬Z']],
+            ],
+            'gamma': [
+                [['∀x Φ'], ['Φ[a/x]']],
+                [['¬∃x Φ'], ['¬Φ[a/x]']],
+            ],
+            'delta': [
+                [['∃x Φ'], ['Φ[a/x]']],
+                [['¬∀x Φ'], ['¬Φ[a/x]']],
+            ],
+        })
 
     def test_build_publishes_standalone_reference(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -71,9 +98,10 @@ class BaumregelnTests(unittest.TestCase):
             self.assertEqual(page, (ROOT / 'web/baumregeln.html').read_text(encoding='utf-8'))
             self.assertIn('href="baumregeln.html"', (output / 'index.html').read_text())
             for text in ('lang="de"', 'href="index.html"', '@media print',
-                         'break-before: page', 'AB · Allbeseitigung',
-                         'EB · Existenzbeseitigung', '¬∀x A', '¬∃x A',
-                         'a neu auf dem Ast', '× 5 / 8L', '× 7 / 8R'):
+                         'AB (Allbeseitigung)', 'EB (Existenzbeseitigung)',
+                         'Vorlesung 08, Folie 7', 'Vorlesung 10, Folie 4',
+                         'Wiederholbar.', 'frei wählbar', 'nur einmal',
+                         'auf diesem Ast neu'):
                 self.assertIn(text, page)
             for external in ('<script', '<link ', 'src=', 'href="http'):
                 self.assertNotIn(external, page)

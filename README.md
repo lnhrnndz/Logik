@@ -11,13 +11,13 @@ without changing the website code.
 ## Baumregeln cheat sheet
 
 The overview links to **Baumregeln kompakt**, a German, standalone reference:
-`web/baumregeln.html` → `site/baumregeln.html`. It covers AL α/β rules,
-double negation, proof setups, branch closure and countervaluations, plus PL
-quantifier rules (AB/EB), freshness, and an annotated example. Open it offline
-or use the browser's Print / Save as PDF command; the print layout separates
-AL and PL onto two A4 pages. It is an unofficial study aid, not a statement
-about permitted exam materials. Build it with the same command below; no
-course PDFs or external resources are needed.
+`web/baumregeln.html` → `site/baumregeln.html`. It contains only the AL α/β
+and PL γ/δ rule tables from lecture 08, slide 7, and lecture 10, slide 4,
+with direct biconditional rules, AB/EB conditions and source references.
+Open it offline or use Print / Save as PDF for a single A4 page. It is an
+unofficial study aid, not a statement about permitted exam materials.
+Build it with the same command below; no course PDFs or external resources
+are needed.
 
 ## Original mock exams
 
